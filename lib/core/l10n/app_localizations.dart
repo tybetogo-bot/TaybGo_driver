@@ -3817,6 +3817,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} unread notifications'**
   String notificationsUnreadCount(int count);
+
+  /// No description provided for @enterYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address'**
+  String get enterYourEmail;
+
+  /// No description provided for @pleaseEnterYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email address'**
+  String get pleaseEnterYourEmail;
+
+  /// No description provided for @pleaseEnterValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address'**
+  String get pleaseEnterValidEmail;
+
+  /// No description provided for @emailRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Your Email Address'**
+  String get emailRequiredTitle;
+
+  /// No description provided for @emailRequiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A valid email address is now required for all TaybGo drivers. Please add your email to continue.'**
+  String get emailRequiredMessage;
+
+  /// No description provided for @saveEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Email'**
+  String get saveEmail;
+
+  /// No description provided for @cashToCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash to Collect'**
+  String get cashToCollect;
+
+  /// No description provided for @cashToCollectAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash to collect: {amount}'**
+  String cashToCollectAmount(String amount);
+
+  /// No description provided for @paidViaGiftCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid via gift card'**
+  String get paidViaGiftCard;
+
+  /// No description provided for @paidInFullViaWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid via gift card wallet'**
+  String get paidInFullViaWallet;
+
+  /// No description provided for @ordersWillAppearHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your orders will appear here'**
+  String get ordersWillAppearHere;
+
+  /// No description provided for @improveLiveLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Improve live location'**
+  String get improveLiveLocationTitle;
+
+  /// No description provided for @improveLiveLocationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You are online now. For the most reliable order matching and trip tracking, set location access to \"{permission}\".'**
+  String improveLiveLocationMessage(String permission);
+
+  /// No description provided for @locationPermissionAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get locationPermissionAlways;
+
+  /// No description provided for @locationPermissionAllowAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow all the time'**
+  String get locationPermissionAllowAllTime;
+
+  /// No description provided for @improveLiveLocationStepsIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings, choose Location, then select Always.'**
+  String get improveLiveLocationStepsIos;
+
+  /// No description provided for @improveLiveLocationStepsAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Open App settings, choose Permissions > Location, then select Allow all the time.'**
+  String get improveLiveLocationStepsAndroid;
+
+  /// No description provided for @later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @pendingApprovalWhatHappensNext.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens next'**
+  String get pendingApprovalWhatHappensNext;
+
+  /// No description provided for @pendingApprovalStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'We review your application'**
+  String get pendingApprovalStepReview;
+
+  /// No description provided for @pendingApprovalStepNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'You get notified when approved'**
+  String get pendingApprovalStepNotified;
+
+  /// No description provided for @pendingApprovalStepStartEarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start earning with deliveries'**
+  String get pendingApprovalStepStartEarning;
+
+  /// No description provided for @selectLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Language'**
+  String get selectLanguage;
+
+  /// No description provided for @orderIdCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ID copied'**
+  String get orderIdCopied;
+
+  /// No description provided for @adminSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Support'**
+  String get adminSupport;
+
+  /// No description provided for @navTurnLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn left'**
+  String get navTurnLeft;
+
+  /// No description provided for @navTurnRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn right'**
+  String get navTurnRight;
+
+  /// No description provided for @navSlightLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Slight left'**
+  String get navSlightLeft;
+
+  /// No description provided for @navSlightRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Slight right'**
+  String get navSlightRight;
+
+  /// No description provided for @navTurnDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn {direction}'**
+  String navTurnDirection(String direction);
+
+  /// No description provided for @navContinueStraight.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue straight'**
+  String get navContinueStraight;
+
+  /// No description provided for @navEnterRoundabout.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter roundabout'**
+  String get navEnterRoundabout;
+
+  /// No description provided for @navArriveAtDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive at destination'**
+  String get navArriveAtDestination;
+
+  /// No description provided for @navHeadTowards.
+  ///
+  /// In en, this message translates to:
+  /// **'Head towards'**
+  String get navHeadTowards;
+
+  /// No description provided for @navContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get navContinue;
+
+  /// No description provided for @navOntoRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'{instruction} onto {roadName}'**
+  String navOntoRoad(String instruction, String roadName);
+
+  /// No description provided for @navHeadTowardsDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Head towards destination'**
+  String get navHeadTowardsDestination;
+
+  /// No description provided for @couldNotGetLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not get location'**
+  String get couldNotGetLocation;
+
+  /// No description provided for @navDemoInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn right onto Main Street'**
+  String get navDemoInstruction;
+
+  /// No description provided for @generalMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'General Market'**
+  String get generalMarket;
+
+  /// No description provided for @orderUpdatedByStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order updated by store'**
+  String get orderUpdatedByStoreTitle;
+
+  /// No description provided for @orderUpdatedByStoreCashNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was updated by the store before pickup. Collect {amount} from the customer.'**
+  String orderUpdatedByStoreCashNotice(String amount);
+
+  /// No description provided for @newOfferAvailableBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'New delivery offer available'**
+  String get newOfferAvailableBanner;
+
+  /// No description provided for @viewOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get viewOffer;
+
+  /// Changelog entry for changelogDateDec2
+  ///
+  /// In en, this message translates to:
+  /// **'2 December 2026'**
+  String get changelogDateDec2;
+
+  /// Changelog entry for changelogDateOct17
+  ///
+  /// In en, this message translates to:
+  /// **'17 October 2026'**
+  String get changelogDateOct17;
+
+  /// Changelog entry for changelogDateOct14
+  ///
+  /// In en, this message translates to:
+  /// **'14 October 2026'**
+  String get changelogDateOct14;
+
+  /// Changelog entry for changelogVersion101923EmailGate
+  ///
+  /// In en, this message translates to:
+  /// **'Required valid driver email during application and profile editing, protected by a blocking email gate across tabs and standalone routes.'**
+  String get changelogVersion101923EmailGate;
+
+  /// Changelog entry for changelogVersion101923SplitAndMarket
+  ///
+  /// In en, this message translates to:
+  /// **'Added General Market badges, Cash to Collect Wallet/Gift Card split displays, Seller price-override notices, confirmed delivery actions, and synced fee + tip earnings.'**
+  String get changelogVersion101923SplitAndMarket;
+
+  /// Changelog entry for changelogVersion101923Notifications
+  ///
+  /// In en, this message translates to:
+  /// **'Added live notification refresh and tap navigation for orders, dispatch offers, driver verification updates, and support tickets.'**
+  String get changelogVersion101923Notifications;
+
+  /// Changelog entry for changelogVersion101923NavigationUx
+  ///
+  /// In en, this message translates to:
+  /// **'Added safe back-navigation fallbacks, maneuver-based localized turn instructions, responsive Pending Approval support access, and RTL-safe spacing.'**
+  String get changelogVersion101923NavigationUx;
+
+  /// Changelog entry for changelogVersion101923Translations
+  ///
+  /// In en, this message translates to:
+  /// **'Completed 100% localization parity across all 11 supported Driver languages.'**
+  String get changelogVersion101923Translations;
+
+  /// Changelog entry for changelogVersion101923Release
+  ///
+  /// In en, this message translates to:
+  /// **'Released TaybGo Driver version 1.0.19+23.'**
+  String get changelogVersion101923Release;
+
+  /// Changelog entry for changelogVersion101822Euros
+  ///
+  /// In en, this message translates to:
+  /// **'Displayed euros consistently across home, order items and totals, delivery fees, tips, earnings summaries, and profile totals.'**
+  String get changelogVersion101822Euros;
+
+  /// Changelog entry for changelogVersion101822Release
+  ///
+  /// In en, this message translates to:
+  /// **'Released TaybGo Driver version 1.0.18+22.'**
+  String get changelogVersion101822Release;
+
+  /// Changelog entry for changelogVersion101721Inbox
+  ///
+  /// In en, this message translates to:
+  /// **'Added live unread notification pill, persistent read-state sync, unified logout cleanup, and sound notification preferences.'**
+  String get changelogVersion101721Inbox;
+
+  /// Changelog entry for changelogVersion101721Release
+  ///
+  /// In en, this message translates to:
+  /// **'Released TaybGo Driver version 1.0.17+21.'**
+  String get changelogVersion101721Release;
 }
 
 class _AppLocalizationsDelegate

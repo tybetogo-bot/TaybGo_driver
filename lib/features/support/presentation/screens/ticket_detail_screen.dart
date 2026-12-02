@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_localizations.dart';
+import '../../../../core/router/navigation_helpers.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../application/support_provider.dart';
 import '../../data/models/support_ticket_model.dart';
@@ -86,7 +86,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
         title: Text(l10n.supportTicketDetail),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
+          onPressed: () => safePopOrGoHome(context),
         ),
       ),
       body: Consumer<SupportProvider>(
@@ -338,12 +338,15 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
               ? AppColors.info.withValues(alpha: 0.20)
               : AppColors.info.withValues(alpha: 0.10));
 
-    final senderLabel = isUser ? null : (message.authorName ?? 'Admin Support');
+    final l10n = AppLocalizations.of(context)!;
+    final senderLabel = isUser ? null : (message.authorName ?? l10n.adminSupport);
 
     final senderLabelColor = isUser ? AppColors.primary : AppColors.info;
 
     return Align(
-      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: isUser
+          ? AlignmentDirectional.centerEnd
+          : AlignmentDirectional.centerStart,
       child: Container(
         constraints: BoxConstraints(
           maxWidth: MediaQuery.of(context).size.width * 0.75,
@@ -352,11 +355,11 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: bubbleColor,
-          borderRadius: BorderRadius.only(
-            topLeft: const Radius.circular(16),
-            topRight: const Radius.circular(16),
-            bottomLeft: Radius.circular(isUser ? 16 : 4),
-            bottomRight: Radius.circular(isUser ? 4 : 16),
+          borderRadius: BorderRadiusDirectional.only(
+            topStart: const Radius.circular(16),
+            topEnd: const Radius.circular(16),
+            bottomStart: Radius.circular(isUser ? 16 : 4),
+            bottomEnd: Radius.circular(isUser ? 4 : 16),
           ),
         ),
         child: Column(

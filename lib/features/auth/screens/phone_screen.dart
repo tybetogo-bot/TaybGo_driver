@@ -76,7 +76,7 @@ class _PhoneScreenState extends State<PhoneScreen> {
                   ),
                   const SizedBox(width: 12),
                   Text(
-                    'Select Language',
+                    AppLocalizations.of(context)!.selectLanguage,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,

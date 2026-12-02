@@ -132,49 +132,49 @@ class AppLocalizationsDe extends AppLocalizations {
   String get forgotPassword => 'Passwort vergessen';
 
   @override
-  String get password => 'Password';
+  String get password => 'Passwort';
 
   @override
-  String get enterPassword => 'Enter your password';
+  String get enterPassword => 'Passwort eingeben';
 
   @override
-  String get signIn => 'Sign in';
+  String get signIn => 'Anmelden';
 
   @override
   String get passwordRequiredForDriver =>
-      'Password sign-in is required for driver accounts.';
+      'Für Fahrerkonten ist die Anmeldung mit Passwort erforderlich.';
 
   @override
-  String get checkingSignInMethod => 'Checking sign-in method…';
+  String get checkingSignInMethod => 'Anmeldemethode wird geprüft…';
 
   @override
   String get configFallback =>
-      'Could not refresh sign-in settings. Using password sign-in.';
+      'Anmeldeeinstellungen konnten nicht aktualisiert werden. Passwort-Anmeldung wird verwendet.';
 
   @override
-  String get updateRequiredTitle => 'Update required';
+  String get updateRequiredTitle => 'Update erforderlich';
 
   @override
   String get updateRequiredMessage =>
-      'Install the latest TaybGo Driver version to continue.';
+      'Installiere die neueste Version von TaybGo Driver, um fortzufahren.';
 
   @override
   String latestVersionLabel(String version) {
-    return 'Latest version: $version';
+    return 'Neueste Version: $version';
   }
 
   @override
-  String get updateNow => 'Update now';
+  String get updateNow => 'Jetzt aktualisieren';
 
   @override
-  String get checkAgain => 'Check again';
+  String get checkAgain => 'Erneut prüfen';
 
   @override
   String get invalidUpdateUrl =>
-      'The update link is unavailable. Please try again.';
+      'Der Update-Link ist nicht verfügbar. Bitte versuche es erneut.';
 
   @override
-  String get couldNotOpenLink => 'Could not open this link.';
+  String get couldNotOpenLink => 'Dieser Link konnte nicht geöffnet werden.';
 
   @override
   String get driverApplication => 'Fahrerantrag';
@@ -189,7 +189,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get documents => 'Dokumente';
 
   @override
-  String get otherDocuments => 'Other Documents';
+  String get otherDocuments => 'Weitere Dokumente';
 
   @override
   String get reviewSubmit => 'Überprüfen & Absenden';
@@ -207,126 +207,127 @@ class AppLocalizationsDe extends AppLocalizations {
   String get address => 'Adresse';
 
   @override
-  String get addressStepTitle => 'Saved Address';
+  String get addressStepTitle => 'Gespeicherte Adresse';
 
   @override
   String get addressStepSubtitle =>
-      'Search for your home address and select the correct result from Google.';
+      'Suche nach deiner Wohnadresse und wähle das passende Ergebnis von Google aus.';
 
   @override
   String get addressOptionalSubtitle =>
-      'Required — select an address from Google so we can verify your service area.';
+      'Erforderlich — wähle eine Adresse über Google aus, damit wir dein Einsatzgebiet prüfen können.';
 
   @override
-  String get addressRequired => 'Please search for and select your address.';
+  String get addressRequired =>
+      'Bitte suche nach deiner Adresse und wähle sie aus.';
 
   @override
-  String get searchForAddress => 'Search for your address';
+  String get searchForAddress => 'Nach deiner Adresse suchen';
 
   @override
-  String get searchAddressHint =>
-      'Start typing a street, building, or place name';
+  String get searchAddressHint => 'Straßen-, Gebäude- oder Ortsnamen eingeben';
 
   @override
-  String get addressSelected => 'Address selected';
+  String get addressSelected => 'Adresse ausgewählt';
 
   @override
-  String get addressDetails => 'Address details';
+  String get addressDetails => 'Adressdetails';
 
   @override
   String get addressSearchUnavailable =>
-      'Address search is not configured for this build.';
+      'Die Adresssuche ist für diesen Build nicht konfiguriert.';
 
   @override
   String get addressSearchError =>
-      'We couldn\'t load address results. Check your connection and try again.';
+      'Adressvorschläge konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
   String get noAddressResults =>
-      'No matching addresses found. Try adding a city or postal code.';
+      'Keine passenden Adressen gefunden. Versuche Stadt oder PLZ hinzuzufügen.';
 
   @override
   String get selectAddressSuggestion =>
-      'Please select an address from the Google suggestions.';
+      'Bitte wähle eine Adresse aus den Google-Vorschlägen aus.';
 
   @override
   String get addressCoordinatesMissing =>
-      'This result is missing location details. Please choose another address.';
+      'Diesem Ergebnis fehlen Standortdaten. Bitte wähle eine andere Adresse.';
 
   @override
-  String get clearAddress => 'Clear address';
+  String get clearAddress => 'Adresse löschen';
 
   @override
-  String get addressLabel => 'Address label';
+  String get addressLabel => 'Adressbezeichnung';
 
   @override
-  String get addressLabelHint => 'e.g. Home';
+  String get addressLabelHint => 'z. B. Zuhause';
 
   @override
-  String get fullAddress => 'Full address';
+  String get fullAddress => 'Vollständige Adresse';
 
   @override
-  String get fullAddressHint => 'e.g. 12 King Street, Riyadh';
+  String get fullAddressHint => 'z. B. Hauptstraße 12, Berlin';
 
   @override
-  String get latitude => 'Latitude';
+  String get latitude => 'Breitengrad';
 
   @override
-  String get latitudeHint => 'e.g. 24.713600';
+  String get latitudeHint => 'z. B. 52.520000';
 
   @override
-  String get longitude => 'Longitude';
+  String get longitude => 'Längengrad';
 
   @override
-  String get longitudeHint => 'e.g. 46.675300';
+  String get longitudeHint => 'z. B. 13.405000';
 
   @override
-  String get useCurrentLocation => 'Use current location';
+  String get useCurrentLocation => 'Aktuellen Standort verwenden';
 
   @override
-  String get streetName => 'Street name';
+  String get streetName => 'Straßenname';
 
   @override
-  String get streetNameHint => 'e.g. King Street';
+  String get streetNameHint => 'z. B. Hauptstraße';
 
   @override
-  String get houseNumber => 'House number';
+  String get houseNumber => 'Hausnummer';
 
   @override
-  String get houseNumberHint => 'e.g. 12';
+  String get houseNumberHint => 'z. B. 12';
 
   @override
   String get city => 'Stadt';
 
   @override
-  String get cityHint => 'e.g. Riyadh';
+  String get cityHint => 'z. B. Berlin';
 
   @override
-  String get postalCode => 'Postal code';
+  String get postalCode => 'Postleitzahl';
 
   @override
-  String get postalCodeHint => 'e.g. 12345';
+  String get postalCodeHint => 'z. B. 10115';
 
   @override
-  String get country => 'Country';
+  String get country => 'Land';
 
   @override
-  String get countryHint => 'e.g. SA';
+  String get countryHint => 'z. B. DE';
 
   @override
   String get addressRequiredFields =>
-      'Label, latitude, longitude, and full address are required together.';
+      'Bezeichnung, Breitengrad, Längengrad und vollständige Adresse sind zusammen erforderlich.';
 
   @override
-  String get invalidLatitude => 'Enter a valid latitude between -90 and 90.';
+  String get invalidLatitude =>
+      'Gib einen gültigen Breitengrad zwischen -90 und 90 ein.';
 
   @override
   String get invalidLongitude =>
-      'Enter a valid longitude between -180 and 180.';
+      'Gib einen gültigen Längengrad zwischen -180 und 180 ein.';
 
   @override
   String get locationFetchFailed =>
-      'Unable to determine your current location.';
+      'Dein aktueller Standort konnte nicht ermittelt werden.';
 
   @override
   String get vehicleType => 'Fahrzeugtyp';
@@ -377,16 +378,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taxi => 'Taxi';
 
   @override
-  String get foodOrder => 'Food order';
+  String get foodOrder => 'Essensbestellung';
 
   @override
-  String get shippingOrder => 'Shipping order';
+  String get shippingOrder => 'Versandauftrag';
 
   @override
-  String get taxiRide => 'Taxi ride';
+  String get taxiRide => 'Taxifahrt';
 
   @override
-  String get allOrders => 'All';
+  String get allOrders => 'Alle';
 
   @override
   String get uploadDocuments => 'Dokumente hochladen';
@@ -398,13 +399,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get nationalId => 'Personalausweis';
 
   @override
-  String get healthInsuranceDocument => 'Health Insurance Document';
+  String get healthInsuranceDocument => 'Krankenversicherungsnachweis';
 
   @override
-  String get addressDocument => 'Address Document';
+  String get addressDocument => 'Adressnachweis';
 
   @override
-  String get bankDocument => 'Bank Document';
+  String get bankDocument => 'Banknachweis';
 
   @override
   String get vehicleRegistration => 'Fahrzeugschein';
@@ -444,18 +445,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wir prüfen Ihre Dokumente. Dies dauert normalerweise 24-48 Stunden.';
 
   @override
-  String get vehicleChangeWarningTitle => 'Vehicle changes need approval';
+  String get vehicleChangeWarningTitle =>
+      'Fahrzeugänderungen erfordern eine Genehmigung';
 
   @override
   String get vehicleChangeWarningMessage =>
-      'Changing your vehicle details will place your account on hold until the administration reviews and approves the update.';
+      'Wenn du deine Fahrzeugdaten änderst, wird dein Konto pausiert, bis die Verwaltung die Aktualisierung prüft und genehmigt.';
 
   @override
   String get vehicleChangeWarningNote =>
-      'You won\'t be able to go online or receive new orders while this review is in progress.';
+      'Während diese Prüfung läuft, kannst du nicht online gehen und keine neuen Aufträge annehmen.';
 
   @override
-  String get vehicleChangeWarningConfirm => 'Confirm and save';
+  String get vehicleChangeWarningConfirm => 'Bestätigen und speichern';
 
   @override
   String get home => 'Startseite';
@@ -572,10 +574,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get delivered => 'Geliefert';
 
   @override
-  String get expired => 'Expired';
+  String get expired => 'Abgelaufen';
 
   @override
-  String get restaurantDelivered => 'Restaurant delivered';
+  String get restaurantDelivered => 'Vom Restaurant geliefert';
 
   @override
   String get pickup => 'Abholung';
@@ -685,47 +687,47 @@ class AppLocalizationsDe extends AppLocalizations {
   String get deliveryFee => 'Liefergebühr';
 
   @override
-  String get driverDeliveryFee => 'Driver delivery fee';
+  String get driverDeliveryFee => 'Fahrer-Liefergebühr';
 
   @override
-  String get requiredVehicle => 'Required vehicle';
+  String get requiredVehicle => 'Erforderliches Fahrzeug';
 
   @override
-  String get packageDetails => 'Package details';
+  String get packageDetails => 'Paketdetails';
 
   @override
-  String get packageSize => 'Size';
+  String get packageSize => 'Größe';
 
   @override
-  String get packageWeight => 'Weight';
+  String get packageWeight => 'Gewicht';
 
   @override
-  String get packageContents => 'Contents';
+  String get packageContents => 'Inhalt';
 
   @override
-  String get rideDetails => 'Ride details';
+  String get rideDetails => 'Fahrtdetails';
 
   @override
-  String get deliveryInstructions => 'Instructions';
+  String get deliveryInstructions => 'Hinweise';
 
   @override
   String get typeDetailsUnavailable =>
-      'Additional details will appear when provided by dispatch.';
+      'Weitere Details erscheinen, sobald sie von der Disposition bereitgestellt werden.';
 
   @override
-  String get headToPassenger => 'Head to passenger';
+  String get headToPassenger => 'Zum Fahrgast fahren';
 
   @override
-  String get passengerDroppedOff => 'Passenger dropped off';
+  String get passengerDroppedOff => 'Fahrgast abgesetzt';
 
   @override
-  String get completeRide => 'Complete ride';
+  String get completeRide => 'Fahrt abschließen';
 
   @override
-  String get acceptRide => 'Accept ride';
+  String get acceptRide => 'Fahrt annehmen';
 
   @override
-  String get acceptShippingOrder => 'Accept shipment';
+  String get acceptShippingOrder => 'Sendung annehmen';
 
   @override
   String get total => 'Gesamt';
@@ -916,22 +918,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get editProfile => 'Profil bearbeiten';
 
   @override
-  String get currentAddress => 'Current address';
+  String get currentAddress => 'Aktuelle Adresse';
 
   @override
-  String get editAddress => 'Edit Address';
+  String get editAddress => 'Adresse bearbeiten';
 
   @override
-  String get saveAddress => 'Save Address';
+  String get saveAddress => 'Adresse speichern';
 
   @override
-  String get noAddressAdded => 'No address added yet';
+  String get noAddressAdded => 'Noch keine Adresse hinzugefügt';
 
   @override
-  String get addressUpdatedSuccessfully => 'Address updated successfully';
+  String get addressUpdatedSuccessfully => 'Adresse erfolgreich aktualisiert';
 
   @override
-  String get failedToUpdateAddress => 'Failed to update address';
+  String get failedToUpdateAddress =>
+      'Adresse konnte nicht aktualisiert werden';
 
   @override
   String get changePassword => 'Passwort ändern';
@@ -1411,12 +1414,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String applicationStepProgress(int current, int total) {
-    return 'Step $current of $total';
+    return 'Schritt $current von $total';
   }
 
   @override
   String applicationNextStep(String step) {
-    return 'Next: $step';
+    return 'Weiter: $step';
   }
 
   @override
@@ -1536,7 +1539,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String collectCashAmountReminder(String amount) {
-    return 'Collect $amount from the customer before completing.';
+    return 'Kassiere vor Abschluss $amount vom Kunden ein.';
   }
 
   @override
@@ -1649,13 +1652,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supportTicketClosed => 'Dieses Ticket ist geschlossen';
 
   @override
-  String get enterAge => 'Select your birthdate';
+  String get enterAge => 'Geburtsdatum auswählen';
 
   @override
-  String get carSize => 'Car Size';
+  String get carSize => 'Fahrzeugklasse';
 
   @override
-  String get selectCarSize => 'Select car size';
+  String get selectCarSize => 'Fahrzeugklasse auswählen';
 
   @override
   String get carSizeX => 'Standard (X)';
@@ -1670,131 +1673,135 @@ class AppLocalizationsDe extends AppLocalizations {
   String get carSizeBlack => 'Black';
 
   @override
-  String get vehicleMake => 'Vehicle Make';
+  String get vehicleMake => 'Fahrzeugmarke';
 
   @override
-  String get enterVehicleMake => 'e.g. Toyota, BMW';
+  String get enterVehicleMake => 'z. B. Toyota, BMW';
 
   @override
-  String get enterVehicleModel => 'e.g. Corolla, 3 Series';
+  String get enterVehicleModel => 'z. B. Corolla, 3er';
 
   @override
-  String get enterVehiclePlateNumber => 'e.g. W-AB 1234';
+  String get enterVehiclePlateNumber => 'z. B. B-AB 1234';
 
   @override
-  String get enterVehicleColor => 'e.g. White, Black';
+  String get enterVehicleColor => 'z. B. Weiß, Schwarz';
 
   @override
-  String get enterVehicleYear => 'e.g. 2020';
+  String get enterVehicleYear => 'z. B. 2020';
 
   @override
-  String get selectVehicleYear => 'Select vehicle year';
+  String get selectVehicleYear => 'Baujahr auswählen';
 
   @override
-  String get vehicleDetailsTitle => 'Vehicle Details';
+  String get vehicleDetailsTitle => 'Fahrzeugdetails';
 
   @override
-  String get vehicleDetailsSubtitle => 'Tell us more about your vehicle';
+  String get vehicleDetailsSubtitle => 'Erzähle uns mehr über dein Fahrzeug';
 
   @override
   String get stepDetails => 'Details';
 
   @override
-  String get stepDocuments => 'Documents';
+  String get stepDocuments => 'Dokumente';
 
   @override
-  String get documentsTitle => 'Upload Documents';
+  String get documentsTitle => 'Dokumente hochladen';
 
   @override
   String get documentsSubtitle =>
-      'Upload all required documents to complete your application';
+      'Lade alle erforderlichen Dokumente hoch, um deine Bewerbung abzuschließen';
 
   @override
-  String get tapToUpload => 'Tap to upload';
+  String get tapToUpload => 'Zum Hochladen tippen';
 
   @override
-  String get uploadingFile => 'Uploading...';
+  String get uploadingFile => 'Wird hochgeladen...';
 
   @override
-  String get uploadFailed => 'Upload failed. Tap to retry.';
+  String get uploadFailed => 'Upload fehlgeschlagen. Zum Wiederholen tippen.';
 
   @override
-  String get uploaded => 'Uploaded';
+  String get uploaded => 'Hochgeladen';
 
   @override
-  String get changePhoto => 'Change';
+  String get changePhoto => 'Ändern';
 
   @override
-  String get camera => 'Camera';
+  String get camera => 'Kamera';
 
   @override
-  String get gallery => 'Gallery';
+  String get gallery => 'Galerie';
 
   @override
   String get file => 'Datei';
 
   @override
-  String get pleaseEnterAge => 'Please select your birthdate';
+  String get pleaseEnterAge => 'Bitte wähle dein Geburtsdatum aus';
 
   @override
-  String get invalidAge => 'Drivers must be between 18 and 80 years old';
+  String get invalidAge => 'Fahrer müssen zwischen 18 und 80 Jahre alt sein';
 
   @override
-  String get pleaseSelectCarSize => 'Please select a car size';
+  String get pleaseSelectCarSize => 'Bitte wähle eine Fahrzeugklasse aus';
 
   @override
-  String get pleaseEnterPlateNumber => 'Please enter your vehicle plate number';
+  String get pleaseEnterPlateNumber => 'Bitte gib dein Kfz-Kennzeichen ein';
 
   @override
-  String get pleaseEnterVehicleColor => 'Please enter your vehicle color';
+  String get pleaseEnterVehicleColor => 'Bitte gib deine Fahrzeugfarbe ein';
 
   @override
-  String get pleaseEnterVehicleMake => 'Please enter your vehicle make';
+  String get pleaseEnterVehicleMake => 'Bitte gib deine Fahrzeugmarke ein';
 
   @override
-  String get pleaseEnterVehicleModel => 'Please enter your vehicle model';
+  String get pleaseEnterVehicleModel => 'Bitte gib dein Fahrzeugmodell ein';
 
   @override
-  String get pleaseEnterVehicleYear => 'Please enter your vehicle year';
+  String get pleaseEnterVehicleYear =>
+      'Bitte gib das Baujahr deines Fahrzeugs ein';
 
   @override
-  String get invalidVehicleYear => 'Please select a valid vehicle year';
+  String get invalidVehicleYear => 'Bitte wähle ein gültiges Baujahr aus';
 
   @override
-  String get dropOrder => 'Drop Order';
+  String get dropOrder => 'Auftrag abgeben';
 
   @override
   String get dropOrderDescription =>
-      'Return this accepted order to dispatch so another driver can take it.';
+      'Diesen angenommenen Auftrag an die Vermittlung zurückgeben, damit ein anderer Fahrer ihn übernehmen kann.';
 
   @override
   String get dropOrderConfirmation =>
-      'Are you sure you want to drop this order? It will be removed from your active orders.';
+      'Möchtest du diesen Auftrag wirklich abgeben? Er wird aus deinen aktiven Aufträgen entfernt.';
 
   @override
-  String get dropOrderWarning => 'This action is only available before pickup.';
+  String get dropOrderWarning =>
+      'Diese Aktion ist nur vor der Abholung verfügbar.';
 
   @override
-  String get keepOrder => 'Keep Order';
+  String get keepOrder => 'Auftrag behalten';
 
   @override
-  String get orderDroppedSuccessfully => 'Order returned to dispatch';
+  String get orderDroppedSuccessfully => 'Auftrag an Vermittlung zurückgegeben';
 
   @override
-  String get failedToDropOrder => 'Failed to drop order. Please try again.';
+  String get failedToDropOrder =>
+      'Auftrag konnte nicht abgegeben werden. Bitte erneut versuchen.';
 
   @override
   String get orderAlreadyTaken =>
-      'This order was already taken by another driver';
+      'Dieser Auftrag wurde bereits von einem anderen Fahrer angenommen';
 
   @override
-  String get orderSuggestionExpired => 'This order suggestion has expired';
+  String get orderSuggestionExpired => 'Dieses Auftragsangebot ist abgelaufen';
 
   @override
-  String get failedToAcceptOrder => 'Failed to accept order. Please try again.';
+  String get failedToAcceptOrder =>
+      'Auftrag konnte nicht angenommen werden. Bitte erneut versuchen.';
 
   @override
-  String get failedToRejectOrder => 'Failed to reject order';
+  String get failedToRejectOrder => 'Auftrag konnte nicht abgelehnt werden';
 
   @override
   String get changelog => 'Änderungsprotokoll';
@@ -1837,94 +1844,94 @@ class AppLocalizationsDe extends AppLocalizations {
   String get changelogRelease => 'Veröffentlichung';
 
   @override
-  String get changelogDateAug24 => '24 August 2026';
+  String get changelogDateAug24 => '24. August 2026';
 
   @override
   String get changelogVersion101618WebPlaces =>
-      'Address autocomplete on web now uses the supported Google Maps JavaScript API with compatibility fallback for existing Google Places projects.';
+      'Die Adress-Autovervollständigung im Web nutzt jetzt die unterstützte Google Maps JavaScript API mit Kompatibilitäts-Fallback für bestehende Google Places-Projekte.';
 
   @override
   String get changelogVersion101618AddressConfig =>
-      'Google Places configuration is centralized and supplied through the build environment without duplicating the key in Driver source files.';
+      'Die Google Places-Konfiguration ist zentralisiert und wird über die Build-Umgebung bereitgestellt, ohne den Schlüssel im Driver-Quellcode zu duplizieren.';
 
   @override
   String get changelogVersion101618ReleaseGuard =>
-      'Android release builds now block missing or malformed Places configuration before an unusable APK or App Bundle can be produced.';
+      'Android-Release-Builds blockieren jetzt fehlende oder fehlerhafte Places-Konfigurationen, bevor ein unbrauchbares APK oder App Bundle erstellt wird.';
 
   @override
   String get changelogVersion101618Release =>
-      'Released TaybGo Driver version 1.0.16+18.';
+      'TaybGo Driver Version 1.0.16+18 veröffentlicht.';
 
   @override
   String get changelogVersion101517Authentication =>
-      'Driver sign-in now follows the live backend policy and automatically uses password or OTP authentication when enabled for the driver role.';
+      'Die Fahrer-Anmeldung folgt jetzt der Live-Backend-Richtlinie und nutzt automatisch Passwort oder OTP, je nach Rollenkonfiguration.';
 
   @override
   String get changelogVersion101517Password =>
-      'Added secure password sign-in for driver accounts while keeping role-aware OTP support available for configured deployments.';
+      'Sichere Passwort-Anmeldung für Fahrerkonten hinzugefügt, während rollenbasierter OTP-Support weiterhin verfügbar bleibt.';
 
   @override
   String get changelogVersion101517Updates =>
-      'Added a required-update screen so unsupported app versions can be directed to the correct update without entering the app.';
+      'Bildschirm für erforderliche Updates hinzugefügt, damit veraltete App-Versionen direkt auf die Aktualisierung hingewiesen werden.';
 
   @override
   String get changelogVersion101517Legal =>
-      'Terms of Service and Privacy Policy links now come from the public application configuration and can be updated without a new app release.';
+      'Links zu Nutzungsbedingungen und Datenschutz stammen jetzt aus der öffentlichen App-Konfiguration und lassen sich ohne App-Update anpassen.';
 
   @override
   String get changelogVersion101517Reliability =>
-      'Improved anonymous authentication error handling, configuration fallback behavior, startup timeouts, validation feedback, and small-screen login layout.';
+      'Fehlerbehandlung, Konfigurations-Fallback, Start-Timeouts, Validierungsfeedback und das Login-Layout auf kleinen Bildschirmen verbessert.';
 
   @override
   String get changelogVersion101517Release =>
-      'Released TaybGo Driver version 1.0.15+17.';
+      'TaybGo Driver Version 1.0.15+17 veröffentlicht.';
 
   @override
-  String get changelogDateAug20 => '20 August 2026';
+  String get changelogDateAug20 => '20. August 2026';
 
   @override
   String get changelogVersion101416ApplicationFlow =>
-      'Redesigned the driver application into five focused steps with clearer progress, organized sections, better field guidance, and inline validation.';
+      'Die Fahrerbewerbung wurde in fünf klare Schritte mit besserem Fortschritt, strukturierten Abschnitten, Hilfetexten und direkter Validierung überarbeitet.';
 
   @override
   String get changelogVersion101416Address =>
-      'Refactored registration address entry around required Google Places search, a clear selected-address summary, complete structured address data, coordinates, and stronger validation.';
+      'Adresseingabe bei der Registrierung auf Google Places-Suche mit klarer Zusammenfassung, vollständigen Adressdaten, Koordinaten und strengerer Prüfung umgestellt.';
 
   @override
   String get changelogVersion101416ProfileAddress =>
-      'Edit Profile now shows the saved address in a compact card with an Edit Address action that opens a dedicated Google Places editor.';
+      'Profil bearbeiten zeigt die gespeicherte Adresse kompakt mit direktem Wechsel zum dedizierten Google Places-Editor an.';
 
   @override
   String get changelogVersion101416Vehicle =>
-      'Restored complete vehicle details and added the same vehicle-year selector to registration and Edit Profile, covering 1960 through next year.';
+      'Vollständige Fahrzeugdaten wiederhergestellt und die Baujahr-Auswahl (ab 1960) in Registrierung und Profilbearbeitung ergänzt.';
 
   @override
   String get changelogVersion101416Documents =>
-      'Improved required-document presentation, upload states, and registration error feedback.';
+      'Darstellung erforderlicher Dokumente, Upload-Status und Registrierungs-Fehlermeldungen verbessert.';
 
   @override
   String get changelogVersion101416DriverFee =>
-      'Incoming orders now show the driver\'s delivery fee instead of the customer total; paid order details show only that fee, while unpaid orders also show the amount to collect.';
+      'Eingehende Aufträge zeigen jetzt die Fahrer-Liefergebühr statt der Kundensumme; bezahlte Aufträge zeigen nur diese Gebühr, unbezahlte zusätzlich den einzukassierenden Betrag.';
 
   @override
   String get changelogVersion101416OrderTypes =>
-      'Added type-aware Food, Shipping, and Taxi experiences with package, vehicle, car-class, instruction, status, and action details where provided by the API.';
+      'Typgerechte Ansichten für Essen, Versand und Taxi inklusive Paket-, Fahrzeug-, Klassen-, Hinweis- und Statusdetails ergänzt.';
 
   @override
   String get changelogVersion101416History =>
-      'Added Food, Shipping, and Taxi filters to order history with clearer type badges and references.';
+      'Filter für Essen, Versand und Taxi sowie klarere Badges in der Auftragshistorie hinzugefügt.';
 
   @override
   String get changelogVersion101416Earnings =>
-      'Connected home and earnings summaries to driver earnings data, kept All Time as the default, and added date and order-type filters.';
+      'Startseiten- und Einnahmenübersichten mit Fahrer-Einnahmedaten verbunden, „Gesamter Zeitraum“ als Standard gesetzt und Datums-/Typfilter ergänzt.';
 
   @override
   String get changelogVersion101416Reliability =>
-      'Improved accepted-order refresh, active-order detail loading, API status handling, and fallback behavior when optional type-specific data is unavailable.';
+      'Aktualisierung angenommener Aufträge, Detail-Laden aktiver Aufträge, API-Statusbehandlung und Fallbacks verbessert.';
 
   @override
   String get changelogVersion101416Release =>
-      'Released driver app version 1.0.14+16.';
+      'Fahrer-App Version 1.0.14+16 veröffentlicht.';
 
   @override
   String get changelogDateAug9 => '9. August 2026';
@@ -2028,4 +2035,204 @@ class AppLocalizationsDe extends AppLocalizations {
   String notificationsUnreadCount(int count) {
     return '$count ungelesene Benachrichtigungen';
   }
+
+  @override
+  String get enterYourEmail => 'Geben Sie Ihre E-Mail-Adresse ein';
+
+  @override
+  String get pleaseEnterYourEmail => 'Bitte geben Sie Ihre E-Mail-Adresse ein';
+
+  @override
+  String get pleaseEnterValidEmail =>
+      'Bitte geben Sie eine gültige E-Mail-Adresse ein';
+
+  @override
+  String get emailRequiredTitle => 'E-Mail-Adresse hinzufügen';
+
+  @override
+  String get emailRequiredMessage =>
+      'Für alle TaybGo-Fahrer ist jetzt eine gültige E-Mail-Adresse erforderlich. Bitte fügen Sie Ihre E-Mail hinzu, um fortzufahren.';
+
+  @override
+  String get saveEmail => 'E-Mail speichern';
+
+  @override
+  String get cashToCollect => 'Bar zu kassieren';
+
+  @override
+  String cashToCollectAmount(String amount) {
+    return 'Bar zu kassieren: $amount';
+  }
+
+  @override
+  String get paidViaGiftCard => 'Per Geschenkkarte bezahlt';
+
+  @override
+  String get paidInFullViaWallet => 'Über Geschenkkarten-Guthaben bezahlt';
+
+  @override
+  String get ordersWillAppearHere => 'Deine Aufträge erscheinen hier';
+
+  @override
+  String get improveLiveLocationTitle => 'Live-Standort verbessern';
+
+  @override
+  String improveLiveLocationMessage(String permission) {
+    return 'Du bist jetzt online. Für die zuverlässigste Auftragsvermittlung und Routenverfolgung stelle den Standortzugriff auf „$permission“.';
+  }
+
+  @override
+  String get locationPermissionAlways => 'Immer';
+
+  @override
+  String get locationPermissionAllowAllTime => 'Immer zulassen';
+
+  @override
+  String get improveLiveLocationStepsIos =>
+      'Öffne Einstellungen, wähle Standort und dann Immer.';
+
+  @override
+  String get improveLiveLocationStepsAndroid =>
+      'Öffne App-Einstellungen, wähle Berechtigungen > Standort und dann Immer zulassen.';
+
+  @override
+  String get later => 'Später';
+
+  @override
+  String get openSettings => 'Einstellungen öffnen';
+
+  @override
+  String get pendingApprovalWhatHappensNext => 'Wie es weitergeht';
+
+  @override
+  String get pendingApprovalStepReview => 'Wir prüfen deine Bewerbung';
+
+  @override
+  String get pendingApprovalStepNotified =>
+      'Du wirst bei Genehmigung benachrichtigt';
+
+  @override
+  String get pendingApprovalStepStartEarning =>
+      'Starte und verdiene mit Lieferungen';
+
+  @override
+  String get selectLanguage => 'Sprache auswählen';
+
+  @override
+  String get orderIdCopied => 'Auftrags-ID kopiert';
+
+  @override
+  String get adminSupport => 'Admin-Support';
+
+  @override
+  String get navTurnLeft => 'Links abbiegen';
+
+  @override
+  String get navTurnRight => 'Rechts abbiegen';
+
+  @override
+  String get navSlightLeft => 'Leicht links abbiegen';
+
+  @override
+  String get navSlightRight => 'Leicht rechts abbiegen';
+
+  @override
+  String navTurnDirection(String direction) {
+    return 'Abbiegen ($direction)';
+  }
+
+  @override
+  String get navContinueStraight => 'Geradeaus weiter';
+
+  @override
+  String get navEnterRoundabout => 'In den Kreisverkehr einfahren';
+
+  @override
+  String get navArriveAtDestination => 'Ziel erreicht';
+
+  @override
+  String get navHeadTowards => 'Fahren Richtung';
+
+  @override
+  String get navContinue => 'Weiterfahren';
+
+  @override
+  String navOntoRoad(String instruction, String roadName) {
+    return '$instruction auf $roadName';
+  }
+
+  @override
+  String get navHeadTowardsDestination => 'Richtung Ziel fahren';
+
+  @override
+  String get couldNotGetLocation => 'Standort konnte nicht ermittelt werden';
+
+  @override
+  String get navDemoInstruction => 'Rechts abbiegen auf die Hauptstraße';
+
+  @override
+  String get generalMarket => 'General Market';
+
+  @override
+  String get orderUpdatedByStoreTitle => 'Auftrag vom Geschäft aktualisiert';
+
+  @override
+  String orderUpdatedByStoreCashNotice(String amount) {
+    return 'Dieser Auftrag wurde vor der Abholung vom Geschäft aktualisiert. Kassiere $amount beim Kunden.';
+  }
+
+  @override
+  String get newOfferAvailableBanner => 'Neues Lieferangebot verfügbar';
+
+  @override
+  String get viewOffer => 'Ansehen';
+
+  @override
+  String get changelogDateDec2 => '2. Dezember 2026';
+
+  @override
+  String get changelogDateOct17 => '17. Oktober 2026';
+
+  @override
+  String get changelogDateOct14 => '14. Oktober 2026';
+
+  @override
+  String get changelogVersion101923EmailGate =>
+      'Gültige Fahrer-E-Mail bei Bewerbung und Profilbearbeitung vorgeschrieben, geschützt durch eine blockierende E-Mail-Prüfung auf Tabs und eigenständigen Routen.';
+
+  @override
+  String get changelogVersion101923SplitAndMarket =>
+      'Allgemeiner-Markt-Badges, Bar-Einzugsbeträge nach Wallet-/Geschenkkartenabzug, Händler-Preisänderungs-Hinweise, bestätigte Lieferaktionen und synchronisierte Gebühr-+-Trinkgeld-Einnahmen hinzugefügt.';
+
+  @override
+  String get changelogVersion101923Notifications =>
+      'Live-Aktualisierung von Benachrichtigungen sowie Tipp-Navigation für Bestellungen, Versandangebote, Fahrer-Verifizierungen und Support-Tickets hinzugefügt.';
+
+  @override
+  String get changelogVersion101923NavigationUx =>
+      'Sichere Zurück-Navigation, manöverbasierte lokalisierte Abbiegehinweise, responsiven Support-Zugang bei ausstehender Genehmigung sowie RTL-sichere Abstände hinzugefügt.';
+
+  @override
+  String get changelogVersion101923Translations =>
+      '100 % Übersetzungsparität für alle 11 unterstützten Fahrer-Sprachen erreicht.';
+
+  @override
+  String get changelogVersion101923Release =>
+      'TaybGo Driver Version 1.0.19+23 veröffentlicht.';
+
+  @override
+  String get changelogVersion101822Euros =>
+      'Euro einheitlich auf Startseite, Bestellposten und Gesamtsummen, Liefergebühren, Trinkgeldern, Einnahmen und Profilsummen angezeigt.';
+
+  @override
+  String get changelogVersion101822Release =>
+      'TaybGo Driver Version 1.0.18+22 veröffentlicht.';
+
+  @override
+  String get changelogVersion101721Inbox =>
+      'Live-Badge für ungelesene Benachrichtigungen, dauerhafte Gelesen-Synchronisierung, einheitliche Abmeldebereinigung und Benachrichtigungston-Einstellungen hinzugefügt.';
+
+  @override
+  String get changelogVersion101721Release =>
+      'TaybGo Driver Version 1.0.17+21 veröffentlicht.';
 }

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../core/config/release_info.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/notification_settings_provider.dart';
+import '../../../core/router/navigation_helpers.dart';
 import '../../../core/services/notification_preferences_service.dart';
 import '../../../core/theme/app_colors.dart';
 
@@ -60,7 +60,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             child: Icon(Icons.arrow_back, color: textColor, size: 18),
           ),
-          onPressed: () => context.pop(),
+          onPressed: () => safePopOrGoHome(context),
         ),
       ),
       body: ListView(

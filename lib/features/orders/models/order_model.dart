@@ -323,6 +323,12 @@ class OrderModel {
   // Restaurant info (for food orders)
   final int? restaurantId;
   final String? restaurantName;
+  final String? restaurantStoreType;
+
+  // Seller live edit / cash override history
+  final bool hasSellerPriceOverride;
+  final DateTime? sellerPriceOverrideAt;
+  final double? sellerOverridePreviousTotal;
 
   // Type-specific requirements
   final String? deliveryInstructions;
@@ -350,6 +356,9 @@ class OrderModel {
   // Payment
   final PaymentType? paymentType;
   final bool? isPaid;
+  final double giftCardAmountApplied;
+  final double cardAmountDue;
+  final double cashAmountDue;
 
   // Timestamps
   final DateTime createdAt;
@@ -375,6 +384,10 @@ class OrderModel {
     this.customerPhone,
     this.restaurantId,
     this.restaurantName,
+    this.restaurantStoreType,
+    this.hasSellerPriceOverride = false,
+    this.sellerPriceOverrideAt,
+    this.sellerOverridePreviousTotal,
     this.deliveryInstructions,
     this.requestedVehicleType,
     this.requestedDeliveryType,
@@ -391,19 +404,34 @@ class OrderModel {
     required this.estimatedMinutes,
     this.paymentType,
     this.isPaid,
+    this.giftCardAmountApplied = 0,
+    this.cardAmountDue = 0,
+    double? cashAmountDue,
     this.items = const [],
     DateTime? createdAt,
     this.acceptedAt,
     this.completedAt,
   }) : hasDriverDeliveryFee = hasDriverDeliveryFee ?? driverDeliveryFee != 0,
+       cashAmountDue =
+           cashAmountDue ??
+           (paymentType == PaymentType.cash && isPaid != true ? total : 0.0),
        createdAt = createdAt ?? DateTime.now();
 
   /// Whether we have a confirmed paid/unpaid value we can safely show.
-  bool get hasPaymentInfo => isPaid != null;
+  bool get hasPaymentInfo => isPaid != null || hasGiftCardApplied || hasCashToCollect;
 
-  /// Whether the driver needs to collect cash from the customer
-  bool get needsCashCollection =>
-      paymentType == PaymentType.cash && isPaid == false;
+  bool get hasGiftCardApplied => giftCardAmountApplied > 0.009;
+
+  bool get hasCashToCollect => cashAmountDue > 0.009;
+
+  bool get isGeneralMarket =>
+      restaurantStoreType?.trim().toUpperCase() == 'GENERAL_MARKET';
+
+  bool get isPaidViaWalletOnly =>
+      hasGiftCardApplied && cashAmountDue <= 0.009 && cardAmountDue <= 0.009;
+
+  /// Whether the driver needs to collect cash from the customer.
+  bool get needsCashCollection => hasCashToCollect && isPaid != true;
 
   // Computed properties for backward compatibility
   double get price => deliveryFee > 0 ? deliveryFee : total;
@@ -411,12 +439,17 @@ class OrderModel {
   String get formattedPrice => '€${price.toStringAsFixed(2)}';
   String get formattedTip => '€${tip.toStringAsFixed(2)}';
   String get formattedTotal => '€${total.toStringAsFixed(2)}';
+  String get formattedGiftCardApplied =>
+      '€${giftCardAmountApplied.toStringAsFixed(2)}';
+  String get formattedCardAmountDue => '€${cardAmountDue.toStringAsFixed(2)}';
+  String get formattedCashToCollect => '€${cashAmountDue.toStringAsFixed(2)}';
   String get formattedDistance => '${distance.toStringAsFixed(1)} km';
   String get formattedSubtotal => '€${subtotal.toStringAsFixed(2)}';
   String get formattedDeliveryFee => '€${deliveryFee.toStringAsFixed(2)}';
   String get formattedDriverDeliveryFee =>
       hasDriverDeliveryFee ? '€${driverDeliveryFee.toStringAsFixed(2)}' : '—';
-  bool get shouldShowCustomerTotal => isPaid == false;
+  bool get shouldShowCustomerTotal =>
+      isPaid == false || hasGiftCardApplied || hasCashToCollect;
   bool get hasDeliveryInstructions =>
       deliveryInstructions != null && deliveryInstructions!.trim().isNotEmpty;
 
@@ -504,12 +537,14 @@ class OrderModel {
     // Parse restaurant info
     int? restaurantId;
     String restaurantName = '';
+    String? restaurantStoreType;
     if (json['restaurant'] != null) {
       final restaurant = json['restaurant'];
       restaurantId = restaurant['id'];
       restaurantName = restaurant['name'] ?? '';
+      restaurantStoreType = restaurant['store_type']?.toString();
       debugPrint(
-        '[OrderModel] Restaurant (from object): id=$restaurantId, name=$restaurantName',
+        '[OrderModel] Restaurant (from object): id=$restaurantId, name=$restaurantName, storeType=$restaurantStoreType',
       );
       debugPrint(
         '[OrderModel] Restaurant coords: lat=${restaurant['lat']}, lng=${restaurant['lng']}',
@@ -517,10 +552,12 @@ class OrderModel {
     } else {
       restaurantId = json['restaurant_id'];
       restaurantName = json['restaurant_name'] ?? '';
+      restaurantStoreType = json['restaurant_store_type']?.toString();
       debugPrint(
-        '[OrderModel] Restaurant (from fields): id=$restaurantId, name=$restaurantName',
+        '[OrderModel] Restaurant (from fields): id=$restaurantId, name=$restaurantName, storeType=$restaurantStoreType',
       );
     }
+    restaurantStoreType ??= json['restaurant_store_type']?.toString();
 
     // Parse pickup address (can be string or object)
     String pickupAddr = '';
@@ -931,6 +968,15 @@ class OrderModel {
               json['is_paid'] == '1' ||
               json['is_paid'] == 'true')
         : null;
+    final giftCardAmountApplied = json['gift_card_amount_applied'] != null
+        ? _parseDouble(json['gift_card_amount_applied'])
+        : null;
+    final cardAmountDue = json['card_amount_due'] != null
+        ? _parseDouble(json['card_amount_due'])
+        : null;
+    final cashAmountDue = json['cash_amount_due'] != null
+        ? _parseDouble(json['cash_amount_due'])
+        : null;
 
     final requestedVehicleType = OrderVehicleType.fromApi(
       json['requested_vehicle_type'],
@@ -959,6 +1005,35 @@ class OrderModel {
             .toList() ??
         const <AllowedOrderStatusOption>[];
 
+    Map<String, dynamic>? overrideChangeRequest;
+    final latestChangeRaw = json['latest_change_request'];
+    if (latestChangeRaw is Map &&
+        latestChangeRaw['applied_by_seller_override'] == true) {
+      overrideChangeRequest = Map<String, dynamic>.from(latestChangeRaw);
+    }
+    if (overrideChangeRequest == null &&
+        json['change_request_history'] is List) {
+      for (final entry in json['change_request_history'] as List) {
+        if (entry is Map && entry['applied_by_seller_override'] == true) {
+          overrideChangeRequest = Map<String, dynamic>.from(entry);
+          break;
+        }
+      }
+    }
+    final hasSellerPriceOverride = overrideChangeRequest != null;
+    final sellerPriceOverrideAt = overrideChangeRequest != null
+        ? _parseDateTime(
+            overrideChangeRequest['applied_at'] ??
+                overrideChangeRequest['decided_at'] ??
+                overrideChangeRequest['updated_at'] ??
+                overrideChangeRequest['created_at'],
+          )
+        : null;
+    final rawPrevTotal = overrideChangeRequest?['original_total_amount'];
+    final sellerOverridePreviousTotal = rawPrevTotal != null
+        ? _parseDouble(rawPrevTotal)
+        : null;
+
     return OrderModel(
       id: orderId,
       orderType: orderType,
@@ -978,6 +1053,10 @@ class OrderModel {
       customerPhone: customerPhone,
       restaurantId: restaurantId,
       restaurantName: restaurantName,
+      restaurantStoreType: restaurantStoreType,
+      hasSellerPriceOverride: hasSellerPriceOverride,
+      sellerPriceOverrideAt: sellerPriceOverrideAt,
+      sellerOverridePreviousTotal: sellerOverridePreviousTotal,
       deliveryInstructions: json['delivery_instructions']?.toString(),
       requestedVehicleType: requestedVehicleType,
       requestedDeliveryType: requestedDeliveryType,
@@ -994,6 +1073,9 @@ class OrderModel {
       estimatedMinutes: estimatedMinutes,
       paymentType: paymentType,
       isPaid: isPaid,
+      giftCardAmountApplied: giftCardAmountApplied ?? 0.0,
+      cardAmountDue: cardAmountDue ?? 0.0,
+      cashAmountDue: cashAmountDue,
       items: orderItems,
       createdAt: _parseDateTime(json['created_at']) ?? DateTime.now(),
       acceptedAt: _parseDateTime(json['accepted_at']),
@@ -1010,6 +1092,13 @@ class OrderModel {
       'pickup_name': pickupName,
       'dropoff_address': dropoffAddress,
       'customer_name': customerName,
+      if (restaurantStoreType != null)
+        'restaurant_store_type': restaurantStoreType,
+      if (hasSellerPriceOverride) 'has_seller_price_override': true,
+      if (sellerPriceOverrideAt != null)
+        'seller_price_override_at': sellerPriceOverrideAt!.toIso8601String(),
+      if (sellerOverridePreviousTotal != null)
+        'seller_override_previous_total': sellerOverridePreviousTotal,
       'delivery_instructions': deliveryInstructions,
       'requested_vehicle_type': requestedVehicleType?.apiValue,
       'requested_delivery_type': requestedDeliveryType?.apiValue,
@@ -1022,6 +1111,10 @@ class OrderModel {
       if (hasDriverDeliveryFee) 'driver_delivery_fee': driverDeliveryFee,
       'payment_type': paymentType?.apiValue,
       'is_paid': isPaid,
+      if (hasGiftCardApplied)
+        'gift_card_amount_applied': giftCardAmountApplied,
+      if (cardAmountDue > 0) 'card_amount_due': cardAmountDue,
+      if (hasCashToCollect) 'cash_amount_due': cashAmountDue,
       'distance': distance,
       'estimated_minutes': estimatedMinutes,
     };
@@ -1046,6 +1139,10 @@ class OrderModel {
     String? customerPhone,
     int? restaurantId,
     String? restaurantName,
+    String? restaurantStoreType,
+    bool? hasSellerPriceOverride,
+    DateTime? sellerPriceOverrideAt,
+    double? sellerOverridePreviousTotal,
     String? deliveryInstructions,
     OrderVehicleType? requestedVehicleType,
     OrderVehicleType? requestedDeliveryType,
@@ -1062,6 +1159,9 @@ class OrderModel {
     int? estimatedMinutes,
     PaymentType? paymentType,
     bool? isPaid,
+    double? giftCardAmountApplied,
+    double? cardAmountDue,
+    double? cashAmountDue,
     List<OrderItem>? items,
     DateTime? createdAt,
     DateTime? acceptedAt,
@@ -1086,6 +1186,13 @@ class OrderModel {
       customerPhone: customerPhone ?? this.customerPhone,
       restaurantId: restaurantId ?? this.restaurantId,
       restaurantName: restaurantName ?? this.restaurantName,
+      restaurantStoreType: restaurantStoreType ?? this.restaurantStoreType,
+      hasSellerPriceOverride:
+          hasSellerPriceOverride ?? this.hasSellerPriceOverride,
+      sellerPriceOverrideAt:
+          sellerPriceOverrideAt ?? this.sellerPriceOverrideAt,
+      sellerOverridePreviousTotal:
+          sellerOverridePreviousTotal ?? this.sellerOverridePreviousTotal,
       deliveryInstructions: deliveryInstructions ?? this.deliveryInstructions,
       requestedVehicleType: requestedVehicleType ?? this.requestedVehicleType,
       requestedDeliveryType:
@@ -1105,6 +1212,10 @@ class OrderModel {
       estimatedMinutes: estimatedMinutes ?? this.estimatedMinutes,
       paymentType: paymentType ?? this.paymentType,
       isPaid: isPaid ?? this.isPaid,
+      giftCardAmountApplied:
+          giftCardAmountApplied ?? this.giftCardAmountApplied,
+      cardAmountDue: cardAmountDue ?? this.cardAmountDue,
+      cashAmountDue: cashAmountDue ?? this.cashAmountDue,
       items: items ?? this.items,
       createdAt: createdAt ?? this.createdAt,
       acceptedAt: acceptedAt ?? this.acceptedAt,

@@ -11,6 +11,7 @@ import '../../../core/constants/route_constants.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/order_provider.dart';
 import '../../../core/providers/tour_provider.dart';
+import '../../../core/router/navigation_helpers.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../orders/models/order_model.dart';
@@ -46,11 +47,27 @@ class _NavigationScreenState extends State<NavigationScreen> {
   String? _locationErrorMessage;
   bool _isTourMode = false;
   bool _hasFreshOrderDetails = false;
+  bool _useLocalizedDefaults = false;
+  String? _lastManeuverType;
+  String? _lastManeuverModifier;
 
   @override
   void initState() {
     super.initState();
     _loadOrder();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_useLocalizedDefaults) {
+      final l10n = AppLocalizations.of(context);
+      if (l10n != null && _order != null) {
+        _currentInstruction = l10n.navDemoInstruction;
+        _timeRemaining = '${_order!.estimatedMinutes} ${l10n.min}';
+        _useLocalizedDefaults = false;
+      }
+    }
   }
 
   @override
@@ -95,9 +112,8 @@ class _NavigationScreenState extends State<NavigationScreen> {
           (_order!.pickupLat ?? 37.7749) + 0.002,
           (_order!.pickupLng ?? -122.4194) + 0.001,
         );
-        _currentInstruction = 'Turn right onto Main Street';
+        _useLocalizedDefaults = true;
         _distanceRemaining = _order!.formattedDistance;
-        _timeRemaining = '${_order!.estimatedMinutes} min';
         _routePoints = [
           _currentLocation!,
           if (_pickupLocation != null) _pickupLocation!,
@@ -109,8 +125,25 @@ class _NavigationScreenState extends State<NavigationScreen> {
         _refreshOrderDetails(orderProvider);
       }
     } else {
-      setState(() => _isLoading = false);
+      _loadUncachedOrder(orderProvider);
     }
+  }
+
+  Future<void> _loadUncachedOrder(OrderProvider orderProvider) async {
+    final freshOrder = await orderProvider.fetchOrderDetails(widget.orderId);
+    if (!mounted) return;
+
+    if (freshOrder == null) {
+      setState(() => _isLoading = false);
+      return;
+    }
+
+    setState(() {
+      _order = freshOrder;
+      _hasFreshOrderDetails = true;
+      _syncRouteTarget(freshOrder.status);
+    });
+    _initLocation();
   }
 
   void _syncRouteTarget(OrderStatus status) {
@@ -141,6 +174,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
   Future<void> _initLocation() async {
     final result = await _locationService.getCurrentLocation();
 
+    if (!mounted) return;
     if (result.success && result.position != null) {
       _currentLocation = LatLng(
         result.position!.latitude,
@@ -160,9 +194,11 @@ class _NavigationScreenState extends State<NavigationScreen> {
       _fetchRoute();
     } else {
       // Fallback to pickup location if GPS fails
+      final l10n = AppLocalizations.of(context);
       setState(() {
         _locationError = true;
-        _locationErrorMessage = result.message ?? 'Could not get location';
+        _locationErrorMessage =
+            result.message ?? l10n?.couldNotGetLocation ?? 'Could not get location';
         // Use pickup as fallback
         if (_order?.pickupLat != null && _order?.pickupLng != null) {
           _currentLocation = LatLng(
@@ -240,6 +276,8 @@ class _NavigationScreenState extends State<NavigationScreen> {
       );
 
       final response = await http.get(url);
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context);
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -256,30 +294,39 @@ class _NavigationScreenState extends State<NavigationScreen> {
           final duration = route['duration'] / 60;
 
           _distanceRemaining = '${distance.toStringAsFixed(1)} km';
-          _timeRemaining = '${duration.toInt()} min';
+          _timeRemaining = '${duration.toInt()} ${l10n?.min ?? 'min'}';
 
           if (route['legs'] != null && route['legs'].isNotEmpty) {
             final steps = route['legs'][0]['steps'] as List;
             if (steps.isNotEmpty && steps.length > 1) {
               final nextStep = steps[1];
               final maneuver = nextStep['maneuver'];
-              final name = nextStep['name'] ?? 'the road';
+              final name = nextStep['name'] ?? '';
+              _lastManeuverType = maneuver['type']?.toString();
+              _lastManeuverModifier = maneuver['modifier']?.toString();
               _currentInstruction = _formatInstruction(
-                maneuver['type'],
-                maneuver['modifier'],
-                name,
+                _lastManeuverType,
+                _lastManeuverModifier,
+                name.toString(),
               );
             } else {
-              _currentInstruction = 'Continue straight';
+              _lastManeuverType = 'continue';
+              _lastManeuverModifier = null;
+              _currentInstruction =
+                  l10n?.navContinueStraight ?? 'Continue straight';
             }
           }
         }
       }
     } catch (e) {
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context);
       _routePoints = [_currentLocation!, _targetLocation!];
-      _currentInstruction = 'Head towards destination';
+      _currentInstruction =
+          l10n?.navHeadTowardsDestination ?? 'Head towards destination';
       _distanceRemaining = _order?.formattedDistance ?? '-- km';
-      _timeRemaining = '${_order?.estimatedMinutes ?? '--'} min';
+      _timeRemaining =
+          '${_order?.estimatedMinutes ?? '--'} ${l10n?.min ?? 'min'}';
     }
 
     if (mounted) {
@@ -300,54 +347,69 @@ class _NavigationScreenState extends State<NavigationScreen> {
   }
 
   String _formatInstruction(String? type, String? modifier, String roadName) {
+    final l10n = AppLocalizations.of(context);
     String instruction;
 
     switch (type) {
       case 'turn':
         if (modifier == 'left') {
-          instruction = 'Turn left';
+          instruction = l10n?.navTurnLeft ?? 'Turn left';
         } else if (modifier == 'right') {
-          instruction = 'Turn right';
+          instruction = l10n?.navTurnRight ?? 'Turn right';
         } else if (modifier == 'slight left') {
-          instruction = 'Slight left';
+          instruction = l10n?.navSlightLeft ?? 'Slight left';
         } else if (modifier == 'slight right') {
-          instruction = 'Slight right';
+          instruction = l10n?.navSlightRight ?? 'Slight right';
         } else {
-          instruction = 'Turn $modifier';
+          final dir = modifier ?? '';
+          instruction = l10n?.navTurnDirection(dir) ?? 'Turn $dir';
         }
         break;
       case 'continue':
-        instruction = 'Continue straight';
+        instruction = l10n?.navContinueStraight ?? 'Continue straight';
         break;
       case 'roundabout':
-        instruction = 'Enter roundabout';
+        instruction = l10n?.navEnterRoundabout ?? 'Enter roundabout';
         break;
       case 'arrive':
-        instruction = 'Arrive at destination';
+        instruction = l10n?.navArriveAtDestination ?? 'Arrive at destination';
         break;
       case 'depart':
-        instruction = 'Head towards';
+        instruction = l10n?.navHeadTowards ?? 'Head towards';
         break;
       default:
-        instruction = 'Continue';
+        instruction = l10n?.navContinue ?? 'Continue';
     }
 
-    if (roadName.isNotEmpty && roadName != 'the road') {
-      instruction += ' onto $roadName';
+    final cleanRoad = roadName.trim();
+    if (cleanRoad.isNotEmpty && cleanRoad != 'the road') {
+      instruction = l10n != null
+          ? l10n.navOntoRoad(instruction, cleanRoad)
+          : '$instruction onto $cleanRoad';
     }
 
     return instruction;
   }
 
   IconData _getInstructionIcon() {
-    if (_currentInstruction.toLowerCase().contains('left')) {
-      return Icons.turn_left;
-    } else if (_currentInstruction.toLowerCase().contains('right')) {
+    switch (_lastManeuverType) {
+      case 'turn':
+        if (_lastManeuverModifier == 'left' ||
+            _lastManeuverModifier == 'slight left') {
+          return Icons.turn_left;
+        }
+        if (_lastManeuverModifier == 'right' ||
+            _lastManeuverModifier == 'slight right') {
+          return Icons.turn_right;
+        }
+        break;
+      case 'roundabout':
+        return Icons.roundabout_left;
+      case 'arrive':
+        return Icons.flag;
+    }
+    if (_isTourMode) {
       return Icons.turn_right;
-    } else if (_currentInstruction.toLowerCase().contains('roundabout')) {
-      return Icons.roundabout_left;
-    } else if (_currentInstruction.toLowerCase().contains('arrive')) {
-      return Icons.flag;
     }
     return Icons.straight;
   }
@@ -376,7 +438,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
     if (order == null) return;
 
     final message = _hasFreshOrderDetails && order.needsCashCollection
-        ? '${l10n.collectCashReminder}\n\n${l10n.completeOrderConfirmation}'
+        ? '${l10n.collectCashAmountReminder(order.formattedCashToCollect)}\n\n${l10n.completeOrderConfirmation}'
         : l10n.completeOrderConfirmation;
 
     final confirmed = await showOrderActionConfirmationSheet(
@@ -482,7 +544,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
       });
 
       if (success && newStatus == OrderStatus.completed) {
-        context.pop();
+        safePopOrGoHome(context);
       } else if (!success) {
         final l10n = AppLocalizations.of(context)!;
         final error = orderProvider.error ?? l10n.failedToUpdateStatus;
@@ -517,7 +579,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
               Text(l10n.orderNotFound, style: TextStyle(color: secondaryColor)),
               const SizedBox(height: 16),
               TextButton(
-                onPressed: () => context.pop(),
+                onPressed: () => safePopOrGoHome(context),
                 child: Text(l10n.goBack),
               ),
             ],
@@ -586,7 +648,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
                 children: [
                   _buildIconButton(
                     icon: Icons.close,
-                    onPressed: () => context.pop(),
+                    onPressed: () => safePopOrGoHome(context),
                     surfaceColor: surfaceColor,
                     iconColor: textColor,
                   ),
@@ -901,20 +963,40 @@ class _NavigationScreenState extends State<NavigationScreen> {
         // Status
         _buildStatusChip(order.status, l10n),
         const Spacer(),
-        // Earnings
+        // Earnings / Cash collection
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
-            color: AppColors.success.withValues(alpha: 0.1),
+            color: (order.needsCashCollection
+                    ? AppColors.error
+                    : AppColors.success)
+                .withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(6),
           ),
-          child: Text(
-            order.formattedTotal,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: AppColors.success,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (order.needsCashCollection) ...[
+                const Icon(
+                  Icons.payments_outlined,
+                  size: 14,
+                  color: AppColors.error,
+                ),
+                const SizedBox(width: 4),
+              ],
+              Text(
+                order.needsCashCollection
+                    ? order.formattedCashToCollect
+                    : order.formattedDriverDeliveryFee,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: order.needsCashCollection
+                      ? AppColors.error
+                      : AppColors.success,
+                ),
+              ),
+            ],
           ),
         ),
       ],
@@ -970,6 +1052,13 @@ class _NavigationScreenState extends State<NavigationScreen> {
     }
 
     final color = isPaid ? AppColors.success : AppColors.error;
+    final headline = needsCash
+        ? l10n.cashToCollectAmount(order.formattedCashToCollect)
+        : (order.isPaidViaWalletOnly
+              ? l10n.paidInFullViaWallet
+              : l10n.orderPaid);
+    final showGiftCardLine =
+        order.hasGiftCardApplied && !(isPaid && order.isPaidViaWalletOnly);
 
     return Container(
       width: double.infinity,
@@ -987,12 +1076,30 @@ class _NavigationScreenState extends State<NavigationScreen> {
             color: color,
           ),
           const SizedBox(width: 8),
-          Text(
-            isPaid ? l10n.orderPaid : l10n.collectCash,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: color,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  headline,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: color,
+                  ),
+                ),
+                if (showGiftCardLine) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    '${l10n.paidViaGiftCard}: -${order.formattedGiftCardApplied}',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.success,
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
         ],

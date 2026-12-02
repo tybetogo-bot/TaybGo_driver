@@ -465,13 +465,7 @@ Future<void> _showNotification({
         cancelNotification: false,
         showsUserInterface: false,
       ),
-    ] else if (isOrderNotification && orderId != null)
-      const AndroidNotificationAction(
-        _rejectOrderActionId,
-        'Reject',
-        cancelNotification: true,
-        showsUserInterface: false,
-      ),
+    ],
   ];
 
   if (canShow != null && !await canShow()) return;
@@ -564,6 +558,11 @@ class FcmService {
 
   final _foregroundMessages = StreamController<void>.broadcast();
   Stream<void> get foregroundMessages => _foregroundMessages.stream;
+
+  final _foregroundPayloads =
+      StreamController<Map<String, dynamic>>.broadcast();
+  Stream<Map<String, dynamic>> get foregroundPayloads =>
+      _foregroundPayloads.stream;
 
   bool _pushActive = false;
   int _pushGeneration = 0;
@@ -792,7 +791,10 @@ class FcmService {
   }
 
   Future<void> _handleForegroundMessage(RemoteMessage message) {
-    if (_pushActive) _foregroundMessages.add(null);
+    if (_pushActive) {
+      _foregroundMessages.add(null);
+      _foregroundPayloads.add(Map<String, dynamic>.from(message.data));
+    }
     final generation = _pushGeneration;
     final result = _notificationWork.then<void>((_) async {
       if (!_isCurrent(generation)) return;

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.19+23 — 2 December 2026
+
+- Required valid email during driver application and profile edits, and enforced `MandatoryEmailGate` across both the main shell and all standalone post-application routes.
+- Added General Market store badges, Wallet/Gift Card + Cash split **Cash to Collect** breakdowns, Seller Price Override audit notices, full history sync, and confirmed order status transitions with `driver_delivery_fee + tip` earnings tracking.
+- Added unified deep-link notification routing (`order_*`, `dispatch_offer`, `support*`, `driver_verification`), live foreground/timer inbox refresh across tabs, cold/warm push routing, and cleaned up non-offer order push actions.
+- Added safe back navigation (`safePopOrGoHome`), Pending Approval responsive support flow, maneuver-based localized turn-by-turn navigation, and RTL directional spacing across screens.
+- Achieved 100% translation parity across all 11 driver languages (`675` keys per `.arb`).
+
 ## 1.0.18+22 — 17 October 2026
 
 - Display euros throughout home, orders, delivery fees, tips, earnings, and profile totals. Numeric amounts and precision are unchanged.

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/router/navigation_helpers.dart';
 import '../../../core/theme/app_colors.dart';
 
 class ChangelogScreen extends StatelessWidget {
@@ -24,7 +24,7 @@ class ChangelogScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () => context.pop(),
+          onPressed: () => safePopOrGoHome(context),
           icon: const Icon(Icons.arrow_back),
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
         ),
@@ -400,10 +400,78 @@ class ChangelogScreen extends StatelessWidget {
 
   List<_ChangelogRelease> _buildReleases(AppLocalizations l10n) => [
     _ChangelogRelease(
+      version: '1.0.19+23',
+      build: '23',
+      date: l10n.changelogDateDec2,
+      isCurrent: true,
+      sections: [
+        _ChangelogSection(
+          title: l10n.changelogHighlights,
+          icon: Icons.verified_user_outlined,
+          items: [
+            l10n.changelogVersion101923EmailGate,
+            l10n.changelogVersion101923SplitAndMarket,
+          ],
+        ),
+        _ChangelogSection(
+          title: l10n.changelogImprovements,
+          icon: Icons.notifications_active_outlined,
+          items: [
+            l10n.changelogVersion101923Notifications,
+            l10n.changelogVersion101923NavigationUx,
+          ],
+        ),
+        _ChangelogSection(
+          title: l10n.changelogFixes,
+          icon: Icons.translate_rounded,
+          items: [l10n.changelogVersion101923Translations],
+        ),
+        _ChangelogSection(
+          title: l10n.changelogRelease,
+          icon: Icons.rocket_launch_outlined,
+          items: [l10n.changelogVersion101923Release],
+        ),
+      ],
+    ),
+    _ChangelogRelease(
+      version: '1.0.18+22',
+      build: '22',
+      date: l10n.changelogDateOct17,
+      sections: [
+        _ChangelogSection(
+          title: l10n.changelogImprovements,
+          icon: Icons.euro_rounded,
+          items: [l10n.changelogVersion101822Euros],
+        ),
+        _ChangelogSection(
+          title: l10n.changelogRelease,
+          icon: Icons.rocket_launch_outlined,
+          items: [l10n.changelogVersion101822Release],
+        ),
+      ],
+    ),
+    _ChangelogRelease(
+      version: '1.0.17+21',
+      build: '21',
+      date: l10n.changelogDateOct14,
+      sections: [
+        _ChangelogSection(
+          title: l10n.changelogHighlights,
+          icon: Icons.notifications_outlined,
+          items: [l10n.changelogVersion101721Inbox],
+        ),
+        _ChangelogSection(
+          title: l10n.changelogRelease,
+          icon: Icons.rocket_launch_outlined,
+          items: [l10n.changelogVersion101721Release],
+        ),
+      ],
+    ),
+    _ChangelogRelease(
       version: '1.0.16+18',
       build: '18',
       date: l10n.changelogDateAug24,
-      isCurrent: true,
+      isCurrent: false,
       sections: [
         _ChangelogSection(
           title: l10n.changelogImprovements,

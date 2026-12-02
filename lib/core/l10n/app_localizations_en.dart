@@ -2012,4 +2012,201 @@ class AppLocalizationsEn extends AppLocalizations {
   String notificationsUnreadCount(int count) {
     return '$count unread notifications';
   }
+
+  @override
+  String get enterYourEmail => 'Enter your email address';
+
+  @override
+  String get pleaseEnterYourEmail => 'Please enter your email address';
+
+  @override
+  String get pleaseEnterValidEmail => 'Please enter a valid email address';
+
+  @override
+  String get emailRequiredTitle => 'Add Your Email Address';
+
+  @override
+  String get emailRequiredMessage =>
+      'A valid email address is now required for all TaybGo drivers. Please add your email to continue.';
+
+  @override
+  String get saveEmail => 'Save Email';
+
+  @override
+  String get cashToCollect => 'Cash to Collect';
+
+  @override
+  String cashToCollectAmount(String amount) {
+    return 'Cash to collect: $amount';
+  }
+
+  @override
+  String get paidViaGiftCard => 'Paid via gift card';
+
+  @override
+  String get paidInFullViaWallet => 'Paid via gift card wallet';
+
+  @override
+  String get ordersWillAppearHere => 'Your orders will appear here';
+
+  @override
+  String get improveLiveLocationTitle => 'Improve live location';
+
+  @override
+  String improveLiveLocationMessage(String permission) {
+    return 'You are online now. For the most reliable order matching and trip tracking, set location access to \"$permission\".';
+  }
+
+  @override
+  String get locationPermissionAlways => 'Always';
+
+  @override
+  String get locationPermissionAllowAllTime => 'Allow all the time';
+
+  @override
+  String get improveLiveLocationStepsIos =>
+      'Open Settings, choose Location, then select Always.';
+
+  @override
+  String get improveLiveLocationStepsAndroid =>
+      'Open App settings, choose Permissions > Location, then select Allow all the time.';
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get pendingApprovalWhatHappensNext => 'What happens next';
+
+  @override
+  String get pendingApprovalStepReview => 'We review your application';
+
+  @override
+  String get pendingApprovalStepNotified => 'You get notified when approved';
+
+  @override
+  String get pendingApprovalStepStartEarning => 'Start earning with deliveries';
+
+  @override
+  String get selectLanguage => 'Select Language';
+
+  @override
+  String get orderIdCopied => 'Order ID copied';
+
+  @override
+  String get adminSupport => 'Admin Support';
+
+  @override
+  String get navTurnLeft => 'Turn left';
+
+  @override
+  String get navTurnRight => 'Turn right';
+
+  @override
+  String get navSlightLeft => 'Slight left';
+
+  @override
+  String get navSlightRight => 'Slight right';
+
+  @override
+  String navTurnDirection(String direction) {
+    return 'Turn $direction';
+  }
+
+  @override
+  String get navContinueStraight => 'Continue straight';
+
+  @override
+  String get navEnterRoundabout => 'Enter roundabout';
+
+  @override
+  String get navArriveAtDestination => 'Arrive at destination';
+
+  @override
+  String get navHeadTowards => 'Head towards';
+
+  @override
+  String get navContinue => 'Continue';
+
+  @override
+  String navOntoRoad(String instruction, String roadName) {
+    return '$instruction onto $roadName';
+  }
+
+  @override
+  String get navHeadTowardsDestination => 'Head towards destination';
+
+  @override
+  String get couldNotGetLocation => 'Could not get location';
+
+  @override
+  String get navDemoInstruction => 'Turn right onto Main Street';
+
+  @override
+  String get generalMarket => 'General Market';
+
+  @override
+  String get orderUpdatedByStoreTitle => 'Order updated by store';
+
+  @override
+  String orderUpdatedByStoreCashNotice(String amount) {
+    return 'This order was updated by the store before pickup. Collect $amount from the customer.';
+  }
+
+  @override
+  String get newOfferAvailableBanner => 'New delivery offer available';
+
+  @override
+  String get viewOffer => 'View';
+
+  @override
+  String get changelogDateDec2 => '2 December 2026';
+
+  @override
+  String get changelogDateOct17 => '17 October 2026';
+
+  @override
+  String get changelogDateOct14 => '14 October 2026';
+
+  @override
+  String get changelogVersion101923EmailGate =>
+      'Required valid driver email during application and profile editing, protected by a blocking email gate across tabs and standalone routes.';
+
+  @override
+  String get changelogVersion101923SplitAndMarket =>
+      'Added General Market badges, Cash to Collect Wallet/Gift Card split displays, Seller price-override notices, confirmed delivery actions, and synced fee + tip earnings.';
+
+  @override
+  String get changelogVersion101923Notifications =>
+      'Added live notification refresh and tap navigation for orders, dispatch offers, driver verification updates, and support tickets.';
+
+  @override
+  String get changelogVersion101923NavigationUx =>
+      'Added safe back-navigation fallbacks, maneuver-based localized turn instructions, responsive Pending Approval support access, and RTL-safe spacing.';
+
+  @override
+  String get changelogVersion101923Translations =>
+      'Completed 100% localization parity across all 11 supported Driver languages.';
+
+  @override
+  String get changelogVersion101923Release =>
+      'Released TaybGo Driver version 1.0.19+23.';
+
+  @override
+  String get changelogVersion101822Euros =>
+      'Displayed euros consistently across home, order items and totals, delivery fees, tips, earnings summaries, and profile totals.';
+
+  @override
+  String get changelogVersion101822Release =>
+      'Released TaybGo Driver version 1.0.18+22.';
+
+  @override
+  String get changelogVersion101721Inbox =>
+      'Added live unread notification pill, persistent read-state sync, unified logout cleanup, and sound notification preferences.';
+
+  @override
+  String get changelogVersion101721Release =>
+      'Released TaybGo Driver version 1.0.17+21.';
 }
