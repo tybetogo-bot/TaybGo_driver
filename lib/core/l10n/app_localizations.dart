@@ -3877,6 +3877,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paid via gift card wallet'**
   String get paidInFullViaWallet;
+
+  /// No description provided for @ordersWillAppearHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your orders will appear here'**
+  String get ordersWillAppearHere;
+
+  /// No description provided for @improveLiveLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Improve live location'**
+  String get improveLiveLocationTitle;
+
+  /// No description provided for @improveLiveLocationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You are online now. For the most reliable order matching and trip tracking, set location access to \"{permission}\".'**
+  String improveLiveLocationMessage(String permission);
+
+  /// No description provided for @locationPermissionAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get locationPermissionAlways;
+
+  /// No description provided for @locationPermissionAllowAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow all the time'**
+  String get locationPermissionAllowAllTime;
+
+  /// No description provided for @improveLiveLocationStepsIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings, choose Location, then select Always.'**
+  String get improveLiveLocationStepsIos;
+
+  /// No description provided for @improveLiveLocationStepsAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Open App settings, choose Permissions > Location, then select Allow all the time.'**
+  String get improveLiveLocationStepsAndroid;
+
+  /// No description provided for @later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @pendingApprovalWhatHappensNext.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens next'**
+  String get pendingApprovalWhatHappensNext;
+
+  /// No description provided for @pendingApprovalStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'We review your application'**
+  String get pendingApprovalStepReview;
+
+  /// No description provided for @pendingApprovalStepNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'You get notified when approved'**
+  String get pendingApprovalStepNotified;
+
+  /// No description provided for @pendingApprovalStepStartEarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start earning with deliveries'**
+  String get pendingApprovalStepStartEarning;
+
+  /// No description provided for @selectLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Language'**
+  String get selectLanguage;
+
+  /// No description provided for @orderIdCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ID copied'**
+  String get orderIdCopied;
+
+  /// No description provided for @adminSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Support'**
+  String get adminSupport;
+
+  /// No description provided for @navTurnLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn left'**
+  String get navTurnLeft;
+
+  /// No description provided for @navTurnRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn right'**
+  String get navTurnRight;
+
+  /// No description provided for @navSlightLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Slight left'**
+  String get navSlightLeft;
+
+  /// No description provided for @navSlightRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Slight right'**
+  String get navSlightRight;
+
+  /// No description provided for @navTurnDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn {direction}'**
+  String navTurnDirection(String direction);
+
+  /// No description provided for @navContinueStraight.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue straight'**
+  String get navContinueStraight;
+
+  /// No description provided for @navEnterRoundabout.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter roundabout'**
+  String get navEnterRoundabout;
+
+  /// No description provided for @navArriveAtDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive at destination'**
+  String get navArriveAtDestination;
+
+  /// No description provided for @navHeadTowards.
+  ///
+  /// In en, this message translates to:
+  /// **'Head towards'**
+  String get navHeadTowards;
+
+  /// No description provided for @navContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get navContinue;
+
+  /// No description provided for @navOntoRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'{instruction} onto {roadName}'**
+  String navOntoRoad(String instruction, String roadName);
+
+  /// No description provided for @navHeadTowardsDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Head towards destination'**
+  String get navHeadTowardsDestination;
+
+  /// No description provided for @couldNotGetLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not get location'**
+  String get couldNotGetLocation;
+
+  /// No description provided for @navDemoInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn right onto Main Street'**
+  String get navDemoInstruction;
+
+  /// No description provided for @generalMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'General Market'**
+  String get generalMarket;
+
+  /// No description provided for @orderUpdatedByStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order updated by store'**
+  String get orderUpdatedByStoreTitle;
+
+  /// No description provided for @orderUpdatedByStoreCashNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was updated by the store before pickup. Collect {amount} from the customer.'**
+  String orderUpdatedByStoreCashNotice(String amount);
+
+  /// No description provided for @newOfferAvailableBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'New delivery offer available'**
+  String get newOfferAvailableBanner;
+
+  /// No description provided for @viewOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get viewOffer;
 }
 
 class _AppLocalizationsDelegate

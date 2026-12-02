@@ -547,7 +547,10 @@ class OrderProvider extends ChangeNotifier {
 
       // Update stats when order is COMPLETED (not accepted)
       _totalOrders++;
-      _totalEarnings += completedOrder.deliveryFee + completedOrder.tip;
+      final earnedDeliveryFee = completedOrder.hasDriverDeliveryFee
+          ? completedOrder.driverDeliveryFee
+          : completedOrder.deliveryFee;
+      _totalEarnings += earnedDeliveryFee + completedOrder.tip;
 
       _activeOrder = null;
       _isActionLoading = false;
@@ -569,7 +572,10 @@ class OrderProvider extends ChangeNotifier {
 
         // Update stats for completed order
         _totalOrders++;
-        _totalEarnings += completedOrder.deliveryFee + completedOrder.tip;
+        final earnedDeliveryFee = completedOrder.hasDriverDeliveryFee
+            ? completedOrder.driverDeliveryFee
+            : completedOrder.deliveryFee;
+        _totalEarnings += earnedDeliveryFee + completedOrder.tip;
 
         _activeOrder = null;
         _isActionLoading = false;
@@ -628,7 +634,31 @@ class OrderProvider extends ChangeNotifier {
             tip: freshActive.tip,
             total: freshActive.total,
             paymentType: freshActive.paymentType,
-            isPaid: freshActive.isPaid,
+            isPaid: freshActive.isPaid ?? currentActive.isPaid,
+            giftCardAmountApplied: freshActive.giftCardAmountApplied,
+            cardAmountDue: freshActive.cardAmountDue,
+            cashAmountDue: freshActive.cashAmountDue,
+            items: freshActive.items.isNotEmpty
+                ? freshActive.items
+                : currentActive.items,
+            allowedStatusOptions: freshActive.allowedStatusOptions.isNotEmpty
+                ? freshActive.allowedStatusOptions
+                : currentActive.allowedStatusOptions,
+            deliveryInstructions:
+                freshActive.deliveryInstructions ??
+                currentActive.deliveryInstructions,
+            restaurantStoreType:
+                freshActive.restaurantStoreType ??
+                currentActive.restaurantStoreType,
+            hasSellerPriceOverride:
+                freshActive.hasSellerPriceOverride ||
+                currentActive.hasSellerPriceOverride,
+            sellerPriceOverrideAt:
+                freshActive.sellerPriceOverrideAt ??
+                currentActive.sellerPriceOverrideAt,
+            sellerOverridePreviousTotal:
+                freshActive.sellerOverridePreviousTotal ??
+                currentActive.sellerOverridePreviousTotal,
             acceptedAt: freshActive.acceptedAt ?? currentActive.acceptedAt,
             completedAt: freshActive.completedAt ?? currentActive.completedAt,
           );

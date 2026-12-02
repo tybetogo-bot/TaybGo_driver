@@ -131,49 +131,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get forgotPassword => 'نسيت كلمة المرور';
 
   @override
-  String get password => 'Password';
+  String get password => 'كلمة المرور';
 
   @override
-  String get enterPassword => 'Enter your password';
+  String get enterPassword => 'أدخل كلمة المرور';
 
   @override
-  String get signIn => 'Sign in';
+  String get signIn => 'تسجيل الدخول';
 
   @override
   String get passwordRequiredForDriver =>
-      'Password sign-in is required for driver accounts.';
+      'تسجيل الدخول بكلمة المرور مطلوب لحسابات السائقين.';
 
   @override
-  String get checkingSignInMethod => 'Checking sign-in method…';
+  String get checkingSignInMethod => 'جارٍ التحقق من طريقة تسجيل الدخول…';
 
   @override
   String get configFallback =>
-      'Could not refresh sign-in settings. Using password sign-in.';
+      'تعذر تحديث إعدادات تسجيل الدخول. يتم استخدام تسجيل الدخول بكلمة المرور.';
 
   @override
-  String get updateRequiredTitle => 'Update required';
+  String get updateRequiredTitle => 'التحديث مطلوب';
 
   @override
   String get updateRequiredMessage =>
-      'Install the latest TaybGo Driver version to continue.';
+      'قم بتثبيت أحدث إصدار من TaybGo Driver للمتابعة.';
 
   @override
   String latestVersionLabel(String version) {
-    return 'Latest version: $version';
+    return 'أحدث إصدار: $version';
   }
 
   @override
-  String get updateNow => 'Update now';
+  String get updateNow => 'حدّث الآن';
 
   @override
-  String get checkAgain => 'Check again';
+  String get checkAgain => 'تحقق مجددًا';
 
   @override
   String get invalidUpdateUrl =>
-      'The update link is unavailable. Please try again.';
+      'رابط التحديث غير متاح. يرجى المحاولة مرة أخرى.';
 
   @override
-  String get couldNotOpenLink => 'Could not open this link.';
+  String get couldNotOpenLink => 'تعذر فتح هذا الرابط.';
 
   @override
   String get driverApplication => 'طلب السائق';
@@ -216,43 +216,41 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختياري. إذا أضفت عنواناً، أكمل الحقول المطلوبة.';
 
   @override
-  String get addressRequired => 'Please search for and select your address.';
+  String get addressRequired => 'يرجى البحث عن عنوانك وتحديده.';
 
   @override
-  String get searchForAddress => 'Search for your address';
+  String get searchForAddress => 'ابحث عن عنوانك';
 
   @override
-  String get searchAddressHint =>
-      'Start typing a street, building, or place name';
+  String get searchAddressHint => 'ابدأ بكتابة اسم الشارع أو المبنى أو المكان';
 
   @override
-  String get addressSelected => 'Address selected';
+  String get addressSelected => 'تم تحديد العنوان';
 
   @override
-  String get addressDetails => 'Address details';
+  String get addressDetails => 'تفاصيل العنوان';
 
   @override
   String get addressSearchUnavailable =>
-      'Address search is not configured for this build.';
+      'البحث عن العناوين غير مهيأ لهذا الإصدار.';
 
   @override
   String get addressSearchError =>
-      'We couldn\'t load address results. Check your connection and try again.';
+      'تعذر تحميل نتائج العناوين. تحقق من اتصالك وحاول مرة أخرى.';
 
   @override
   String get noAddressResults =>
-      'No matching addresses found. Try adding a city or postal code.';
+      'لم يتم العثور على عناوين مطابقة. جرّب إضافة المدينة أو الرمز البريدي.';
 
   @override
-  String get selectAddressSuggestion =>
-      'Please select an address from the Google suggestions.';
+  String get selectAddressSuggestion => 'يرجى اختيار عنوان من اقتراحات Google.';
 
   @override
   String get addressCoordinatesMissing =>
-      'This result is missing location details. Please choose another address.';
+      'تنقص هذه النتيجة بيانات الموقع. يرجى اختيار عنوان آخر.';
 
   @override
-  String get clearAddress => 'Clear address';
+  String get clearAddress => 'مسح العنوان';
 
   @override
   String get addressLabel => 'اسم العنوان';
@@ -373,16 +371,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get taxi => 'تاكسي';
 
   @override
-  String get foodOrder => 'Food order';
+  String get foodOrder => 'طلب طعام';
 
   @override
-  String get shippingOrder => 'Shipping order';
+  String get shippingOrder => 'طلب شحن';
 
   @override
-  String get taxiRide => 'Taxi ride';
+  String get taxiRide => 'رحلة تاكسي';
 
   @override
-  String get allOrders => 'All';
+  String get allOrders => 'الكل';
 
   @override
   String get uploadDocuments => 'رفع الوثائق';
@@ -568,10 +566,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get delivered => 'تم التسليم';
 
   @override
-  String get expired => 'Expired';
+  String get expired => 'منتهي الصلاحية';
 
   @override
-  String get restaurantDelivered => 'Restaurant delivered';
+  String get restaurantDelivered => 'تم التسليم من المطعم';
 
   @override
   String get pickup => 'الاستلام';
@@ -677,47 +675,47 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deliveryFee => 'رسوم التوصيل';
 
   @override
-  String get driverDeliveryFee => 'Driver delivery fee';
+  String get driverDeliveryFee => 'رسوم توصيل السائق';
 
   @override
-  String get requiredVehicle => 'Required vehicle';
+  String get requiredVehicle => 'المركبة المطلوبة';
 
   @override
-  String get packageDetails => 'Package details';
+  String get packageDetails => 'تفاصيل الطرد';
 
   @override
-  String get packageSize => 'Size';
+  String get packageSize => 'الحجم';
 
   @override
-  String get packageWeight => 'Weight';
+  String get packageWeight => 'الوزن';
 
   @override
-  String get packageContents => 'Contents';
+  String get packageContents => 'المحتويات';
 
   @override
-  String get rideDetails => 'Ride details';
+  String get rideDetails => 'تفاصيل الرحلة';
 
   @override
-  String get deliveryInstructions => 'Instructions';
+  String get deliveryInstructions => 'التعليمات';
 
   @override
   String get typeDetailsUnavailable =>
-      'Additional details will appear when provided by dispatch.';
+      'ستظهر التفاصيل الإضافية عند توفيرها من قسم التوزيع.';
 
   @override
-  String get headToPassenger => 'Head to passenger';
+  String get headToPassenger => 'التوجه إلى الراكب';
 
   @override
-  String get passengerDroppedOff => 'Passenger dropped off';
+  String get passengerDroppedOff => 'تم إنزال الراكب';
 
   @override
-  String get completeRide => 'Complete ride';
+  String get completeRide => 'إكمال الرحلة';
 
   @override
-  String get acceptRide => 'Accept ride';
+  String get acceptRide => 'قبول الرحلة';
 
   @override
-  String get acceptShippingOrder => 'Accept shipment';
+  String get acceptShippingOrder => 'قبول الشحنة';
 
   @override
   String get total => 'المجموع';
@@ -907,22 +905,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get editProfile => 'تعديل الملف الشخصي';
 
   @override
-  String get currentAddress => 'Current address';
+  String get currentAddress => 'العنوان الحالي';
 
   @override
-  String get editAddress => 'Edit Address';
+  String get editAddress => 'تعديل العنوان';
 
   @override
-  String get saveAddress => 'Save Address';
+  String get saveAddress => 'حفظ العنوان';
 
   @override
-  String get noAddressAdded => 'No address added yet';
+  String get noAddressAdded => 'لم تتم إضافة عنوان بعد';
 
   @override
-  String get addressUpdatedSuccessfully => 'Address updated successfully';
+  String get addressUpdatedSuccessfully => 'تم تحديث العنوان بنجاح';
 
   @override
-  String get failedToUpdateAddress => 'Failed to update address';
+  String get failedToUpdateAddress => 'فشل تحديث العنوان';
 
   @override
   String get changePassword => 'تغيير كلمة المرور';
@@ -1386,12 +1384,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String applicationStepProgress(int current, int total) {
-    return 'Step $current of $total';
+    return 'الخطوة $current من $total';
   }
 
   @override
   String applicationNextStep(String step) {
-    return 'Next: $step';
+    return 'التالي: $step';
   }
 
   @override
@@ -1508,7 +1506,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String collectCashAmountReminder(String amount) {
-    return 'Collect $amount from the customer before completing.';
+    return 'حصّل $amount من العميل قبل إكمال الطلب.';
   }
 
   @override
@@ -1659,7 +1657,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get enterVehicleYear => 'مثال: 2020';
 
   @override
-  String get selectVehicleYear => 'Select vehicle year';
+  String get selectVehicleYear => 'اختر سنة المركبة';
 
   @override
   String get vehicleDetailsTitle => 'تفاصيل المركبة';
@@ -1754,17 +1752,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get failedToDropOrder => 'تعذر إرجاع الطلب. يرجى المحاولة مرة أخرى.';
 
   @override
-  String get orderAlreadyTaken =>
-      'This order was already taken by another driver';
+  String get orderAlreadyTaken => 'تم أخذ هذا الطلب بالفعل من قِبل سائق آخر';
 
   @override
-  String get orderSuggestionExpired => 'This order suggestion has expired';
+  String get orderSuggestionExpired => 'انتهت صلاحية عرض هذا الطلب';
 
   @override
-  String get failedToAcceptOrder => 'Failed to accept order. Please try again.';
+  String get failedToAcceptOrder => 'فشل قبول الطلب. يرجى المحاولة مرة أخرى.';
 
   @override
-  String get failedToRejectOrder => 'Failed to reject order';
+  String get failedToRejectOrder => 'فشل رفض الطلب';
 
   @override
   String get changelog => 'سجل التغييرات';
@@ -1807,94 +1804,94 @@ class AppLocalizationsAr extends AppLocalizations {
   String get changelogRelease => 'الإصدار';
 
   @override
-  String get changelogDateAug24 => '24 August 2026';
+  String get changelogDateAug24 => '24 أغسطس 2026';
 
   @override
   String get changelogVersion101618WebPlaces =>
-      'Address autocomplete on web now uses the supported Google Maps JavaScript API with compatibility fallback for existing Google Places projects.';
+      'يستخدم الإكمال التلقائي للعناوين على الويب الآن Google Maps JavaScript API المدعوم مع توافق رجعي لمشاريع Google Places الحالية.';
 
   @override
   String get changelogVersion101618AddressConfig =>
-      'Google Places configuration is centralized and supplied through the build environment without duplicating the key in Driver source files.';
+      'تم توحيد إعدادات Google Places وتزويدها عبر بيئة البناء دون تكرار المفتاح في ملفات مصدر تطبيق السائق.';
 
   @override
   String get changelogVersion101618ReleaseGuard =>
-      'Android release builds now block missing or malformed Places configuration before an unusable APK or App Bundle can be produced.';
+      'تمنع إصدارات Android النهائية الآن نقص أو سوء تهيئة إعدادات Places قبل إنتاج ملف APK أو App Bundle غير قابل للاستخدام.';
 
   @override
   String get changelogVersion101618Release =>
-      'Released TaybGo Driver version 1.0.16+18.';
+      'تم إصدار TaybGo Driver النسخة 1.0.16+18.';
 
   @override
   String get changelogVersion101517Authentication =>
-      'Driver sign-in now follows the live backend policy and automatically uses password or OTP authentication when enabled for the driver role.';
+      'يتبع تسجيل دخول السائق الآن سياسة الخادم المباشرة ويستخدم تلقائيًا كلمة المرور أو رمز التحقق OTP عند تفعيله لدور السائق.';
 
   @override
   String get changelogVersion101517Password =>
-      'Added secure password sign-in for driver accounts while keeping role-aware OTP support available for configured deployments.';
+      'تمت إضافة تسجيل دخول آمن بكلمة المرور لحسابات السائقين مع إبقاء دعم OTP متاحًا للتشغيلات المفعّلة.';
 
   @override
   String get changelogVersion101517Updates =>
-      'Added a required-update screen so unsupported app versions can be directed to the correct update without entering the app.';
+      'تمت إضافة شاشة التحديث الإلزامي لتوجيه الإصدارات غير المدعومة إلى التحديث الصحيح قبل دخول التطبيق.';
 
   @override
   String get changelogVersion101517Legal =>
-      'Terms of Service and Privacy Policy links now come from the public application configuration and can be updated without a new app release.';
+      'تأتي روابط شروط الخدمة وسياسة الخصوصية الآن من الإعدادات العامة للتطبيق ويمكن تحديثها دون إصدار تطبيق جديد.';
 
   @override
   String get changelogVersion101517Reliability =>
-      'Improved anonymous authentication error handling, configuration fallback behavior, startup timeouts, validation feedback, and small-screen login layout.';
+      'تم تحسين معالجة أخطاء المصادقة وسلوك الرجوع للإعدادات ومهل البدء وإشعارات التحقق وتخطيط تسجيل الدخول على الشاشات الصغيرة.';
 
   @override
   String get changelogVersion101517Release =>
-      'Released TaybGo Driver version 1.0.15+17.';
+      'تم إصدار TaybGo Driver النسخة 1.0.15+17.';
 
   @override
-  String get changelogDateAug20 => '20 August 2026';
+  String get changelogDateAug20 => '20 أغسطس 2026';
 
   @override
   String get changelogVersion101416ApplicationFlow =>
-      'Redesigned the driver application into five focused steps with clearer progress, organized sections, better field guidance, and inline validation.';
+      'إعادة تصميم طلب انضمام السائق إلى خمس خطوات مركزة مع تقدم أوضح وأقسام منظمة وإرشادات أفضل وتحقق فوري.';
 
   @override
   String get changelogVersion101416Address =>
-      'Refactored registration address entry around required Google Places search, a clear selected-address summary, complete structured address data, coordinates, and stronger validation.';
+      'إعادة بناء إدخال العنوان حول البحث الإلزامي في Google Places مع ملخص واضح للعنوان المحدد وبيانات وإحداثيات كاملة وتحقق أدق.';
 
   @override
   String get changelogVersion101416ProfileAddress =>
-      'Edit Profile now shows the saved address in a compact card with an Edit Address action that opens a dedicated Google Places editor.';
+      'يعرض تعديل الملف الشخصي الآن العنوان المحفوظ في بطاقة مدمجة مع إجراء تعديل العنوان لفتح محرر Google Places مخصص.';
 
   @override
   String get changelogVersion101416Vehicle =>
-      'Restored complete vehicle details and added the same vehicle-year selector to registration and Edit Profile, covering 1960 through next year.';
+      'استعادة تفاصيل المركبة الكاملة وإضافة محدد سنة المركبة في التسجيل وتعديل الملف الشخصي من 1960 حتى العام القادم.';
 
   @override
   String get changelogVersion101416Documents =>
-      'Improved required-document presentation, upload states, and registration error feedback.';
+      'تحسين عرض المستندات المطلوبة وحالات الرفع وإشعارات أخطاء التسجيل.';
 
   @override
   String get changelogVersion101416DriverFee =>
-      'Incoming orders now show the driver\'s delivery fee instead of the customer total; paid order details show only that fee, while unpaid orders also show the amount to collect.';
+      'تعرض الطلبات الواردة الآن رسوم توصيل السائق بدلًا من إجمالي العميل؛ تعرض تفاصيل الطلب المدفوع هذه الرسوم فقط، بينما تعرض الطلبات غير المدفوعة المبلغ المطلوب تحصيله أيضًا.';
 
   @override
   String get changelogVersion101416OrderTypes =>
-      'Added type-aware Food, Shipping, and Taxi experiences with package, vehicle, car-class, instruction, status, and action details where provided by the API.';
+      'إضافة تجارب مخصصة لطلبات الطعام والشحن والتاكسي مع تفاصيل الطرد والمركبة وفئة السيارة والتعليمات والحالة والإجراءات المتاحة.';
 
   @override
   String get changelogVersion101416History =>
-      'Added Food, Shipping, and Taxi filters to order history with clearer type badges and references.';
+      'إضافة عوامل تصفية الطعام والشحن والتاكسي إلى سجل الطلبات مع شارات ومراجع أوضح.';
 
   @override
   String get changelogVersion101416Earnings =>
-      'Connected home and earnings summaries to driver earnings data, kept All Time as the default, and added date and order-type filters.';
+      'ربط ملخصات الرئيسية والأرباح ببيانات أرباح السائق مع إبقاء كل الوقت كخيار افتراضي وإضافة التصفية حسب التاريخ والنوع.';
 
   @override
   String get changelogVersion101416Reliability =>
-      'Improved accepted-order refresh, active-order detail loading, API status handling, and fallback behavior when optional type-specific data is unavailable.';
+      'تحسين تحديث الطلبات المقبولة وتحميل تفاصيل الطلب النشط ومعالجة حالات الواجهة البرمجية.';
 
   @override
   String get changelogVersion101416Release =>
-      'Released driver app version 1.0.14+16.';
+      'تم إصدار تطبيق السائق النسخة 1.0.14+16.';
 
   @override
   String get changelogDateAug9 => '9 أغسطس 2026';
@@ -2031,4 +2028,120 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paidInFullViaWallet => 'مدفوع بالكامل من محفظة الهدايا';
+
+  @override
+  String get ordersWillAppearHere => 'ستظهر طلباتك هنا';
+
+  @override
+  String get improveLiveLocationTitle => 'تحسين تتبع الموقع المباشر';
+
+  @override
+  String improveLiveLocationMessage(String permission) {
+    return 'أنت متصل الآن. للحصول على أفضل مطابقة للطلبات وتتبّع أدق للرحلة، اضبط إذن الوصول إلى الموقع على \"$permission\".';
+  }
+
+  @override
+  String get locationPermissionAlways => 'دائمًا';
+
+  @override
+  String get locationPermissionAllowAllTime => 'السماح طوال الوقت';
+
+  @override
+  String get improveLiveLocationStepsIos =>
+      'افتح الإعدادات، واختر الموقع، ثم حدد دائمًا.';
+
+  @override
+  String get improveLiveLocationStepsAndroid =>
+      'افتح إعدادات التطبيق، واختر الأذونات > الموقع، ثم حدد السماح طوال الوقت.';
+
+  @override
+  String get later => 'لاحقًا';
+
+  @override
+  String get openSettings => 'فتح الإعدادات';
+
+  @override
+  String get pendingApprovalWhatHappensNext => 'ما الخطوات التالية؟';
+
+  @override
+  String get pendingApprovalStepReview => 'نراجع طلبك ومستنداتك';
+
+  @override
+  String get pendingApprovalStepNotified => 'سيصلك إشعار عند الموافقة';
+
+  @override
+  String get pendingApprovalStepStartEarning =>
+      'ابدأ بتحقيق الأرباح من التوصيل';
+
+  @override
+  String get selectLanguage => 'اختر اللغة';
+
+  @override
+  String get orderIdCopied => 'تم نسخ رقم الطلب';
+
+  @override
+  String get adminSupport => 'فريق الدعم';
+
+  @override
+  String get navTurnLeft => 'انعطف يسارًا';
+
+  @override
+  String get navTurnRight => 'انعطف يمينًا';
+
+  @override
+  String get navSlightLeft => 'انعطف قليلًا لليسار';
+
+  @override
+  String get navSlightRight => 'انعطف قليلًا لليمين';
+
+  @override
+  String navTurnDirection(String direction) {
+    return 'انعطف $direction';
+  }
+
+  @override
+  String get navContinueStraight => 'استمر مباشرة';
+
+  @override
+  String get navEnterRoundabout => 'ادخل الدوّار';
+
+  @override
+  String get navArriveAtDestination => 'لقد وصلت إلى الوجهة';
+
+  @override
+  String get navHeadTowards => 'توجّه نحو';
+
+  @override
+  String get navContinue => 'تابع السير';
+
+  @override
+  String navOntoRoad(String instruction, String roadName) {
+    return '$instruction باتجاه $roadName';
+  }
+
+  @override
+  String get navHeadTowardsDestination => 'توجّه نحو الوجهة';
+
+  @override
+  String get couldNotGetLocation => 'تعذر تحديد الموقع';
+
+  @override
+  String get navDemoInstruction => 'انعطف يمينًا إلى الشارع الرئيسي';
+
+  @override
+  String get generalMarket => 'متجر عام';
+
+  @override
+  String get orderUpdatedByStoreTitle => 'تم تحديث الطلب من المتجر';
+
+  @override
+  String orderUpdatedByStoreCashNotice(String amount) {
+    return 'تم تعديل هذا الطلب من قِبل المتجر قبل الاستلام. حصّل $amount من العميل.';
+  }
+
+  @override
+  String get newOfferAvailableBanner => 'يوجد عرض توصيل جديد';
+
+  @override
+  String get viewOffer => 'عرض';
 }

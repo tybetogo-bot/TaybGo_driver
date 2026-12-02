@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/route_constants.dart';
 import '../../../../core/l10n/app_localizations.dart';
+import '../../../../core/router/navigation_helpers.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../application/support_provider.dart';
 import '../../data/models/support_ticket_model.dart';
@@ -57,7 +58,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
         title: Text(l10n.supportTickets),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
+          onPressed: () => safePopOrGoHome(context),
         ),
       ),
       floatingActionButton: FloatingActionButton(
@@ -157,7 +158,7 @@ class _SupportTicketsScreenState extends State<SupportTicketsScreen> {
         children: filters.map((filter) {
           final isSelected = provider.statusFilter == filter.$1;
           return Padding(
-            padding: const EdgeInsets.only(right: 8),
+            padding: const EdgeInsetsDirectional.only(end: 8),
             child: FilterChip(
               label: Text(filter.$2),
               selected: isSelected,

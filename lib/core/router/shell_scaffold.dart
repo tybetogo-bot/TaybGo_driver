@@ -1,10 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../constants/route_constants.dart';
 import '../l10n/app_localizations.dart';
-import '../providers/tour_provider.dart';
+import '../providers/driver_provider.dart';
+import '../providers/notification_provider.dart';
 import '../providers/order_provider.dart';
+import '../providers/tour_provider.dart';
+import '../services/fcm_service.dart';
+import '../services/notification_destination.dart';
 import '../../features/tour/tour_coordinator.dart';
 import '../../shared/widgets/mandatory_email_gate.dart';
 
@@ -22,19 +28,88 @@ class ShellScaffold extends StatefulWidget {
 
 class _ShellScaffoldState extends State<ShellScaffold> {
   TourCoordinator? _tourCoordinator;
+  Timer? _notificationRefreshTimer;
+  StreamSubscription<Map<String, dynamic>>? _foregroundPayloadSubscription;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       final tourProvider = context.read<TourProvider>();
       tourProvider.setTabNavigationCallback(_navigateToTab);
       tourProvider.setTourStartCallback(_onTourStarted);
+
+      final notifications = context.read<NotificationProvider>();
+      unawaited(notifications.fetchNotifications(silent: true));
+      _notificationRefreshTimer = Timer.periodic(
+        const Duration(seconds: 30),
+        (_) {
+          if (mounted) {
+            unawaited(notifications.fetchNotifications(silent: true));
+          }
+        },
+      );
+
+      _foregroundPayloadSubscription = FcmService().foregroundPayloads.listen(
+        _handleForegroundPayload,
+      );
     });
+  }
+
+  void _handleForegroundPayload(Map<String, dynamic> data) {
+    if (!mounted) return;
+    unawaited(
+      context.read<NotificationProvider>().fetchNotifications(silent: true),
+    );
+
+    final type = normalizeNotificationType(data['type']);
+    final orderProvider = context.read<OrderProvider>();
+
+    if (type == 'dispatch_offer' || type == 'new_order') {
+      unawaited(orderProvider.refreshSuggestedOrders());
+      if (_getSelectedIndex(context) != 0) {
+        final l10n = AppLocalizations.of(context);
+        if (l10n != null) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(l10n.newOfferAvailableBanner),
+                behavior: SnackBarBehavior.floating,
+                action: SnackBarAction(
+                  label: l10n.viewOffer,
+                  onPressed: () {
+                    if (mounted) context.go(RouteConstants.home);
+                  },
+                ),
+              ),
+            );
+        }
+      }
+      return;
+    }
+
+    if (type == 'driver_verification') {
+      unawaited(context.read<DriverProvider>().fetchProfile());
+      return;
+    }
+
+    if (type == 'order_update' || (type != null && type.startsWith('order_'))) {
+      unawaited(orderProvider.fetchOrderHistory());
+      final orderId = (data['order_id'] ?? data['orderId'] ?? data['id'])
+          ?.toString()
+          .trim();
+      if (orderId != null && orderId.isNotEmpty) {
+        unawaited(orderProvider.fetchOrderDetails(orderId));
+      }
+    }
   }
 
   @override
   void dispose() {
+    _notificationRefreshTimer?.cancel();
+    unawaited(_foregroundPayloadSubscription?.cancel());
     try {
       final tourProvider = context.read<TourProvider>();
       tourProvider.setTabNavigationCallback(null);
@@ -70,7 +145,9 @@ class _ShellScaffoldState extends State<ShellScaffold> {
     // Small delay so the current notifyListeners() cycle and any
     // resulting rebuilds settle before we start showing overlays.
     Future.delayed(const Duration(milliseconds: 400), () {
-      debugPrint('[Tour] ShellScaffold: delayed callback, mounted=$mounted, isTourActive=${tourProvider.isTourActive}, coordinator=${_tourCoordinator != null}');
+      debugPrint(
+        '[Tour] ShellScaffold: delayed callback, mounted=$mounted, isTourActive=${tourProvider.isTourActive}, coordinator=${_tourCoordinator != null}',
+      );
       if (mounted && tourProvider.isTourActive) {
         _tourCoordinator?.startTour(stage: tourProvider.currentStage);
       }

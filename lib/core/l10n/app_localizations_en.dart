@@ -2045,4 +2045,119 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paidInFullViaWallet => 'Paid via gift card wallet';
+
+  @override
+  String get ordersWillAppearHere => 'Your orders will appear here';
+
+  @override
+  String get improveLiveLocationTitle => 'Improve live location';
+
+  @override
+  String improveLiveLocationMessage(String permission) {
+    return 'You are online now. For the most reliable order matching and trip tracking, set location access to \"$permission\".';
+  }
+
+  @override
+  String get locationPermissionAlways => 'Always';
+
+  @override
+  String get locationPermissionAllowAllTime => 'Allow all the time';
+
+  @override
+  String get improveLiveLocationStepsIos =>
+      'Open Settings, choose Location, then select Always.';
+
+  @override
+  String get improveLiveLocationStepsAndroid =>
+      'Open App settings, choose Permissions > Location, then select Allow all the time.';
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get pendingApprovalWhatHappensNext => 'What happens next';
+
+  @override
+  String get pendingApprovalStepReview => 'We review your application';
+
+  @override
+  String get pendingApprovalStepNotified => 'You get notified when approved';
+
+  @override
+  String get pendingApprovalStepStartEarning => 'Start earning with deliveries';
+
+  @override
+  String get selectLanguage => 'Select Language';
+
+  @override
+  String get orderIdCopied => 'Order ID copied';
+
+  @override
+  String get adminSupport => 'Admin Support';
+
+  @override
+  String get navTurnLeft => 'Turn left';
+
+  @override
+  String get navTurnRight => 'Turn right';
+
+  @override
+  String get navSlightLeft => 'Slight left';
+
+  @override
+  String get navSlightRight => 'Slight right';
+
+  @override
+  String navTurnDirection(String direction) {
+    return 'Turn $direction';
+  }
+
+  @override
+  String get navContinueStraight => 'Continue straight';
+
+  @override
+  String get navEnterRoundabout => 'Enter roundabout';
+
+  @override
+  String get navArriveAtDestination => 'Arrive at destination';
+
+  @override
+  String get navHeadTowards => 'Head towards';
+
+  @override
+  String get navContinue => 'Continue';
+
+  @override
+  String navOntoRoad(String instruction, String roadName) {
+    return '$instruction onto $roadName';
+  }
+
+  @override
+  String get navHeadTowardsDestination => 'Head towards destination';
+
+  @override
+  String get couldNotGetLocation => 'Could not get location';
+
+  @override
+  String get navDemoInstruction => 'Turn right onto Main Street';
+
+  @override
+  String get generalMarket => 'General Market';
+
+  @override
+  String get orderUpdatedByStoreTitle => 'Order updated by store';
+
+  @override
+  String orderUpdatedByStoreCashNotice(String amount) {
+    return 'This order was updated by the store before pickup. Collect $amount from the customer.';
+  }
+
+  @override
+  String get newOfferAvailableBanner => 'New delivery offer available';
+
+  @override
+  String get viewOffer => 'View';
 }

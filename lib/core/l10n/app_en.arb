@@ -794,5 +794,71 @@
     }
   },
   "paidViaGiftCard": "Paid via gift card",
-  "paidInFullViaWallet": "Paid via gift card wallet"
+  "paidInFullViaWallet": "Paid via gift card wallet",
+  "ordersWillAppearHere": "Your orders will appear here",
+  "improveLiveLocationTitle": "Improve live location",
+  "improveLiveLocationMessage": "You are online now. For the most reliable order matching and trip tracking, set location access to \"{permission}\".",
+  "@improveLiveLocationMessage": {
+    "placeholders": {
+      "permission": {
+        "type": "String"
+      }
+    }
+  },
+  "locationPermissionAlways": "Always",
+  "locationPermissionAllowAllTime": "Allow all the time",
+  "improveLiveLocationStepsIos": "Open Settings, choose Location, then select Always.",
+  "improveLiveLocationStepsAndroid": "Open App settings, choose Permissions > Location, then select Allow all the time.",
+  "later": "Later",
+  "openSettings": "Open settings",
+  "pendingApprovalWhatHappensNext": "What happens next",
+  "pendingApprovalStepReview": "We review your application",
+  "pendingApprovalStepNotified": "You get notified when approved",
+  "pendingApprovalStepStartEarning": "Start earning with deliveries",
+  "selectLanguage": "Select Language",
+  "orderIdCopied": "Order ID copied",
+  "adminSupport": "Admin Support",
+  "navTurnLeft": "Turn left",
+  "navTurnRight": "Turn right",
+  "navSlightLeft": "Slight left",
+  "navSlightRight": "Slight right",
+  "navTurnDirection": "Turn {direction}",
+  "@navTurnDirection": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "navContinueStraight": "Continue straight",
+  "navEnterRoundabout": "Enter roundabout",
+  "navArriveAtDestination": "Arrive at destination",
+  "navHeadTowards": "Head towards",
+  "navContinue": "Continue",
+  "navOntoRoad": "{instruction} onto {roadName}",
+  "@navOntoRoad": {
+    "placeholders": {
+      "instruction": {
+        "type": "String"
+      },
+      "roadName": {
+        "type": "String"
+      }
+    }
+  },
+  "navHeadTowardsDestination": "Head towards destination",
+  "couldNotGetLocation": "Could not get location",
+  "navDemoInstruction": "Turn right onto Main Street",
+  "generalMarket": "General Market",
+  "orderUpdatedByStoreTitle": "Order updated by store",
+  "orderUpdatedByStoreCashNotice": "This order was updated by the store before pickup. Collect {amount} from the customer.",
+  "@orderUpdatedByStoreCashNotice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newOfferAvailableBanner": "New delivery offer available",
+  "viewOffer": "View"
 }

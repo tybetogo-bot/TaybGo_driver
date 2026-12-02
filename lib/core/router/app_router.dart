@@ -21,6 +21,7 @@ import '../../features/knowledge_base/models/kb_models.dart';
 import '../../features/support/presentation/screens/support_tickets_screen.dart';
 import '../../features/support/presentation/screens/ticket_detail_screen.dart';
 import '../../features/support/presentation/screens/create_ticket_screen.dart';
+import '../../shared/widgets/mandatory_email_gate.dart';
 import '../constants/route_constants.dart';
 import '../providers/auth_provider.dart';
 import 'shell_scaffold.dart';
@@ -142,46 +143,52 @@ class AppRouter {
           ],
         ),
 
-        // Standalone screens (no bottom nav)
+        // Standalone screens (no bottom nav) — all protected by mandatory email gate
         GoRoute(
           path: RouteConstants.orderDetail,
           builder: (context, state) {
             final orderId = state.pathParameters['id'] ?? '';
-            return OrderDetailScreen(orderId: orderId);
+            return MandatoryEmailGate(child: OrderDetailScreen(orderId: orderId));
           },
         ),
         GoRoute(
           path: RouteConstants.navigation,
           builder: (context, state) {
             final orderId = state.pathParameters['id'] ?? '';
-            return NavigationScreen(orderId: orderId);
+            return MandatoryEmailGate(child: NavigationScreen(orderId: orderId));
           },
         ),
         GoRoute(
           path: RouteConstants.settings,
-          builder: (context, state) => const SettingsScreen(),
+          builder: (context, state) =>
+              const MandatoryEmailGate(child: SettingsScreen()),
         ),
         GoRoute(
           path: RouteConstants.notifications,
-          builder: (context, state) => const NotificationsScreen(),
+          builder: (context, state) =>
+              const MandatoryEmailGate(child: NotificationsScreen()),
         ),
         GoRoute(
           path: RouteConstants.editProfile,
-          builder: (context, state) => const EditProfileScreen(),
+          builder: (context, state) =>
+              const MandatoryEmailGate(child: EditProfileScreen()),
         ),
         GoRoute(
           path: RouteConstants.editAddress,
-          builder: (context, state) => const EditAddressScreen(),
+          builder: (context, state) =>
+              const MandatoryEmailGate(child: EditAddressScreen()),
         ),
         GoRoute(
           path: RouteConstants.changelog,
-          builder: (context, state) => const ChangelogScreen(),
+          builder: (context, state) =>
+              const MandatoryEmailGate(child: ChangelogScreen()),
         ),
 
         // Knowledge Base
         GoRoute(
           path: RouteConstants.knowledgeBase,
-          builder: (context, state) => const KnowledgeBaseScreen(),
+          builder: (context, state) =>
+              const MandatoryEmailGate(child: KnowledgeBaseScreen()),
         ),
         GoRoute(
           path: RouteConstants.kbArticle,
@@ -189,10 +196,12 @@ class AppRouter {
             final categoryId = state.pathParameters['categoryId'] ?? '';
             final articleId = state.pathParameters['articleId'] ?? '';
             final article = state.extra as KBArticle?;
-            return KBArticleScreen(
-              categoryId: categoryId,
-              articleId: articleId,
-              article: article,
+            return MandatoryEmailGate(
+              child: KBArticleScreen(
+                categoryId: categoryId,
+                articleId: articleId,
+                article: article,
+              ),
             );
           },
         ),
@@ -200,18 +209,22 @@ class AppRouter {
         // Support
         GoRoute(
           path: RouteConstants.support,
-          builder: (context, state) => const SupportTicketsScreen(),
+          builder: (context, state) =>
+              const MandatoryEmailGate(child: SupportTicketsScreen()),
         ),
         GoRoute(
           path: RouteConstants.supportTicketDetail,
           builder: (context, state) {
             final ticketId = state.pathParameters['ticketId'] ?? '';
-            return TicketDetailScreen(ticketId: ticketId);
+            return MandatoryEmailGate(
+              child: TicketDetailScreen(ticketId: ticketId),
+            );
           },
         ),
         GoRoute(
           path: RouteConstants.supportCreate,
-          builder: (context, state) => const CreateTicketScreen(),
+          builder: (context, state) =>
+              const MandatoryEmailGate(child: CreateTicketScreen()),
         ),
       ],
     );

@@ -1,10 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../../core/providers/notification_provider.dart';
 import '../../../core/models/notification_model.dart';
+import '../../../core/providers/driver_provider.dart';
+import '../../../core/providers/notification_provider.dart';
+import '../../../core/providers/order_provider.dart';
+import '../../../core/router/navigation_helpers.dart';
+import '../../../core/services/notification_destination.dart';
+import '../../../core/theme/app_colors.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -83,7 +89,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 ),
                 child: Icon(Icons.arrow_back, color: textColor, size: 18),
               ),
-              onPressed: () => context.pop(),
+              onPressed: () => safePopOrGoHome(context),
             ),
             actions: [
               if (hasNotifications)
@@ -381,8 +387,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       key: Key(notification.id.toString()),
       direction: DismissDirection.endToStart,
       background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 20),
+        alignment: AlignmentDirectional.centerEnd,
+        padding: const EdgeInsetsDirectional.only(end: 20),
         decoration: BoxDecoration(
           color: AppColors.error,
           borderRadius: BorderRadius.circular(14),
@@ -393,7 +399,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         child: InkWell(
-          onTap: () => provider.markAsRead(notification.id),
+          onTap: () => _openNotification(context, provider, notification),
           borderRadius: BorderRadius.circular(14),
           child: Container(
             padding: const EdgeInsets.all(16),
@@ -501,6 +507,45 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       return l10n.daysAgo(difference.inDays);
     } else {
       return '${timestamp.day}/${timestamp.month}/${timestamp.year}';
+    }
+  }
+
+  void _openNotification(
+    BuildContext context,
+    NotificationProvider provider,
+    NotificationModel notification,
+  ) {
+    if (!notification.isRead) {
+      unawaited(provider.markAsRead(notification.id));
+    }
+
+    final data = notification.data ?? const <String, dynamic>{};
+    final destination = notificationDestination(data);
+    final type = normalizeNotificationType(data['type']);
+
+    if (type == 'dispatch_offer' || type == 'new_order') {
+      try {
+        unawaited(context.read<OrderProvider>().refreshSuggestedOrders());
+      } catch (_) {}
+    } else if (type == 'driver_verification') {
+      try {
+        unawaited(context.read<DriverProvider>().fetchProfile());
+      } catch (_) {}
+    } else {
+      final orderId = (data['order_id'] ?? data['orderId'] ?? data['id'])
+          ?.toString()
+          .trim();
+      if (orderId != null && orderId.isNotEmpty) {
+        try {
+          unawaited(context.read<OrderProvider>().fetchOrderDetails(orderId));
+        } catch (_) {}
+      }
+    }
+
+    if (isStandaloneNotificationDestination(destination)) {
+      context.push(destination);
+    } else {
+      context.go(destination);
     }
   }
 

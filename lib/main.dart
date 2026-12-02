@@ -11,6 +11,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'core/config/app_config.dart';
+import 'core/constants/route_constants.dart';
 import 'core/services/notification_destination.dart';
 import 'core/l10n/app_localizations.dart';
 import 'core/l10n/framework_locale_support.dart';
@@ -32,7 +33,10 @@ import 'shared/widgets/required_update_gate.dart';
 
 GoRouter? _router;
 AuthProvider? _notificationAuthProvider;
+OrderProvider? _notificationOrderProvider;
+DriverProvider? _notificationDriverProvider;
 String? _pendingNotificationDestination;
+Map<String, dynamic>? _pendingNotificationData;
 bool _notificationNavigationScheduled = false;
 _NotificationCleanupObserver? _notificationCleanupObserver;
 bool _crashlyticsReady = false;
@@ -149,8 +153,32 @@ void _recordFatalError(Object error, StackTrace stack) {
 
 void _handleNotificationTap(Map<String, dynamic> data) {
   if (_notificationAuthProvider?.isAuthenticated != true) return;
+  _pendingNotificationData = Map<String, dynamic>.from(data);
   _pendingNotificationDestination = notificationDestination(data);
   _scheduleNotificationNavigation();
+}
+
+void _refreshStateForNotificationTap(Map<String, dynamic>? data) {
+  if (data == null || data.isEmpty) return;
+  final type = normalizeNotificationType(data['type']);
+  if (type == 'dispatch_offer' || type == 'new_order') {
+    unawaited(_notificationOrderProvider?.refreshSuggestedOrders());
+    return;
+  }
+  if (type == 'driver_verification') {
+    unawaited(_notificationDriverProvider?.fetchProfile());
+    return;
+  }
+  final orderId = (data['order_id'] ?? data['orderId'] ?? data['id'])
+      ?.toString()
+      .trim();
+  if ((type == 'order_update' ||
+          (type != null && type.startsWith('order_')) ||
+          type == null) &&
+      orderId != null &&
+      orderId.isNotEmpty) {
+    unawaited(_notificationOrderProvider?.fetchOrderDetails(orderId));
+  }
 }
 
 void _scheduleNotificationNavigation() {
@@ -164,6 +192,7 @@ void _scheduleNotificationNavigation() {
   WidgetsBinding.instance.addPostFrameCallback((_) {
     _notificationNavigationScheduled = false;
     final destination = _pendingNotificationDestination;
+    final data = _pendingNotificationData;
     if (destination == null ||
         !_notificationAuthProvider!.session.isCurrent(generation) ||
         _notificationAuthProvider?.isAuthenticated != true ||
@@ -171,8 +200,15 @@ void _scheduleNotificationNavigation() {
       return;
     }
     _pendingNotificationDestination = null;
+    _pendingNotificationData = null;
     unawaited(FcmService().clearDeliveredNotifications());
-    _router!.go(destination);
+    _refreshStateForNotificationTap(data);
+    if (isStandaloneNotificationDestination(destination)) {
+      _router!.go(RouteConstants.home);
+      _router!.push(destination);
+    } else {
+      _router!.go(destination);
+    }
   });
 }
 
@@ -227,6 +263,8 @@ class _TaybGoDriverAppState extends State<TaybGoDriverApp> {
     publicConfigProvider = widget.publicConfigProvider;
     orderProvider = OrderProvider();
     driverProvider = DriverProvider();
+    _notificationOrderProvider = orderProvider;
+    _notificationDriverProvider = driverProvider;
     notificationProvider = NotificationProvider();
     notificationSettingsProvider = NotificationSettingsProvider();
     earningsProvider = EarningsProvider();
@@ -237,6 +275,7 @@ class _TaybGoDriverAppState extends State<TaybGoDriverApp> {
     // (including forced logout from expired tokens)
     authProvider.onLogoutStarted = () {
       _pendingNotificationDestination = null;
+      _pendingNotificationData = null;
       notificationProvider.pausePushNotifications();
       driverProvider.pauseForLogout();
       orderProvider.clearAll();
@@ -251,6 +290,7 @@ class _TaybGoDriverAppState extends State<TaybGoDriverApp> {
     authProvider.onLogoutCallback = () async {
       await notificationProvider.stopPushNotifications(unregister: false);
       _pendingNotificationDestination = null;
+      _pendingNotificationData = null;
       driverProvider.clearProfile();
       orderProvider.clearAll();
       earningsProvider.clearAll();
@@ -275,6 +315,12 @@ class _TaybGoDriverAppState extends State<TaybGoDriverApp> {
     authProvider.onLogoutStarted = null;
     authProvider.onBeforeLogoutCallback = null;
     authProvider.onLogoutCallback = null;
+    if (identical(_notificationOrderProvider, orderProvider)) {
+      _notificationOrderProvider = null;
+    }
+    if (identical(_notificationDriverProvider, driverProvider)) {
+      _notificationDriverProvider = null;
+    }
     orderProvider.dispose();
     driverProvider.dispose();
     notificationProvider.dispose();

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/providers/order_provider.dart';
+import '../../../../core/router/navigation_helpers.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../application/support_provider.dart';
 import '../../data/models/support_ticket_model.dart';
@@ -50,7 +50,7 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
           backgroundColor: AppColors.success,
         ),
       );
-      context.pop();
+      safePopOrGoHome(context);
     } else if (provider.error != null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -76,7 +76,7 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
         title: Text(l10n.supportCreateTicket),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
+          onPressed: () => safePopOrGoHome(context),
         ),
       ),
       body: Consumer<SupportProvider>(

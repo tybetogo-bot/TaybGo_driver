@@ -9,6 +9,7 @@ import '../../../core/constants/route_constants.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/order_provider.dart';
 import '../../../core/providers/tour_provider.dart';
+import '../../../core/router/navigation_helpers.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../tour/tour_keys.dart';
@@ -296,7 +297,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
 
       if (success) {
         if (newStatus == OrderStatus.completed) {
-          context.pop();
+          safePopOrGoHome(context);
         }
       } else {
         // Show error message
@@ -481,21 +482,29 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
         Scaffold(
           backgroundColor: bgColor,
           appBar: _buildAppBar(context, l10n, textColor),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Order type and status
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    _buildOrderTypeBadge(order, l10n),
-                    _buildStatusBadge(order, l10n),
+          body: RefreshIndicator(
+            onRefresh: () =>
+                _fetchOrderDetailsFromAPI(orderProvider, hasCachedData: true),
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Order type and status
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      _buildOrderTypeBadge(order, l10n),
+                      _buildStatusBadge(order, l10n),
+                    ],
+                  ),
+                  if (order.hasSellerPriceOverride) ...[
+                    const SizedBox(height: 12),
+                    _buildStoreOverrideNotice(order, l10n, textColor),
                   ],
-                ),
-                const SizedBox(height: 12),
+                  const SizedBox(height: 12),
 
                 // Route Card
                 Container(
@@ -578,8 +587,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                   surfaceColor,
                 ),
 
-                const SizedBox(height: 100),
-              ],
+                  const SizedBox(height: 100),
+                ],
+              ),
             ),
           ),
           bottomNavigationBar: showBottomBar
@@ -641,7 +651,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
       elevation: 0,
       leading: IconButton(
         icon: Icon(Icons.arrow_back, color: textColor),
-        onPressed: () => context.pop(),
+        onPressed: () => safePopOrGoHome(context),
       ),
       title: Text(
         '${l10n.orderDetails} #${widget.orderId}',
@@ -750,6 +760,64 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
     );
   }
 
+  Widget _buildStoreOverrideNotice(
+    OrderModel order,
+    AppLocalizations l10n,
+    Color textColor,
+  ) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.warning.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: AppColors.warning.withValues(alpha: 0.35),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(
+            Icons.info_outline_rounded,
+            size: 18,
+            color: AppColors.warning,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.orderUpdatedByStoreTitle,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: textColor,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  order.needsCashCollection
+                      ? l10n.orderUpdatedByStoreCashNotice(
+                          order.formattedCashToCollect,
+                        )
+                      : l10n.collectCashReminder,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: textColor.withValues(alpha: 0.85),
+                    height: 1.35,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildPaymentBanner(
     OrderModel order,
     AppLocalizations l10n,
@@ -850,8 +918,8 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                     color: AppColors.warning.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(
-                    Icons.restaurant,
+                  child: Icon(
+                    order.isGeneralMarket ? Icons.storefront : Icons.restaurant,
                     size: 16,
                     color: AppColors.warning,
                   ),
@@ -867,6 +935,27 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                     ),
                   ),
                 ),
+                if (order.isGeneralMarket) ...[
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.info.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      l10n.generalMarket,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.info,
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
             const Divider(height: 20),
@@ -1762,7 +1851,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
               Clipboard.setData(ClipboardData(text: order.id));
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text('${l10n.orderId} copied'),
+                  content: Text(l10n.orderIdCopied),
                   duration: const Duration(seconds: 1),
                 ),
               );

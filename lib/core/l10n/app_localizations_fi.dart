@@ -132,49 +132,49 @@ class AppLocalizationsFi extends AppLocalizations {
   String get forgotPassword => 'Unohtunut salasana';
 
   @override
-  String get password => 'Password';
+  String get password => 'Salasana';
 
   @override
-  String get enterPassword => 'Enter your password';
+  String get enterPassword => 'Syötä salasanasi';
 
   @override
-  String get signIn => 'Sign in';
+  String get signIn => 'Kirjaudu sisään';
 
   @override
   String get passwordRequiredForDriver =>
-      'Password sign-in is required for driver accounts.';
+      'Salasanakirjautuminen vaaditaan kuljettajatileillä.';
 
   @override
-  String get checkingSignInMethod => 'Checking sign-in method…';
+  String get checkingSignInMethod => 'Tarkistetaan kirjautumistapaa…';
 
   @override
   String get configFallback =>
-      'Could not refresh sign-in settings. Using password sign-in.';
+      'Kirjautumisasetuksia ei voitu päivittää. Käytetään salasanakirjautumista.';
 
   @override
-  String get updateRequiredTitle => 'Update required';
+  String get updateRequiredTitle => 'Päivitys vaaditaan';
 
   @override
   String get updateRequiredMessage =>
-      'Install the latest TaybGo Driver version to continue.';
+      'Asenna TaybGo Driverin uusin versio jatkaaksesi.';
 
   @override
   String latestVersionLabel(String version) {
-    return 'Latest version: $version';
+    return 'Uusin versio: $version';
   }
 
   @override
-  String get updateNow => 'Update now';
+  String get updateNow => 'Päivitä nyt';
 
   @override
-  String get checkAgain => 'Check again';
+  String get checkAgain => 'Tarkista uudelleen';
 
   @override
   String get invalidUpdateUrl =>
-      'The update link is unavailable. Please try again.';
+      'Päivityslinkki ei ole käytettävissä. Yritä uudelleen.';
 
   @override
-  String get couldNotOpenLink => 'Could not open this link.';
+  String get couldNotOpenLink => 'Linkkiä ei voitu avata.';
 
   @override
   String get driverApplication => 'Kuljettajahakemus';
@@ -189,7 +189,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get documents => 'Asiakirjat';
 
   @override
-  String get otherDocuments => 'Other Documents';
+  String get otherDocuments => 'Muut asiakirjat';
 
   @override
   String get reviewSubmit => 'Tarkista & Lähetä';
@@ -207,126 +207,125 @@ class AppLocalizationsFi extends AppLocalizations {
   String get address => 'Osoite';
 
   @override
-  String get addressStepTitle => 'Saved Address';
+  String get addressStepTitle => 'Tallennettu osoite';
 
   @override
   String get addressStepSubtitle =>
-      'Search for your home address and select the correct result from Google.';
+      'Hae kotiosoitettasi ja valitse oikea tulos Google-ehdotuksista.';
 
   @override
   String get addressOptionalSubtitle =>
-      'Required — select an address from Google so we can verify your service area.';
+      'Pakollinen — valitse osoite Googlen kautta, jotta voimme vahvistaa toiminta-alueesi.';
 
   @override
-  String get addressRequired => 'Please search for and select your address.';
+  String get addressRequired => 'Hae ja valitse osoitteesi.';
 
   @override
-  String get searchForAddress => 'Search for your address';
+  String get searchForAddress => 'Hae osoitettasi';
 
   @override
   String get searchAddressHint =>
-      'Start typing a street, building, or place name';
+      'Aloita kirjoittamalla katu, rakennus tai paikka';
 
   @override
-  String get addressSelected => 'Address selected';
+  String get addressSelected => 'Osoite valittu';
 
   @override
-  String get addressDetails => 'Address details';
+  String get addressDetails => 'Osoitetiedot';
 
   @override
   String get addressSearchUnavailable =>
-      'Address search is not configured for this build.';
+      'Osoitehakua ei ole määritetty tälle versiolle.';
 
   @override
   String get addressSearchError =>
-      'We couldn\'t load address results. Check your connection and try again.';
+      'Osoitetuloksia ei voitu ladata. Tarkista yhteys ja yritä uudelleen.';
 
   @override
   String get noAddressResults =>
-      'No matching addresses found. Try adding a city or postal code.';
+      'Vastaavia osoitteita ei löytynyt. Kokeile lisätä kaupunki tai postinumero.';
 
   @override
-  String get selectAddressSuggestion =>
-      'Please select an address from the Google suggestions.';
+  String get selectAddressSuggestion => 'Valitse osoite Googlen ehdotuksista.';
 
   @override
   String get addressCoordinatesMissing =>
-      'This result is missing location details. Please choose another address.';
+      'Tästä tuloksesta puuttuvat sijaintitiedot. Valitse toinen osoite.';
 
   @override
-  String get clearAddress => 'Clear address';
+  String get clearAddress => 'Tyhjennä osoite';
 
   @override
-  String get addressLabel => 'Address label';
+  String get addressLabel => 'Osoitteen nimi';
 
   @override
-  String get addressLabelHint => 'e.g. Home';
+  String get addressLabelHint => 'esim. Koti';
 
   @override
-  String get fullAddress => 'Full address';
+  String get fullAddress => 'Koko osoite';
 
   @override
-  String get fullAddressHint => 'e.g. 12 King Street, Riyadh';
+  String get fullAddressHint => 'esim. Mannerheimintie 12, Helsinki';
 
   @override
-  String get latitude => 'Latitude';
+  String get latitude => 'Leveysaste';
 
   @override
-  String get latitudeHint => 'e.g. 24.713600';
+  String get latitudeHint => 'esim. 60.169900';
 
   @override
-  String get longitude => 'Longitude';
+  String get longitude => 'Pituusaste';
 
   @override
-  String get longitudeHint => 'e.g. 46.675300';
+  String get longitudeHint => 'esim. 24.938400';
 
   @override
-  String get useCurrentLocation => 'Use current location';
+  String get useCurrentLocation => 'Käytä nykyistä sijaintia';
 
   @override
-  String get streetName => 'Street name';
+  String get streetName => 'Kadunnimi';
 
   @override
-  String get streetNameHint => 'e.g. King Street';
+  String get streetNameHint => 'esim. Mannerheimintie';
 
   @override
-  String get houseNumber => 'House number';
+  String get houseNumber => 'Talon numero';
 
   @override
-  String get houseNumberHint => 'e.g. 12';
+  String get houseNumberHint => 'esim. 12';
 
   @override
   String get city => 'Kaupunki';
 
   @override
-  String get cityHint => 'e.g. Riyadh';
+  String get cityHint => 'esim. Helsinki';
 
   @override
-  String get postalCode => 'Postal code';
+  String get postalCode => 'Postinumero';
 
   @override
-  String get postalCodeHint => 'e.g. 12345';
+  String get postalCodeHint => 'esim. 00100';
 
   @override
-  String get country => 'Country';
+  String get country => 'Maa';
 
   @override
-  String get countryHint => 'e.g. SA';
+  String get countryHint => 'esim. FI';
 
   @override
   String get addressRequiredFields =>
-      'Label, latitude, longitude, and full address are required together.';
+      'Nimi, leveysaste, pituusaste ja koko osoite vaaditaan yhdessä.';
 
   @override
-  String get invalidLatitude => 'Enter a valid latitude between -90 and 90.';
+  String get invalidLatitude =>
+      'Anna kelvollinen leveysaste väliltä -90 ja 90.';
 
   @override
   String get invalidLongitude =>
-      'Enter a valid longitude between -180 and 180.';
+      'Anna kelvollinen pituusaste väliltä -180 ja 180.';
 
   @override
-  String get locationFetchFailed =>
-      'Unable to determine your current location.';
+  String get locationFetchFailed => 'Nykyistä sijaintiasi ei voitu määrittää.';
 
   @override
   String get vehicleType => 'Ajoneuvotyyppi';
@@ -377,16 +376,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get taxi => 'Taksi';
 
   @override
-  String get foodOrder => 'Food order';
+  String get foodOrder => 'Ruokatilaus';
 
   @override
-  String get shippingOrder => 'Shipping order';
+  String get shippingOrder => 'Lähetystilaus';
 
   @override
-  String get taxiRide => 'Taxi ride';
+  String get taxiRide => 'Taksimatka';
 
   @override
-  String get allOrders => 'All';
+  String get allOrders => 'Kaikki';
 
   @override
   String get uploadDocuments => 'Lataa asiakirjat';
@@ -398,13 +397,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get nationalId => 'Henkilökortti';
 
   @override
-  String get healthInsuranceDocument => 'Health Insurance Document';
+  String get healthInsuranceDocument => 'Sairausvakuutustodistus';
 
   @override
-  String get addressDocument => 'Address Document';
+  String get addressDocument => 'Osoitetodistus';
 
   @override
-  String get bankDocument => 'Bank Document';
+  String get bankDocument => 'Pankkitodistus';
 
   @override
   String get vehicleRegistration => 'Rekisteröintitodistus';
@@ -444,18 +443,19 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tarkistamme asiakirjojasi. Tämä kestää yleensä 24-48 tuntia.';
 
   @override
-  String get vehicleChangeWarningTitle => 'Vehicle changes need approval';
+  String get vehicleChangeWarningTitle =>
+      'Ajoneuvon muutokset vaativat hyväksynnän';
 
   @override
   String get vehicleChangeWarningMessage =>
-      'Changing your vehicle details will place your account on hold until the administration reviews and approves the update.';
+      'Ajoneuvotietojen muuttaminen asettaa tilisi tauolle, kunnes hallinto tarkistaa ja hyväksyy päivityksen.';
 
   @override
   String get vehicleChangeWarningNote =>
-      'You won\'t be able to go online or receive new orders while this review is in progress.';
+      'Et voi siirtyä online-tilaan etkä vastaanottaa uusia tilauksia tarkistuksen aikana.';
 
   @override
-  String get vehicleChangeWarningConfirm => 'Confirm and save';
+  String get vehicleChangeWarningConfirm => 'Vahvista ja tallenna';
 
   @override
   String get home => 'Koti';
@@ -573,10 +573,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get delivered => 'Toimitettu';
 
   @override
-  String get expired => 'Expired';
+  String get expired => 'Vanhentunut';
 
   @override
-  String get restaurantDelivered => 'Restaurant delivered';
+  String get restaurantDelivered => 'Ravintola toimitti';
 
   @override
   String get pickup => 'Nouto';
@@ -686,47 +686,47 @@ class AppLocalizationsFi extends AppLocalizations {
   String get deliveryFee => 'Toimitusmaksu';
 
   @override
-  String get driverDeliveryFee => 'Driver delivery fee';
+  String get driverDeliveryFee => 'Kuljettajan toimitusmaksu';
 
   @override
-  String get requiredVehicle => 'Required vehicle';
+  String get requiredVehicle => 'Vaadittu ajoneuvo';
 
   @override
-  String get packageDetails => 'Package details';
+  String get packageDetails => 'Paketin tiedot';
 
   @override
-  String get packageSize => 'Size';
+  String get packageSize => 'Koko';
 
   @override
-  String get packageWeight => 'Weight';
+  String get packageWeight => 'Paino';
 
   @override
-  String get packageContents => 'Contents';
+  String get packageContents => 'Sisältö';
 
   @override
-  String get rideDetails => 'Ride details';
+  String get rideDetails => 'Kyydin tiedot';
 
   @override
-  String get deliveryInstructions => 'Instructions';
+  String get deliveryInstructions => 'Ohjeet';
 
   @override
   String get typeDetailsUnavailable =>
-      'Additional details will appear when provided by dispatch.';
+      'Lisätiedot näkyvät, kun välitys toimittaa ne.';
 
   @override
-  String get headToPassenger => 'Head to passenger';
+  String get headToPassenger => 'Aja matkustajan luo';
 
   @override
-  String get passengerDroppedOff => 'Passenger dropped off';
+  String get passengerDroppedOff => 'Matkustaja jätetty';
 
   @override
-  String get completeRide => 'Complete ride';
+  String get completeRide => 'Viimeistele matka';
 
   @override
-  String get acceptRide => 'Accept ride';
+  String get acceptRide => 'Hyväksy kyyti';
 
   @override
-  String get acceptShippingOrder => 'Accept shipment';
+  String get acceptShippingOrder => 'Hyväksy lähetys';
 
   @override
   String get total => 'Yhteensä';
@@ -915,22 +915,22 @@ class AppLocalizationsFi extends AppLocalizations {
   String get editProfile => 'Muokkaa profiilia';
 
   @override
-  String get currentAddress => 'Current address';
+  String get currentAddress => 'Nykyinen osoite';
 
   @override
-  String get editAddress => 'Edit Address';
+  String get editAddress => 'Muokkaa osoitetta';
 
   @override
-  String get saveAddress => 'Save Address';
+  String get saveAddress => 'Tallenna osoite';
 
   @override
-  String get noAddressAdded => 'No address added yet';
+  String get noAddressAdded => 'Osoitetta ei ole vielä lisätty';
 
   @override
-  String get addressUpdatedSuccessfully => 'Address updated successfully';
+  String get addressUpdatedSuccessfully => 'Osoite päivitetty onnistuneesti';
 
   @override
-  String get failedToUpdateAddress => 'Failed to update address';
+  String get failedToUpdateAddress => 'Osoitteen päivitys epäonnistui';
 
   @override
   String get changePassword => 'Vaihda salasana';
@@ -1402,12 +1402,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String applicationStepProgress(int current, int total) {
-    return 'Step $current of $total';
+    return 'Vaihe $current/$total';
   }
 
   @override
   String applicationNextStep(String step) {
-    return 'Next: $step';
+    return 'Seuraava: $step';
   }
 
   @override
@@ -1525,7 +1525,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String collectCashAmountReminder(String amount) {
-    return 'Collect $amount from the customer before completing.';
+    return 'Kerää asiakkaalta $amount ennen tilauksen päättämistä.';
   }
 
   @override
@@ -1637,13 +1637,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get supportTicketClosed => 'Tämä tukipyyntö on suljettu';
 
   @override
-  String get enterAge => 'Select your birthdate';
+  String get enterAge => 'Valitse syntymäaikasi';
 
   @override
-  String get carSize => 'Car Size';
+  String get carSize => 'Autoluokka';
 
   @override
-  String get selectCarSize => 'Select car size';
+  String get selectCarSize => 'Valitse autoluokka';
 
   @override
   String get carSizeX => 'Standard (X)';
@@ -1658,131 +1658,134 @@ class AppLocalizationsFi extends AppLocalizations {
   String get carSizeBlack => 'Black';
 
   @override
-  String get vehicleMake => 'Vehicle Make';
+  String get vehicleMake => 'Ajoneuvon merkki';
 
   @override
-  String get enterVehicleMake => 'e.g. Toyota, BMW';
+  String get enterVehicleMake => 'esim. Toyota, VW';
 
   @override
-  String get enterVehicleModel => 'e.g. Corolla, 3 Series';
+  String get enterVehicleModel => 'esim. Corolla, Golf';
 
   @override
-  String get enterVehiclePlateNumber => 'e.g. W-AB 1234';
+  String get enterVehiclePlateNumber => 'esim. ABC-123';
 
   @override
-  String get enterVehicleColor => 'e.g. White, Black';
+  String get enterVehicleColor => 'esim. Valkoinen, Musta';
 
   @override
-  String get enterVehicleYear => 'e.g. 2020';
+  String get enterVehicleYear => 'esim. 2020';
 
   @override
-  String get selectVehicleYear => 'Select vehicle year';
+  String get selectVehicleYear => 'Valitse vuosimalli';
 
   @override
-  String get vehicleDetailsTitle => 'Vehicle Details';
+  String get vehicleDetailsTitle => 'Ajoneuvon tiedot';
 
   @override
-  String get vehicleDetailsSubtitle => 'Tell us more about your vehicle';
+  String get vehicleDetailsSubtitle => 'Kerro lisää ajoneuvostasi';
 
   @override
-  String get stepDetails => 'Details';
+  String get stepDetails => 'Tiedot';
 
   @override
-  String get stepDocuments => 'Documents';
+  String get stepDocuments => 'Asiakirjat';
 
   @override
-  String get documentsTitle => 'Upload Documents';
+  String get documentsTitle => 'Lataa asiakirjat';
 
   @override
   String get documentsSubtitle =>
-      'Upload all required documents to complete your application';
+      'Lataa kaikki vaaditut asiakirjat hakemuksen viimeistelemiseksi';
 
   @override
-  String get tapToUpload => 'Tap to upload';
+  String get tapToUpload => 'Napauta ladataksesi';
 
   @override
-  String get uploadingFile => 'Uploading...';
+  String get uploadingFile => 'Ladataan...';
 
   @override
-  String get uploadFailed => 'Upload failed. Tap to retry.';
+  String get uploadFailed =>
+      'Lataus epäonnistui. Napauta yrittääksesi uudelleen.';
 
   @override
-  String get uploaded => 'Uploaded';
+  String get uploaded => 'Ladattu';
 
   @override
-  String get changePhoto => 'Change';
+  String get changePhoto => 'Vaihda';
 
   @override
-  String get camera => 'Camera';
+  String get camera => 'Kamera';
 
   @override
-  String get gallery => 'Gallery';
+  String get gallery => 'Galleria';
 
   @override
   String get file => 'Tiedosto';
 
   @override
-  String get pleaseEnterAge => 'Please select your birthdate';
+  String get pleaseEnterAge => 'Valitse syntymäaikasi';
 
   @override
-  String get invalidAge => 'Drivers must be between 18 and 80 years old';
+  String get invalidAge => 'Kuljettajan on oltava 18–80-vuotias';
 
   @override
-  String get pleaseSelectCarSize => 'Please select a car size';
+  String get pleaseSelectCarSize => 'Valitse autoluokka';
 
   @override
-  String get pleaseEnterPlateNumber => 'Please enter your vehicle plate number';
+  String get pleaseEnterPlateNumber => 'Anna ajoneuvon rekisterinumero';
 
   @override
-  String get pleaseEnterVehicleColor => 'Please enter your vehicle color';
+  String get pleaseEnterVehicleColor => 'Anna ajoneuvon väri';
 
   @override
-  String get pleaseEnterVehicleMake => 'Please enter your vehicle make';
+  String get pleaseEnterVehicleMake => 'Anna ajoneuvon merkki';
 
   @override
-  String get pleaseEnterVehicleModel => 'Please enter your vehicle model';
+  String get pleaseEnterVehicleModel => 'Anna ajoneuvon malli';
 
   @override
-  String get pleaseEnterVehicleYear => 'Please enter your vehicle year';
+  String get pleaseEnterVehicleYear => 'Anna ajoneuvon vuosimalli';
 
   @override
-  String get invalidVehicleYear => 'Please select a valid vehicle year';
+  String get invalidVehicleYear => 'Valitse kelvollinen vuosimalli';
 
   @override
-  String get dropOrder => 'Drop Order';
+  String get dropOrder => 'Luovu tilauksesta';
 
   @override
   String get dropOrderDescription =>
-      'Return this accepted order to dispatch so another driver can take it.';
+      'Palauta tämä hyväksytty tilaus välitykseen toiselle kuljettajalle.';
 
   @override
   String get dropOrderConfirmation =>
-      'Are you sure you want to drop this order? It will be removed from your active orders.';
+      'Haluatko varmasti luopua tästä tilauksesta? Se poistetaan aktiivisista tilauksistasi.';
 
   @override
-  String get dropOrderWarning => 'This action is only available before pickup.';
+  String get dropOrderWarning =>
+      'Tämä toiminto on käytettävissä vain ennen noutoa.';
 
   @override
-  String get keepOrder => 'Keep Order';
+  String get keepOrder => 'Pidä tilaus';
 
   @override
-  String get orderDroppedSuccessfully => 'Order returned to dispatch';
+  String get orderDroppedSuccessfully => 'Tilaus palautettu välitykseen';
 
   @override
-  String get failedToDropOrder => 'Failed to drop order. Please try again.';
+  String get failedToDropOrder =>
+      'Tilauksesta luopuminen epäonnistui. Yritä uudelleen.';
 
   @override
-  String get orderAlreadyTaken =>
-      'This order was already taken by another driver';
+  String get orderAlreadyTaken => 'Toinen kuljettaja otti jo tämän tilauksen';
 
   @override
-  String get orderSuggestionExpired => 'This order suggestion has expired';
+  String get orderSuggestionExpired => 'Tämä tilausehdotus on vanhentunut';
 
   @override
-  String get failedToAcceptOrder => 'Failed to accept order. Please try again.';
+  String get failedToAcceptOrder =>
+      'Tilauksen hyväksyminen epäonnistui. Yritä uudelleen.';
 
   @override
-  String get failedToRejectOrder => 'Failed to reject order';
+  String get failedToRejectOrder => 'Tilauksen hylkääminen epäonnistui';
 
   @override
   String get changelog => 'Muutosloki';
@@ -1825,94 +1828,94 @@ class AppLocalizationsFi extends AppLocalizations {
   String get changelogRelease => 'Julkaisu';
 
   @override
-  String get changelogDateAug24 => '24 August 2026';
+  String get changelogDateAug24 => '24. elokuuta 2026';
 
   @override
   String get changelogVersion101618WebPlaces =>
-      'Address autocomplete on web now uses the supported Google Maps JavaScript API with compatibility fallback for existing Google Places projects.';
+      'Verkkosovelluksen osoitehaku käyttää nyt tuettua Google Maps JavaScript APIa varajärjestelmällä.';
 
   @override
   String get changelogVersion101618AddressConfig =>
-      'Google Places configuration is centralized and supplied through the build environment without duplicating the key in Driver source files.';
+      'Google Places -asetukset on keskitetty build-ympäristöön ilman avaimen toistamista lähdekoodissa.';
 
   @override
   String get changelogVersion101618ReleaseGuard =>
-      'Android release builds now block missing or malformed Places configuration before an unusable APK or App Bundle can be produced.';
+      'Androidin julkaisuversiot estävät nyt puuttuvat tai virheelliset Places-asetukset.';
 
   @override
   String get changelogVersion101618Release =>
-      'Released TaybGo Driver version 1.0.16+18.';
+      'Julkaistu TaybGo Driver versio 1.0.16+18.';
 
   @override
   String get changelogVersion101517Authentication =>
-      'Driver sign-in now follows the live backend policy and automatically uses password or OTP authentication when enabled for the driver role.';
+      'Kuljettajan kirjautuminen noudattaa nyt taustapalvelun käytäntöä (salasana tai OTP).';
 
   @override
   String get changelogVersion101517Password =>
-      'Added secure password sign-in for driver accounts while keeping role-aware OTP support available for configured deployments.';
+      'Lisätty turvallinen salasanakirjautuminen kuljettajatileille OTP-tuen rinnalle.';
 
   @override
   String get changelogVersion101517Updates =>
-      'Added a required-update screen so unsupported app versions can be directed to the correct update without entering the app.';
+      'Lisätty pakollisen päivityksen näkymä vanhentuneille sovellusversioille.';
 
   @override
   String get changelogVersion101517Legal =>
-      'Terms of Service and Privacy Policy links now come from the public application configuration and can be updated without a new app release.';
+      'Käyttöehdot ja tietosuojalinkit tulevat nyt julkisesta sovelluskonfiguraatiosta.';
 
   @override
   String get changelogVersion101517Reliability =>
-      'Improved anonymous authentication error handling, configuration fallback behavior, startup timeouts, validation feedback, and small-screen login layout.';
+      'Parannettu virheenkäsittelyä, käynnistysaikakatkaisuja ja pienten näyttöjen asettelua.';
 
   @override
   String get changelogVersion101517Release =>
-      'Released TaybGo Driver version 1.0.15+17.';
+      'Julkaistu TaybGo Driver versio 1.0.15+17.';
 
   @override
-  String get changelogDateAug20 => '20 August 2026';
+  String get changelogDateAug20 => '20. elokuuta 2026';
 
   @override
   String get changelogVersion101416ApplicationFlow =>
-      'Redesigned the driver application into five focused steps with clearer progress, organized sections, better field guidance, and inline validation.';
+      'Kuljettajahakemus uudistettu viiteen selkeään vaiheeseen reaaliaikaisella tarkistuksella.';
 
   @override
   String get changelogVersion101416Address =>
-      'Refactored registration address entry around required Google Places search, a clear selected-address summary, complete structured address data, coordinates, and stronger validation.';
+      'Pakollinen Google Places -osoitehaku täydellisillä koordinaateilla ja osoitetiedoilla.';
 
   @override
   String get changelogVersion101416ProfileAddress =>
-      'Edit Profile now shows the saved address in a compact card with an Edit Address action that opens a dedicated Google Places editor.';
+      'Profiilin muokkaus näyttää tallennetun osoitteen ja avaa Google Places -editorin.';
 
   @override
   String get changelogVersion101416Vehicle =>
-      'Restored complete vehicle details and added the same vehicle-year selector to registration and Edit Profile, covering 1960 through next year.';
+      'Täydelliset ajoneuvotiedot ja vuosimallivalitsin vuodesta 1960 alkaen.';
 
   @override
   String get changelogVersion101416Documents =>
-      'Improved required-document presentation, upload states, and registration error feedback.';
+      'Parannettu vaadittujen asiakirjojen, latausten ja virheiden esitystä.';
 
   @override
   String get changelogVersion101416DriverFee =>
-      'Incoming orders now show the driver\'s delivery fee instead of the customer total; paid order details show only that fee, while unpaid orders also show the amount to collect.';
+      'Saapuvat tilaukset näyttävät nyt kuljettajan palkkion sekä mahdollisen kerättävän käteismäärän.';
 
   @override
   String get changelogVersion101416OrderTypes =>
-      'Added type-aware Food, Shipping, and Taxi experiences with package, vehicle, car-class, instruction, status, and action details where provided by the API.';
+      'Omat näkymät ruoalle, lähetyksille ja taksille paketti-, ajoneuvo- ja ohjetietoineen.';
 
   @override
   String get changelogVersion101416History =>
-      'Added Food, Shipping, and Taxi filters to order history with clearer type badges and references.';
+      'Lisätty ruoka-, lähetys- ja taksisuodattimet tilaushistoriaan.';
 
   @override
   String get changelogVersion101416Earnings =>
-      'Connected home and earnings summaries to driver earnings data, kept All Time as the default, and added date and order-type filters.';
+      'Etusivu ja tulotiedot yhdistetty todellisiin ansioihin päivämäärä- ja tyyppisuodattimilla.';
 
   @override
   String get changelogVersion101416Reliability =>
-      'Improved accepted-order refresh, active-order detail loading, API status handling, and fallback behavior when optional type-specific data is unavailable.';
+      'Parannettu hyväksyttyjen ja aktiivisten tilausten päivitystä sekä API-tilanhallintaa.';
 
   @override
   String get changelogVersion101416Release =>
-      'Released driver app version 1.0.14+16.';
+      'Julkaistu kuljettajasovelluksen versio 1.0.14+16.';
 
   @override
   String get changelogDateAug9 => '9. elokuuta 2026';
@@ -2049,4 +2052,121 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get paidInFullViaWallet => 'Maksettu lahjakorttilompakolla';
+
+  @override
+  String get ordersWillAppearHere => 'Tilauksesi näkyvät täällä';
+
+  @override
+  String get improveLiveLocationTitle => 'Paranna live-sijaintia';
+
+  @override
+  String improveLiveLocationMessage(String permission) {
+    return 'Olet nyt online-tilassa. Luotettavimman tilausten kohdistuksen ja seurannan varmistamiseksi aseta sijaintioikeudeksi \"$permission\".';
+  }
+
+  @override
+  String get locationPermissionAlways => 'Aina';
+
+  @override
+  String get locationPermissionAllowAllTime => 'Salli aina';
+
+  @override
+  String get improveLiveLocationStepsIos =>
+      'Avaa Asetukset, valitse Sijainti ja sitten Aina.';
+
+  @override
+  String get improveLiveLocationStepsAndroid =>
+      'Avaa Sovelluksen asetukset, valitse Luvat > Sijainti ja sitten Salli aina.';
+
+  @override
+  String get later => 'Myöhemmin';
+
+  @override
+  String get openSettings => 'Avaa asetukset';
+
+  @override
+  String get pendingApprovalWhatHappensNext => 'Mitä seuraavaksi tapahtuu';
+
+  @override
+  String get pendingApprovalStepReview => 'Tarkistamme hakemuksesi';
+
+  @override
+  String get pendingApprovalStepNotified =>
+      'Saat ilmoituksen hyväksynnän jälkeen';
+
+  @override
+  String get pendingApprovalStepStartEarning =>
+      'Aloita ansaitseminen toimituksilla';
+
+  @override
+  String get selectLanguage => 'Valitse kieli';
+
+  @override
+  String get orderIdCopied => 'Tilausnumero kopioitu';
+
+  @override
+  String get adminSupport => 'Ylläpidon tuki';
+
+  @override
+  String get navTurnLeft => 'Käänny vasemmalle';
+
+  @override
+  String get navTurnRight => 'Käänny oikealle';
+
+  @override
+  String get navSlightLeft => 'Loivasti vasemmalle';
+
+  @override
+  String get navSlightRight => 'Loivasti oikealle';
+
+  @override
+  String navTurnDirection(String direction) {
+    return 'Käänny $direction';
+  }
+
+  @override
+  String get navContinueStraight => 'Jatka suoraan';
+
+  @override
+  String get navEnterRoundabout => 'Aja liikenneympyrään';
+
+  @override
+  String get navArriveAtDestination => 'Saavuttu määränpäähän';
+
+  @override
+  String get navHeadTowards => 'Suuntaa kohti';
+
+  @override
+  String get navContinue => 'Jatka';
+
+  @override
+  String navOntoRoad(String instruction, String roadName) {
+    return '$instruction tielle $roadName';
+  }
+
+  @override
+  String get navHeadTowardsDestination => 'Suuntaa kohti määränpäätä';
+
+  @override
+  String get couldNotGetLocation => 'Sijaintia ei saatu haettua';
+
+  @override
+  String get navDemoInstruction => 'Käänny oikealle tielle Main Street';
+
+  @override
+  String get generalMarket => 'Yleiskauppa';
+
+  @override
+  String get orderUpdatedByStoreTitle => 'Myymälä päivitti tilauksen';
+
+  @override
+  String orderUpdatedByStoreCashNotice(String amount) {
+    return 'Myymälä muutti tätä tilausta ennen noutoa. Kerää asiakkaalta $amount.';
+  }
+
+  @override
+  String get newOfferAvailableBanner => 'Uusi toimitustarjous saatavilla';
+
+  @override
+  String get viewOffer => 'Näytä';
 }

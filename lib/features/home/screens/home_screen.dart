@@ -19,11 +19,11 @@ import '../../../core/theme/app_colors.dart';
 import '../../earnings/models/earnings_model.dart';
 import '../../orders/models/order_model.dart';
 import '../../orders/utils/order_presentation.dart';
+import '../../orders/widgets/order_action_confirmation_sheet.dart';
 import '../../tour/widgets/tour_welcome_card.dart';
 import '../../tour/tour_keys.dart';
 import '../utils/home_earnings_date_filter.dart';
 import '../widgets/notification_unread_pill.dart';
-import '../../../core/services/fcm_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -54,8 +54,6 @@ class _HomeScreenState extends State<HomeScreen>
   static bool get _batteryOptimizationWarningEnabled => false;
   OrderProvider? _orderProvider;
   Timer? _refreshTimer;
-  Timer? _notificationRefreshTimer;
-  StreamSubscription<void>? _notificationMessages;
   final BatteryOptimizationService _batteryOptimizationService =
       BatteryOptimizationService();
   late final EarningsService _homeEarningsService = EarningsService(
@@ -97,16 +95,9 @@ class _HomeScreenState extends State<HomeScreen>
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final notifications = context.read<NotificationProvider>();
-      unawaited(notifications.fetchNotifications(silent: true));
-      _notificationRefreshTimer = Timer.periodic(const Duration(seconds: 30), (
-        _,
-      ) {
-        unawaited(notifications.fetchNotifications(silent: true));
-      });
-      _notificationMessages = FcmService().foregroundMessages.listen((_) {
-        if (mounted) unawaited(notifications.fetchNotifications(silent: true));
-      });
+      unawaited(
+        context.read<NotificationProvider>().fetchNotifications(silent: true),
+      );
       _orderProvider = context.read<OrderProvider>();
       final driverProvider = context.read<DriverProvider>();
       final tourProvider = context.read<TourProvider>();
@@ -491,12 +482,15 @@ class _HomeScreenState extends State<HomeScreen>
     if (_backgroundLocationRecommendationShown || !mounted) return;
     _backgroundLocationRecommendationShown = true;
 
+    final l10n = AppLocalizations.of(context)!;
     final platform = Theme.of(context).platform;
     final isIOS = platform == TargetPlatform.iOS;
-    final permissionLabel = isIOS ? 'Always' : 'Allow all the time';
+    final permissionLabel = isIOS
+        ? l10n.locationPermissionAlways
+        : l10n.locationPermissionAllowAllTime;
     final steps = isIOS
-        ? 'Open Settings, choose Location, then select Always.'
-        : 'Open App settings, choose Permissions > Location, then select Allow all the time.';
+        ? l10n.improveLiveLocationStepsIos
+        : l10n.improveLiveLocationStepsAndroid;
 
     await showDialog<void>(
       context: context,
@@ -525,10 +519,10 @@ class _HomeScreenState extends State<HomeScreen>
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Improve live location',
-                      style: TextStyle(
+                      l10n.improveLiveLocationTitle,
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                       ),
@@ -538,7 +532,7 @@ class _HomeScreenState extends State<HomeScreen>
               ),
               const SizedBox(height: 14),
               Text(
-                'You are online now. For the most reliable order matching and trip tracking, set location access to "$permissionLabel".',
+                l10n.improveLiveLocationMessage(permissionLabel),
                 style: TextStyle(
                   fontSize: 14,
                   height: 1.35,
@@ -583,7 +577,7 @@ class _HomeScreenState extends State<HomeScreen>
                 children: [
                   TextButton(
                     onPressed: () => Navigator.pop(ctx),
-                    child: const Text('Later'),
+                    child: Text(l10n.later),
                   ),
                   const SizedBox(width: 8),
                   FilledButton(
@@ -591,7 +585,7 @@ class _HomeScreenState extends State<HomeScreen>
                       Navigator.pop(ctx);
                       unawaited(driverProvider.openAppSettings());
                     },
-                    child: const Text('Open settings'),
+                    child: Text(l10n.openSettings),
                   ),
                 ],
               ),
@@ -746,8 +740,6 @@ class _HomeScreenState extends State<HomeScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _refreshTimer?.cancel();
-    _notificationRefreshTimer?.cancel();
-    unawaited(_notificationMessages?.cancel());
     _orderProvider?.onNewOrderReceived = null;
     _slideController.dispose();
     _glowController.dispose();
@@ -1520,8 +1512,8 @@ class _HomeScreenState extends State<HomeScreen>
                                 ),
                                 const SizedBox(width: 2),
                                 const Icon(
-                                  Icons.arrow_forward_ios,
-                                  size: 12,
+                                  Icons.chevron_right,
+                                  size: 16,
                                   color: AppColors.primary,
                                 ),
                               ],
@@ -1723,30 +1715,59 @@ class _HomeScreenState extends State<HomeScreen>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 5,
-                ),
-                decoration: BoxDecoration(
-                  color: typeColor.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Row(
+              Flexible(
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
                   children: [
-                    Icon(order.orderType.icon, size: 14, color: typeColor),
-                    const SizedBox(width: 5),
-                    Text(
-                      order.orderType.label(l10n),
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: typeColor,
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: typeColor.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(order.orderType.icon, size: 14, color: typeColor),
+                          const SizedBox(width: 5),
+                          Text(
+                            order.orderType.label(l10n),
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: typeColor,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
+                    if (order.isGeneralMarket)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.info.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          l10n.generalMarket,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.info,
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),
+              const SizedBox(width: 8),
               Text(
                 order.formattedDriverDeliveryFee,
                 style: TextStyle(
@@ -1859,7 +1880,7 @@ class _HomeScreenState extends State<HomeScreen>
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          '~${order.estimatedMinutes} min',
+                          '~${order.estimatedMinutes} ${l10n.min}',
                           style: const TextStyle(
                             fontSize: 12,
                             color: AppColors.warning,
@@ -2019,13 +2040,21 @@ class _HomeScreenState extends State<HomeScreen>
               color: borderColor.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Column(
+              child: Column(
               children: [
                 _buildPriceRow(
                   l10n.driverDeliveryFee,
                   order.formattedDriverDeliveryFee,
                   secondaryColor,
                 ),
+                if (order.shouldShowCustomerTotal) ...[
+                  const SizedBox(height: 6),
+                  _buildPriceRow(
+                    l10n.total,
+                    order.formattedTotal,
+                    secondaryColor,
+                  ),
+                ],
                 if (order.hasGiftCardApplied) ...[
                   const SizedBox(height: 6),
                   Row(
@@ -2068,6 +2097,29 @@ class _HomeScreenState extends State<HomeScreen>
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: AppColors.error,
+                        ),
+                      ),
+                    ],
+                  ),
+                ] else if (order.isPaidViaWalletOnly) ...[
+                  const SizedBox(height: 6),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        l10n.paidInFullViaWallet,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.success,
+                        ),
+                      ),
+                      Text(
+                        order.formattedGiftCardApplied,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.success,
                         ),
                       ),
                     ],
@@ -2384,7 +2436,18 @@ class _HomeScreenState extends State<HomeScreen>
             : l10n.headToPickup;
         buttonText = statusText;
         buttonIcon = order.orderType.icon;
-        onButtonPressed = () => orderProvider.startDelivery();
+        onButtonPressed = () => _confirmAndAdvanceActiveOrder(
+          order: order,
+          orderProvider: orderProvider,
+          l10n: l10n,
+          title: order.orderType == OrderType.taxi
+              ? l10n.headToPassenger
+              : l10n.startDelivery,
+          message: l10n.startDeliveryConfirmation,
+          icon: buttonIcon,
+          accentColor: AppColors.primary,
+          action: orderProvider.startDelivery,
+        );
         break;
       case OrderStatus.onTheWay:
         statusText = l10n.onTheWay;
@@ -2392,7 +2455,16 @@ class _HomeScreenState extends State<HomeScreen>
             ? l10n.passengerDroppedOff
             : l10n.markAsDelivered;
         buttonIcon = Icons.location_on;
-        onButtonPressed = () => orderProvider.markDelivered();
+        onButtonPressed = () => _confirmAndAdvanceActiveOrder(
+          order: order,
+          orderProvider: orderProvider,
+          l10n: l10n,
+          title: l10n.arrivedAtDropoff,
+          message: l10n.arrivedAtDropoffConfirmation,
+          icon: buttonIcon,
+          accentColor: AppColors.primary,
+          action: orderProvider.markDelivered,
+        );
         break;
       case OrderStatus.delivered:
         statusText = l10n.atDelivery;
@@ -2400,7 +2472,19 @@ class _HomeScreenState extends State<HomeScreen>
             ? l10n.completeRide
             : l10n.orderCompleted;
         buttonIcon = Icons.check_circle;
-        onButtonPressed = () => orderProvider.completeOrder();
+        final completionMessage = order.needsCashCollection
+            ? '${l10n.collectCashAmountReminder(order.formattedCashToCollect)}\n\n${l10n.completeOrderConfirmation}'
+            : l10n.completeOrderConfirmation;
+        onButtonPressed = () => _confirmAndAdvanceActiveOrder(
+          order: order,
+          orderProvider: orderProvider,
+          l10n: l10n,
+          title: buttonText,
+          message: completionMessage,
+          icon: buttonIcon,
+          accentColor: AppColors.success,
+          action: orderProvider.completeOrder,
+        );
         break;
       default:
         statusText = l10n.inProgress;
@@ -2752,11 +2836,44 @@ class _HomeScreenState extends State<HomeScreen>
                   ),
                 ],
                 const SizedBox(height: 4),
-                Icon(Icons.arrow_forward_ios, size: 14, color: secondaryColor),
+                Icon(Icons.chevron_right, size: 18, color: secondaryColor),
               ],
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Future<void> _confirmAndAdvanceActiveOrder({
+    required OrderModel order,
+    required OrderProvider orderProvider,
+    required AppLocalizations l10n,
+    required String title,
+    required String message,
+    required IconData icon,
+    required Color accentColor,
+    required Future<bool> Function() action,
+  }) async {
+    final confirmed = await showOrderActionConfirmationSheet(
+      context: context,
+      title: title,
+      message: message,
+      confirmLabel: l10n.confirm,
+      cancelLabel: l10n.cancel,
+      icon: icon,
+      accentColor: accentColor,
+      badgeLabel: '${l10n.orderId} #${order.id}',
+    );
+    if (!confirmed || !mounted) return;
+
+    final success = await action();
+    if (!mounted || success) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(orderProvider.error ?? l10n.failedToUpdateStatus),
+        backgroundColor: AppColors.error,
       ),
     );
   }

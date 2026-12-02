@@ -323,6 +323,12 @@ class OrderModel {
   // Restaurant info (for food orders)
   final int? restaurantId;
   final String? restaurantName;
+  final String? restaurantStoreType;
+
+  // Seller live edit / cash override history
+  final bool hasSellerPriceOverride;
+  final DateTime? sellerPriceOverrideAt;
+  final double? sellerOverridePreviousTotal;
 
   // Type-specific requirements
   final String? deliveryInstructions;
@@ -378,6 +384,10 @@ class OrderModel {
     this.customerPhone,
     this.restaurantId,
     this.restaurantName,
+    this.restaurantStoreType,
+    this.hasSellerPriceOverride = false,
+    this.sellerPriceOverrideAt,
+    this.sellerOverridePreviousTotal,
     this.deliveryInstructions,
     this.requestedVehicleType,
     this.requestedDeliveryType,
@@ -413,6 +423,9 @@ class OrderModel {
   bool get hasGiftCardApplied => giftCardAmountApplied > 0.009;
 
   bool get hasCashToCollect => cashAmountDue > 0.009;
+
+  bool get isGeneralMarket =>
+      restaurantStoreType?.trim().toUpperCase() == 'GENERAL_MARKET';
 
   bool get isPaidViaWalletOnly =>
       hasGiftCardApplied && cashAmountDue <= 0.009 && cardAmountDue <= 0.009;
@@ -524,12 +537,14 @@ class OrderModel {
     // Parse restaurant info
     int? restaurantId;
     String restaurantName = '';
+    String? restaurantStoreType;
     if (json['restaurant'] != null) {
       final restaurant = json['restaurant'];
       restaurantId = restaurant['id'];
       restaurantName = restaurant['name'] ?? '';
+      restaurantStoreType = restaurant['store_type']?.toString();
       debugPrint(
-        '[OrderModel] Restaurant (from object): id=$restaurantId, name=$restaurantName',
+        '[OrderModel] Restaurant (from object): id=$restaurantId, name=$restaurantName, storeType=$restaurantStoreType',
       );
       debugPrint(
         '[OrderModel] Restaurant coords: lat=${restaurant['lat']}, lng=${restaurant['lng']}',
@@ -537,10 +552,12 @@ class OrderModel {
     } else {
       restaurantId = json['restaurant_id'];
       restaurantName = json['restaurant_name'] ?? '';
+      restaurantStoreType = json['restaurant_store_type']?.toString();
       debugPrint(
-        '[OrderModel] Restaurant (from fields): id=$restaurantId, name=$restaurantName',
+        '[OrderModel] Restaurant (from fields): id=$restaurantId, name=$restaurantName, storeType=$restaurantStoreType',
       );
     }
+    restaurantStoreType ??= json['restaurant_store_type']?.toString();
 
     // Parse pickup address (can be string or object)
     String pickupAddr = '';
@@ -988,6 +1005,35 @@ class OrderModel {
             .toList() ??
         const <AllowedOrderStatusOption>[];
 
+    Map<String, dynamic>? overrideChangeRequest;
+    final latestChangeRaw = json['latest_change_request'];
+    if (latestChangeRaw is Map &&
+        latestChangeRaw['applied_by_seller_override'] == true) {
+      overrideChangeRequest = Map<String, dynamic>.from(latestChangeRaw);
+    }
+    if (overrideChangeRequest == null &&
+        json['change_request_history'] is List) {
+      for (final entry in json['change_request_history'] as List) {
+        if (entry is Map && entry['applied_by_seller_override'] == true) {
+          overrideChangeRequest = Map<String, dynamic>.from(entry);
+          break;
+        }
+      }
+    }
+    final hasSellerPriceOverride = overrideChangeRequest != null;
+    final sellerPriceOverrideAt = overrideChangeRequest != null
+        ? _parseDateTime(
+            overrideChangeRequest['applied_at'] ??
+                overrideChangeRequest['decided_at'] ??
+                overrideChangeRequest['updated_at'] ??
+                overrideChangeRequest['created_at'],
+          )
+        : null;
+    final rawPrevTotal = overrideChangeRequest?['original_total_amount'];
+    final sellerOverridePreviousTotal = rawPrevTotal != null
+        ? _parseDouble(rawPrevTotal)
+        : null;
+
     return OrderModel(
       id: orderId,
       orderType: orderType,
@@ -1007,6 +1053,10 @@ class OrderModel {
       customerPhone: customerPhone,
       restaurantId: restaurantId,
       restaurantName: restaurantName,
+      restaurantStoreType: restaurantStoreType,
+      hasSellerPriceOverride: hasSellerPriceOverride,
+      sellerPriceOverrideAt: sellerPriceOverrideAt,
+      sellerOverridePreviousTotal: sellerOverridePreviousTotal,
       deliveryInstructions: json['delivery_instructions']?.toString(),
       requestedVehicleType: requestedVehicleType,
       requestedDeliveryType: requestedDeliveryType,
@@ -1042,6 +1092,13 @@ class OrderModel {
       'pickup_name': pickupName,
       'dropoff_address': dropoffAddress,
       'customer_name': customerName,
+      if (restaurantStoreType != null)
+        'restaurant_store_type': restaurantStoreType,
+      if (hasSellerPriceOverride) 'has_seller_price_override': true,
+      if (sellerPriceOverrideAt != null)
+        'seller_price_override_at': sellerPriceOverrideAt!.toIso8601String(),
+      if (sellerOverridePreviousTotal != null)
+        'seller_override_previous_total': sellerOverridePreviousTotal,
       'delivery_instructions': deliveryInstructions,
       'requested_vehicle_type': requestedVehicleType?.apiValue,
       'requested_delivery_type': requestedDeliveryType?.apiValue,
@@ -1082,6 +1139,10 @@ class OrderModel {
     String? customerPhone,
     int? restaurantId,
     String? restaurantName,
+    String? restaurantStoreType,
+    bool? hasSellerPriceOverride,
+    DateTime? sellerPriceOverrideAt,
+    double? sellerOverridePreviousTotal,
     String? deliveryInstructions,
     OrderVehicleType? requestedVehicleType,
     OrderVehicleType? requestedDeliveryType,
@@ -1125,6 +1186,13 @@ class OrderModel {
       customerPhone: customerPhone ?? this.customerPhone,
       restaurantId: restaurantId ?? this.restaurantId,
       restaurantName: restaurantName ?? this.restaurantName,
+      restaurantStoreType: restaurantStoreType ?? this.restaurantStoreType,
+      hasSellerPriceOverride:
+          hasSellerPriceOverride ?? this.hasSellerPriceOverride,
+      sellerPriceOverrideAt:
+          sellerPriceOverrideAt ?? this.sellerPriceOverrideAt,
+      sellerOverridePreviousTotal:
+          sellerOverridePreviousTotal ?? this.sellerOverridePreviousTotal,
       deliveryInstructions: deliveryInstructions ?? this.deliveryInstructions,
       requestedVehicleType: requestedVehicleType ?? this.requestedVehicleType,
       requestedDeliveryType:

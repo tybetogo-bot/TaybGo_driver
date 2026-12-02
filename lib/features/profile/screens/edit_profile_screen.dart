@@ -13,6 +13,7 @@ import '../../../core/models/driver_profile.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/l10n/framework_locale_support.dart';
 import '../../../core/providers/driver_provider.dart';
+import '../../../core/router/navigation_helpers.dart';
 import '../../../core/services/cloudinary_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/birthdate_utils.dart';
@@ -491,7 +492,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           ),
         ),
       );
-      context.pop();
+      safePopOrGoHome(context);
     } else {
       _showErrorSnackBar(driverProvider.error ?? l10n.failedToUpdateProfile);
     }
@@ -538,7 +539,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
             child: Icon(Icons.arrow_back, color: textColor, size: 18),
           ),
-          onPressed: () => context.pop(),
+          onPressed: () => safePopOrGoHome(context),
         ),
       ),
       body: SingleChildScrollView(

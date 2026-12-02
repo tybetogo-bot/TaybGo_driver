@@ -312,7 +312,7 @@ class _OrdersScreenState extends State<OrdersScreen>
                     const SizedBox(height: 4),
                     Text(
                       allHistory.isEmpty
-                          ? 'Your orders will appear here'
+                          ? l10n.ordersWillAppearHere
                           : l10n.typeDetailsUnavailable,
                       style: TextStyle(fontSize: 13, color: secondaryColor),
                     ),
@@ -688,7 +688,7 @@ class _OrdersScreenState extends State<OrdersScreen>
                   ),
                 ),
                 const SizedBox(width: 8),
-                Icon(Icons.arrow_forward_ios, size: 14, color: secondaryColor),
+                Icon(Icons.chevron_right, size: 18, color: secondaryColor),
               ],
             ),
           ],

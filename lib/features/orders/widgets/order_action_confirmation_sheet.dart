@@ -76,7 +76,7 @@ Future<bool> showOrderActionConfirmationSheet({
                   const SizedBox(height: 16),
                   if (badgeLabel != null) ...[
                     Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10,

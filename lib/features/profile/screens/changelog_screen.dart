@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/router/navigation_helpers.dart';
 import '../../../core/theme/app_colors.dart';
 
 class ChangelogScreen extends StatelessWidget {
@@ -24,7 +24,7 @@ class ChangelogScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () => context.pop(),
+          onPressed: () => safePopOrGoHome(context),
           icon: const Icon(Icons.arrow_back),
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
         ),
