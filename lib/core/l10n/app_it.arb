@@ -764,5 +764,18 @@
   "orderUpdatedByStoreTitle": "Ordine aggiornato dal negozio",
   "orderUpdatedByStoreCashNotice": "Questo ordine è stato aggiornato dal negozio prima del ritiro. Incassa {amount} dal cliente.",
   "newOfferAvailableBanner": "Nuova offerta di consegna disponibile",
-  "viewOffer": "Vedi"
+  "viewOffer": "Vedi",
+  "changelogDateDec2": "2 dicembre 2026",
+  "changelogDateOct17": "17 ottobre 2026",
+  "changelogDateOct14": "14 ottobre 2026",
+  "changelogVersion101923EmailGate": "E-mail valida obbligatoria durante la candidatura e modifica profilo, protetta da un blocco obbligatorio su schede e rotte standalone.",
+  "changelogVersion101923SplitAndMarket": "Aggiunti badge Mercato generale, importo in contanti da incassare dopo wallet/buono regalo, avvisi di modifica prezzo venditore, azioni di consegna confermate e guadagni tariffa + mancia sincronizzati.",
+  "changelogVersion101923Notifications": "Aggiunto aggiornamento live delle notifiche e navigazione al tocco per ordini, offerte di consegna, verifiche autista e ticket di supporto.",
+  "changelogVersion101923NavigationUx": "Aggiunti fallback sicuri per il ritorno, istruzioni di svolta localizzate per manovra, accesso supporto reattivo in attesa di approvazione e spaziatura compatibile RTL.",
+  "changelogVersion101923Translations": "Raggiunta la parità di traduzione al 100% su tutte le 11 lingue supportate per l’autista.",
+  "changelogVersion101923Release": "Rilasciato TaybGo Driver versione 1.0.19+23.",
+  "changelogVersion101822Euros": "Mostrati gli euro in modo coerente su home, articoli e totali ordine, tariffe di consegna, mance, riepiloghi guadagni e profilo.",
+  "changelogVersion101822Release": "Rilasciato TaybGo Driver versione 1.0.18+22.",
+  "changelogVersion101721Inbox": "Aggiunto badge live delle notifiche non lette, sincronizzazione persistente dello stato letto, pulizia unificata al logout e preferenze audio.",
+  "changelogVersion101721Release": "Rilasciato TaybGo Driver versione 1.0.17+21."
 }

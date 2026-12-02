@@ -860,5 +860,57 @@
     }
   },
   "newOfferAvailableBanner": "New delivery offer available",
-  "viewOffer": "View"
+  "viewOffer": "View",
+  "changelogDateDec2": "2 December 2026",
+  "@changelogDateDec2": {
+    "description": "Changelog entry for changelogDateDec2"
+  },
+  "changelogDateOct17": "17 October 2026",
+  "@changelogDateOct17": {
+    "description": "Changelog entry for changelogDateOct17"
+  },
+  "changelogDateOct14": "14 October 2026",
+  "@changelogDateOct14": {
+    "description": "Changelog entry for changelogDateOct14"
+  },
+  "changelogVersion101923EmailGate": "Required valid driver email during application and profile editing, protected by a blocking email gate across tabs and standalone routes.",
+  "@changelogVersion101923EmailGate": {
+    "description": "Changelog entry for changelogVersion101923EmailGate"
+  },
+  "changelogVersion101923SplitAndMarket": "Added General Market badges, Cash to Collect Wallet/Gift Card split displays, Seller price-override notices, confirmed delivery actions, and synced fee + tip earnings.",
+  "@changelogVersion101923SplitAndMarket": {
+    "description": "Changelog entry for changelogVersion101923SplitAndMarket"
+  },
+  "changelogVersion101923Notifications": "Added live notification refresh and tap navigation for orders, dispatch offers, driver verification updates, and support tickets.",
+  "@changelogVersion101923Notifications": {
+    "description": "Changelog entry for changelogVersion101923Notifications"
+  },
+  "changelogVersion101923NavigationUx": "Added safe back-navigation fallbacks, maneuver-based localized turn instructions, responsive Pending Approval support access, and RTL-safe spacing.",
+  "@changelogVersion101923NavigationUx": {
+    "description": "Changelog entry for changelogVersion101923NavigationUx"
+  },
+  "changelogVersion101923Translations": "Completed 100% localization parity across all 11 supported Driver languages.",
+  "@changelogVersion101923Translations": {
+    "description": "Changelog entry for changelogVersion101923Translations"
+  },
+  "changelogVersion101923Release": "Released TaybGo Driver version 1.0.19+23.",
+  "@changelogVersion101923Release": {
+    "description": "Changelog entry for changelogVersion101923Release"
+  },
+  "changelogVersion101822Euros": "Displayed euros consistently across home, order items and totals, delivery fees, tips, earnings summaries, and profile totals.",
+  "@changelogVersion101822Euros": {
+    "description": "Changelog entry for changelogVersion101822Euros"
+  },
+  "changelogVersion101822Release": "Released TaybGo Driver version 1.0.18+22.",
+  "@changelogVersion101822Release": {
+    "description": "Changelog entry for changelogVersion101822Release"
+  },
+  "changelogVersion101721Inbox": "Added live unread notification pill, persistent read-state sync, unified logout cleanup, and sound notification preferences.",
+  "@changelogVersion101721Inbox": {
+    "description": "Changelog entry for changelogVersion101721Inbox"
+  },
+  "changelogVersion101721Release": "Released TaybGo Driver version 1.0.17+21.",
+  "@changelogVersion101721Release": {
+    "description": "Changelog entry for changelogVersion101721Release"
+  }
 }

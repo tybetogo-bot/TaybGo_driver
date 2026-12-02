@@ -2189,4 +2189,53 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get viewOffer => 'Voir';
+
+  @override
+  String get changelogDateDec2 => '2 décembre 2026';
+
+  @override
+  String get changelogDateOct17 => '17 octobre 2026';
+
+  @override
+  String get changelogDateOct14 => '14 octobre 2026';
+
+  @override
+  String get changelogVersion101923EmailGate =>
+      'Adresse e-mail valide obligatoire lors de l’inscription et de la modification du profil, protégée par un contrôle bloquant sur les onglets et routes isolées.';
+
+  @override
+  String get changelogVersion101923SplitAndMarket =>
+      'Ajout des badges Marché général, affichage du montant en espèces à encaisser après portefeuille/carte cadeau, avis de modification de prix vendeur, actions confirmées et gains frais + pourboires synchronisés.';
+
+  @override
+  String get changelogVersion101923Notifications =>
+      'Ajout de l’actualisation en direct des notifications et de la navigation au toucher vers les commandes, offres, vérifications de compte et tickets support.';
+
+  @override
+  String get changelogVersion101923NavigationUx =>
+      'Ajout de retours arrière sécurisés, instructions de guidage localisées selon la manœuvre, accès support responsive en attente de validation et marges compatibles RTL.';
+
+  @override
+  String get changelogVersion101923Translations =>
+      'Parité de traduction à 100 % atteinte sur les 11 langues prises en charge.';
+
+  @override
+  String get changelogVersion101923Release =>
+      'Publication de TaybGo Driver version 1.0.19+23.';
+
+  @override
+  String get changelogVersion101822Euros =>
+      'Affichage uniforme de l’euro sur l’accueil, les articles et totaux de commande, frais de livraison, pourboires, gains et profil.';
+
+  @override
+  String get changelogVersion101822Release =>
+      'Publication de TaybGo Driver version 1.0.18+22.';
+
+  @override
+  String get changelogVersion101721Inbox =>
+      'Ajout de la pastille de notifications non lues en direct, synchronisation persistante des lectures, nettoyage de déconnexion unifié et préférences sonores.';
+
+  @override
+  String get changelogVersion101721Release =>
+      'Publication de TaybGo Driver version 1.0.17+21.';
 }

@@ -2163,4 +2163,53 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get viewOffer => 'Vis';
+
+  @override
+  String get changelogDateDec2 => '2. december 2026';
+
+  @override
+  String get changelogDateOct17 => '17. oktober 2026';
+
+  @override
+  String get changelogDateOct14 => '14. oktober 2026';
+
+  @override
+  String get changelogVersion101923EmailGate =>
+      'Påkrævet gyldig e-mail ved ansøgning og profilredigering, beskyttet af en blokerende e-mail-kontrol på faner og enkeltstående ruter.';
+
+  @override
+  String get changelogVersion101923SplitAndMarket =>
+      'Tilføjet mærker til dagligvarebutikker, kontantbeløb at opkræve efter gavekort/wallet, sælger-prisændringsbeskeder, bekræftede leveringshandlinger samt synkroniseret gebyr + drikkepenge-indtjening.';
+
+  @override
+  String get changelogVersion101923Notifications =>
+      'Tilføjet live-opdatering af notifikationer og tryknavigation for ordrer, udsendelsestilbud, opdateringer om chaufførgodkendelse og supportsager.';
+
+  @override
+  String get changelogVersion101923NavigationUx =>
+      'Tilføjet sikker tilbage-navigation, manøvrebaserede lokaliserede svinganvisninger, responsiv supportadgang ved afventende godkendelse samt RTL-tilpasset layout.';
+
+  @override
+  String get changelogVersion101923Translations =>
+      'Opnået 100 % lokaliseringsparitet på tværs af alle 11 understøttede chaufførsprog.';
+
+  @override
+  String get changelogVersion101923Release =>
+      'Udgivet TaybGo Driver version 1.0.19+23.';
+
+  @override
+  String get changelogVersion101822Euros =>
+      'Viste euro ensartet på forsiden, ordrelinjer og totaler, leveringsgebyrer, drikkepenge, indtjeningsoversigter og profiltotaler.';
+
+  @override
+  String get changelogVersion101822Release =>
+      'Udgivet TaybGo Driver version 1.0.18+22.';
+
+  @override
+  String get changelogVersion101721Inbox =>
+      'Tilføjet live ulæst notifikationsmærke, vedvarende læst-statussynkronisering, samlet oprydning ved logud og lydindstillinger for notifikationer.';
+
+  @override
+  String get changelogVersion101721Release =>
+      'Udgivet TaybGo Driver version 1.0.17+21.';
 }

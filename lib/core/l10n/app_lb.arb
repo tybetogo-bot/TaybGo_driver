@@ -764,5 +764,18 @@
   "orderUpdatedByStoreTitle": "Bestellung vum Geschäft aktualiséiert",
   "orderUpdatedByStoreCashNotice": "Dës Bestellung gouf virun der Ofhuelung vum Geschäft geännert. Kasséiert {amount} beim Client.",
   "newOfferAvailableBanner": "Nei Liwwer-Offer disponibel",
-  "viewOffer": "Uweisen"
+  "viewOffer": "Uweisen",
+  "changelogDateDec2": "2. Dezember 2026",
+  "changelogDateOct17": "17. Oktober 2026",
+  "changelogDateOct14": "14. Oktober 2026",
+  "changelogVersion101923EmailGate": "Gëlteg Chauffer-E-Mail bei der Umeldung an am Profil-Editéiere verlaangt, geschützt duerch eng obligatoresch E-Mail-Kontroll op Tabs a standalone Säiten.",
+  "changelogVersion101923SplitAndMarket": "General-Market-Badges, Boer-Betrag ze kasséieren no Wallet/Cadeaukaart, Verkeefer-Präisännerungs-Hiwäiser, bestätegt Liwweraktiounen an aktualiséiert Verdéngscht-Berechnung mat Drénkgeld bäigefüügt.",
+  "changelogVersion101923Notifications": "Live-Aktualiséierung vun Notifikatiounen an direkt Navigatioun beim Tippen fir Bestellungen, Offren, Chauffer-Verifikatiounen a Support-Ticketen bäigefüügt.",
+  "changelogVersion101923NavigationUx": "Sécher Zréck-Navigatioun, manöverbaséiert lokaliséiert Ofbéihiwäiser, responsiven Support-Zougang am Waardezoustand an RTL-kompatibel Ofstänn bäigefüügt.",
+  "changelogVersion101923Translations": "100 % Iwwersetzungsparitéit iwwer all 11 ënnerstëtzt Chauffersproochen erreecht.",
+  "changelogVersion101923Release": "TaybGo Driver Versioun 1.0.19+23 verëffentlecht.",
+  "changelogVersion101822Euros": "Euroen eenheetlech op der Startsäit, Bestellungs-Totalen, Liwwerkäschten, Drénkgeld, Akommes a Profil-Totalen ugewisen.",
+  "changelogVersion101822Release": "TaybGo Driver Versioun 1.0.18+22 verëffentlecht.",
+  "changelogVersion101721Inbox": "Live-Badge fir ongelies Notifikatiounen, persistent Liesstatus-Synchronisatioun, eenheetlech Logout-Botz an Toun-Astellunge bäigefüügt.",
+  "changelogVersion101721Release": "TaybGo Driver Versioun 1.0.17+21 verëffentlecht."
 }

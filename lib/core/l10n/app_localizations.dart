@@ -4087,6 +4087,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View'**
   String get viewOffer;
+
+  /// Changelog entry for changelogDateDec2
+  ///
+  /// In en, this message translates to:
+  /// **'2 December 2026'**
+  String get changelogDateDec2;
+
+  /// Changelog entry for changelogDateOct17
+  ///
+  /// In en, this message translates to:
+  /// **'17 October 2026'**
+  String get changelogDateOct17;
+
+  /// Changelog entry for changelogDateOct14
+  ///
+  /// In en, this message translates to:
+  /// **'14 October 2026'**
+  String get changelogDateOct14;
+
+  /// Changelog entry for changelogVersion101923EmailGate
+  ///
+  /// In en, this message translates to:
+  /// **'Required valid driver email during application and profile editing, protected by a blocking email gate across tabs and standalone routes.'**
+  String get changelogVersion101923EmailGate;
+
+  /// Changelog entry for changelogVersion101923SplitAndMarket
+  ///
+  /// In en, this message translates to:
+  /// **'Added General Market badges, Cash to Collect Wallet/Gift Card split displays, Seller price-override notices, confirmed delivery actions, and synced fee + tip earnings.'**
+  String get changelogVersion101923SplitAndMarket;
+
+  /// Changelog entry for changelogVersion101923Notifications
+  ///
+  /// In en, this message translates to:
+  /// **'Added live notification refresh and tap navigation for orders, dispatch offers, driver verification updates, and support tickets.'**
+  String get changelogVersion101923Notifications;
+
+  /// Changelog entry for changelogVersion101923NavigationUx
+  ///
+  /// In en, this message translates to:
+  /// **'Added safe back-navigation fallbacks, maneuver-based localized turn instructions, responsive Pending Approval support access, and RTL-safe spacing.'**
+  String get changelogVersion101923NavigationUx;
+
+  /// Changelog entry for changelogVersion101923Translations
+  ///
+  /// In en, this message translates to:
+  /// **'Completed 100% localization parity across all 11 supported Driver languages.'**
+  String get changelogVersion101923Translations;
+
+  /// Changelog entry for changelogVersion101923Release
+  ///
+  /// In en, this message translates to:
+  /// **'Released TaybGo Driver version 1.0.19+23.'**
+  String get changelogVersion101923Release;
+
+  /// Changelog entry for changelogVersion101822Euros
+  ///
+  /// In en, this message translates to:
+  /// **'Displayed euros consistently across home, order items and totals, delivery fees, tips, earnings summaries, and profile totals.'**
+  String get changelogVersion101822Euros;
+
+  /// Changelog entry for changelogVersion101822Release
+  ///
+  /// In en, this message translates to:
+  /// **'Released TaybGo Driver version 1.0.18+22.'**
+  String get changelogVersion101822Release;
+
+  /// Changelog entry for changelogVersion101721Inbox
+  ///
+  /// In en, this message translates to:
+  /// **'Added live unread notification pill, persistent read-state sync, unified logout cleanup, and sound notification preferences.'**
+  String get changelogVersion101721Inbox;
+
+  /// Changelog entry for changelogVersion101721Release
+  ///
+  /// In en, this message translates to:
+  /// **'Released TaybGo Driver version 1.0.17+21.'**
+  String get changelogVersion101721Release;
 }
 
 class _AppLocalizationsDelegate

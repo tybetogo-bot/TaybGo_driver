@@ -764,5 +764,18 @@
   "orderUpdatedByStoreTitle": "Bestilling oppdatert av butikk",
   "orderUpdatedByStoreCashNotice": "Denne bestillingen ble endret av butikken før henting. Krev inn {amount} fra kunden.",
   "newOfferAvailableBanner": "Nytt leveringstilbud tilgjengelig",
-  "viewOffer": "Vis"
+  "viewOffer": "Vis",
+  "changelogDateDec2": "2. desember 2026",
+  "changelogDateOct17": "17. oktober 2026",
+  "changelogDateOct14": "14. oktober 2026",
+  "changelogVersion101923EmailGate": "Påkrevd gyldig e-post ved søknad og profilredigering, beskyttet av en blokkerende e-postkontroll på faner og frittstående ruter.",
+  "changelogVersion101923SplitAndMarket": "Lagt til merker for dagligvaremarked, kontantbeløp å kreve inn etter lommebok/gavekort, varsler om selgers prisendring, bekreftede leveringshandlinger og synkronisert inntjening av gebyr + tips.",
+  "changelogVersion101923Notifications": "Lagt til direkterefresh av varsler og trykknavigasjon for ordrer, tilbud, sjåførverifisering og supportsaker.",
+  "changelogVersion101923NavigationUx": "Lagt til trygg tilbake-navigasjon, manøverbaserte lokaliserte svinginstruksjoner, responsiv supporttilgang ved ventende godkjenning og RTL-trygg avstand.",
+  "changelogVersion101923Translations": "Oppnådd 100 % oversettelsesparitet på tvers av alle 11 støttede sjåførspråk.",
+  "changelogVersion101923Release": "Lansert TaybGo Driver versjon 1.0.19+23.",
+  "changelogVersion101822Euros": "Viste euro konsekvent på hjemmesiden, ordrelinjer og totaler, leveringsgebyrer, tips, inntjeningsoversikter og profiltotaler.",
+  "changelogVersion101822Release": "Lansert TaybGo Driver versjon 1.0.18+22.",
+  "changelogVersion101721Inbox": "Lagt til live merke for uleste varsler, vedvarende synkronisering av lest-status, samlet opprydding ved utlogging og lydinnstillinger.",
+  "changelogVersion101721Release": "Lansert TaybGo Driver versjon 1.0.17+21."
 }

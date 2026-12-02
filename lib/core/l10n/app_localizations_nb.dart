@@ -2167,4 +2167,53 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get viewOffer => 'Vis';
+
+  @override
+  String get changelogDateDec2 => '2. desember 2026';
+
+  @override
+  String get changelogDateOct17 => '17. oktober 2026';
+
+  @override
+  String get changelogDateOct14 => '14. oktober 2026';
+
+  @override
+  String get changelogVersion101923EmailGate =>
+      'Påkrevd gyldig e-post ved søknad og profilredigering, beskyttet av en blokkerende e-postkontroll på faner og frittstående ruter.';
+
+  @override
+  String get changelogVersion101923SplitAndMarket =>
+      'Lagt til merker for dagligvaremarked, kontantbeløp å kreve inn etter lommebok/gavekort, varsler om selgers prisendring, bekreftede leveringshandlinger og synkronisert inntjening av gebyr + tips.';
+
+  @override
+  String get changelogVersion101923Notifications =>
+      'Lagt til direkterefresh av varsler og trykknavigasjon for ordrer, tilbud, sjåførverifisering og supportsaker.';
+
+  @override
+  String get changelogVersion101923NavigationUx =>
+      'Lagt til trygg tilbake-navigasjon, manøverbaserte lokaliserte svinginstruksjoner, responsiv supporttilgang ved ventende godkjenning og RTL-trygg avstand.';
+
+  @override
+  String get changelogVersion101923Translations =>
+      'Oppnådd 100 % oversettelsesparitet på tvers av alle 11 støttede sjåførspråk.';
+
+  @override
+  String get changelogVersion101923Release =>
+      'Lansert TaybGo Driver versjon 1.0.19+23.';
+
+  @override
+  String get changelogVersion101822Euros =>
+      'Viste euro konsekvent på hjemmesiden, ordrelinjer og totaler, leveringsgebyrer, tips, inntjeningsoversikter og profiltotaler.';
+
+  @override
+  String get changelogVersion101822Release =>
+      'Lansert TaybGo Driver versjon 1.0.18+22.';
+
+  @override
+  String get changelogVersion101721Inbox =>
+      'Lagt til live merke for uleste varsler, vedvarende synkronisering av lest-status, samlet opprydding ved utlogging og lydinnstillinger.';
+
+  @override
+  String get changelogVersion101721Release =>
+      'Lansert TaybGo Driver versjon 1.0.17+21.';
 }

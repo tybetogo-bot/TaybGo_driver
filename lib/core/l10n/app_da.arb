@@ -764,5 +764,18 @@
   "orderUpdatedByStoreTitle": "Ordre opdateret af butik",
   "orderUpdatedByStoreCashNotice": "Denne ordre blev opdateret af butikken før afhentning. Opkræv {amount} fra kunden.",
   "newOfferAvailableBanner": "Nyt leveringstilbud tilgængeligt",
-  "viewOffer": "Vis"
+  "viewOffer": "Vis",
+  "changelogDateDec2": "2. december 2026",
+  "changelogDateOct17": "17. oktober 2026",
+  "changelogDateOct14": "14. oktober 2026",
+  "changelogVersion101923EmailGate": "Påkrævet gyldig e-mail ved ansøgning og profilredigering, beskyttet af en blokerende e-mail-kontrol på faner og enkeltstående ruter.",
+  "changelogVersion101923SplitAndMarket": "Tilføjet mærker til dagligvarebutikker, kontantbeløb at opkræve efter gavekort/wallet, sælger-prisændringsbeskeder, bekræftede leveringshandlinger samt synkroniseret gebyr + drikkepenge-indtjening.",
+  "changelogVersion101923Notifications": "Tilføjet live-opdatering af notifikationer og tryknavigation for ordrer, udsendelsestilbud, opdateringer om chaufførgodkendelse og supportsager.",
+  "changelogVersion101923NavigationUx": "Tilføjet sikker tilbage-navigation, manøvrebaserede lokaliserede svinganvisninger, responsiv supportadgang ved afventende godkendelse samt RTL-tilpasset layout.",
+  "changelogVersion101923Translations": "Opnået 100 % lokaliseringsparitet på tværs af alle 11 understøttede chaufførsprog.",
+  "changelogVersion101923Release": "Udgivet TaybGo Driver version 1.0.19+23.",
+  "changelogVersion101822Euros": "Viste euro ensartet på forsiden, ordrelinjer og totaler, leveringsgebyrer, drikkepenge, indtjeningsoversigter og profiltotaler.",
+  "changelogVersion101822Release": "Udgivet TaybGo Driver version 1.0.18+22.",
+  "changelogVersion101721Inbox": "Tilføjet live ulæst notifikationsmærke, vedvarende læst-statussynkronisering, samlet oprydning ved logud og lydindstillinger for notifikationer.",
+  "changelogVersion101721Release": "Udgivet TaybGo Driver version 1.0.17+21."
 }

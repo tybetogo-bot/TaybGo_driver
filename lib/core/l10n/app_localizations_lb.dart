@@ -2185,4 +2185,53 @@ class AppLocalizationsLb extends AppLocalizations {
 
   @override
   String get viewOffer => 'Uweisen';
+
+  @override
+  String get changelogDateDec2 => '2. Dezember 2026';
+
+  @override
+  String get changelogDateOct17 => '17. Oktober 2026';
+
+  @override
+  String get changelogDateOct14 => '14. Oktober 2026';
+
+  @override
+  String get changelogVersion101923EmailGate =>
+      'Gëlteg Chauffer-E-Mail bei der Umeldung an am Profil-Editéiere verlaangt, geschützt duerch eng obligatoresch E-Mail-Kontroll op Tabs a standalone Säiten.';
+
+  @override
+  String get changelogVersion101923SplitAndMarket =>
+      'General-Market-Badges, Boer-Betrag ze kasséieren no Wallet/Cadeaukaart, Verkeefer-Präisännerungs-Hiwäiser, bestätegt Liwweraktiounen an aktualiséiert Verdéngscht-Berechnung mat Drénkgeld bäigefüügt.';
+
+  @override
+  String get changelogVersion101923Notifications =>
+      'Live-Aktualiséierung vun Notifikatiounen an direkt Navigatioun beim Tippen fir Bestellungen, Offren, Chauffer-Verifikatiounen a Support-Ticketen bäigefüügt.';
+
+  @override
+  String get changelogVersion101923NavigationUx =>
+      'Sécher Zréck-Navigatioun, manöverbaséiert lokaliséiert Ofbéihiwäiser, responsiven Support-Zougang am Waardezoustand an RTL-kompatibel Ofstänn bäigefüügt.';
+
+  @override
+  String get changelogVersion101923Translations =>
+      '100 % Iwwersetzungsparitéit iwwer all 11 ënnerstëtzt Chauffersproochen erreecht.';
+
+  @override
+  String get changelogVersion101923Release =>
+      'TaybGo Driver Versioun 1.0.19+23 verëffentlecht.';
+
+  @override
+  String get changelogVersion101822Euros =>
+      'Euroen eenheetlech op der Startsäit, Bestellungs-Totalen, Liwwerkäschten, Drénkgeld, Akommes a Profil-Totalen ugewisen.';
+
+  @override
+  String get changelogVersion101822Release =>
+      'TaybGo Driver Versioun 1.0.18+22 verëffentlecht.';
+
+  @override
+  String get changelogVersion101721Inbox =>
+      'Live-Badge fir ongelies Notifikatiounen, persistent Liesstatus-Synchronisatioun, eenheetlech Logout-Botz an Toun-Astellunge bäigefüügt.';
+
+  @override
+  String get changelogVersion101721Release =>
+      'TaybGo Driver Versioun 1.0.17+21 verëffentlecht.';
 }

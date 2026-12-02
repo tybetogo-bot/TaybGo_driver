@@ -764,5 +764,18 @@
   "orderUpdatedByStoreTitle": "Bestelling bijgewerkt door winkel",
   "orderUpdatedByStoreCashNotice": "Deze bestelling is vóór het ophalen door de winkel aangepast. Incasseer {amount} bij de klant.",
   "newOfferAvailableBanner": "Nieuw bezorgaanbod beschikbaar",
-  "viewOffer": "Bekijken"
+  "viewOffer": "Bekijken",
+  "changelogDateDec2": "2 december 2026",
+  "changelogDateOct17": "17 oktober 2026",
+  "changelogDateOct14": "14 oktober 2026",
+  "changelogVersion101923EmailGate": "Geldig e-mailadres vereist bij aanmelding en profielbewerking, beveiligd met een verplichte e-mailcontrole op tabbladen en losse routes.",
+  "changelogVersion101923SplitAndMarket": "Algemene Markt-badges, contant te innen bedragen na wallet/cadeaukaart, meldingen voor verkoperprijsaanpassingen, bevestigde bezorgacties en gesynchroniseerde bezorgvergoeding + fooi toegevoegd.",
+  "changelogVersion101923Notifications": "Live verversen van meldingen en tiknavigatie toegevoegd voor bestellingen, ritaanbiedingen, chauffeursverificatie en supporttickets.",
+  "changelogVersion101923NavigationUx": "Veilige terugnavigatie, manoeuvre-gebaseerde gelokaliseerde afslaginstructies, responsieve supporttoegang tijdens goedkeuring en RTL-veilige marges toegevoegd.",
+  "changelogVersion101923Translations": "100% vertaalpariteit bereikt voor alle 11 ondersteunde chauffeurstalen.",
+  "changelogVersion101923Release": "TaybGo Driver versie 1.0.19+23 uitgebracht.",
+  "changelogVersion101822Euros": "Euro’s consequent weergegeven op het startscherm, bestellingsregels, bezorgkosten, fooien, inkomsten en profieltotalen.",
+  "changelogVersion101822Release": "TaybGo Driver versie 1.0.18+22 uitgebracht.",
+  "changelogVersion101721Inbox": "Live teller voor ongelezen meldingen, blijvende leesstatus-synchronisatie, uniforme afmeldingsopschoning en meldingsgeluid-instellingen toegevoegd.",
+  "changelogVersion101721Release": "TaybGo Driver versie 1.0.17+21 uitgebracht."
 }

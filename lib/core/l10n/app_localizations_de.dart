@@ -2186,4 +2186,53 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewOffer => 'Ansehen';
+
+  @override
+  String get changelogDateDec2 => '2. Dezember 2026';
+
+  @override
+  String get changelogDateOct17 => '17. Oktober 2026';
+
+  @override
+  String get changelogDateOct14 => '14. Oktober 2026';
+
+  @override
+  String get changelogVersion101923EmailGate =>
+      'Gültige Fahrer-E-Mail bei Bewerbung und Profilbearbeitung vorgeschrieben, geschützt durch eine blockierende E-Mail-Prüfung auf Tabs und eigenständigen Routen.';
+
+  @override
+  String get changelogVersion101923SplitAndMarket =>
+      'Allgemeiner-Markt-Badges, Bar-Einzugsbeträge nach Wallet-/Geschenkkartenabzug, Händler-Preisänderungs-Hinweise, bestätigte Lieferaktionen und synchronisierte Gebühr-+-Trinkgeld-Einnahmen hinzugefügt.';
+
+  @override
+  String get changelogVersion101923Notifications =>
+      'Live-Aktualisierung von Benachrichtigungen sowie Tipp-Navigation für Bestellungen, Versandangebote, Fahrer-Verifizierungen und Support-Tickets hinzugefügt.';
+
+  @override
+  String get changelogVersion101923NavigationUx =>
+      'Sichere Zurück-Navigation, manöverbasierte lokalisierte Abbiegehinweise, responsiven Support-Zugang bei ausstehender Genehmigung sowie RTL-sichere Abstände hinzugefügt.';
+
+  @override
+  String get changelogVersion101923Translations =>
+      '100 % Übersetzungsparität für alle 11 unterstützten Fahrer-Sprachen erreicht.';
+
+  @override
+  String get changelogVersion101923Release =>
+      'TaybGo Driver Version 1.0.19+23 veröffentlicht.';
+
+  @override
+  String get changelogVersion101822Euros =>
+      'Euro einheitlich auf Startseite, Bestellposten und Gesamtsummen, Liefergebühren, Trinkgeldern, Einnahmen und Profilsummen angezeigt.';
+
+  @override
+  String get changelogVersion101822Release =>
+      'TaybGo Driver Version 1.0.18+22 veröffentlicht.';
+
+  @override
+  String get changelogVersion101721Inbox =>
+      'Live-Badge für ungelesene Benachrichtigungen, dauerhafte Gelesen-Synchronisierung, einheitliche Abmeldebereinigung und Benachrichtigungston-Einstellungen hinzugefügt.';
+
+  @override
+  String get changelogVersion101721Release =>
+      'TaybGo Driver Version 1.0.17+21 veröffentlicht.';
 }

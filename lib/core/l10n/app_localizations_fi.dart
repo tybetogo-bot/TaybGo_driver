@@ -2169,4 +2169,53 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get viewOffer => 'Näytä';
+
+  @override
+  String get changelogDateDec2 => '2. joulukuuta 2026';
+
+  @override
+  String get changelogDateOct17 => '17. lokakuuta 2026';
+
+  @override
+  String get changelogDateOct14 => '14. lokakuuta 2026';
+
+  @override
+  String get changelogVersion101923EmailGate =>
+      'Kuljettajan voimassa oleva sähköposti vaaditaan hakemuksessa ja profiilin muokkauksessa, ja sitä suojaa estävä sähköpostitarkistus välilehdillä ja erillisillä reiteillä.';
+
+  @override
+  String get changelogVersion101923SplitAndMarket =>
+      'Lisättiin yleiskaupan tunnisteet, käteisenä perittävä summa lompakko-/lahjakorttivähennyksen jälkeen, myyjän hintamuutosilmoitukset, vahvistetut toimitustoiminnot ja palkkio + juomaraha -ansiot.';
+
+  @override
+  String get changelogVersion101923Notifications =>
+      'Lisättiin reaaliaikainen ilmoitusten päivitys ja napautusnavigointi tilauksille, tarjouksille, kuljettajan vahvistuksille ja tukipyynnöille.';
+
+  @override
+  String get changelogVersion101923NavigationUx =>
+      'Lisättiin turvallinen paluunavigointi, kääntymisohjeiden lokalisoidut kuvakkeet, mukautuva tuki odottava hyväksyntä -näkymään ja RTL-yhteensopiva asettelu.';
+
+  @override
+  String get changelogVersion101923Translations =>
+      'Saavutettu 100 % käännösyhdenmukaisuus kaikilla 11 kuljettajasovelluksen kielellä.';
+
+  @override
+  String get changelogVersion101923Release =>
+      'Julkaistu TaybGo Driver -versio 1.0.19+23.';
+
+  @override
+  String get changelogVersion101822Euros =>
+      'Näytettiin eurot yhtenäisesti etusivulla, tilausriveillä, toimitusmaksuissa, juomarahoissa, ansioissa ja profiilin summissa.';
+
+  @override
+  String get changelogVersion101822Release =>
+      'Julkaistu TaybGo Driver -versio 1.0.18+22.';
+
+  @override
+  String get changelogVersion101721Inbox =>
+      'Lisättiin lukemattomien ilmoitusten reaaliaikainen merkki, pysyvä lukutilan synkronointi, yhtenäinen uloskirjautumisen siivous ja ääniasetukset.';
+
+  @override
+  String get changelogVersion101721Release =>
+      'Julkaistu TaybGo Driver -versio 1.0.17+21.';
 }

@@ -722,5 +722,18 @@
   "orderUpdatedByStoreTitle": "Auftrag vom Geschäft aktualisiert",
   "orderUpdatedByStoreCashNotice": "Dieser Auftrag wurde vor der Abholung vom Geschäft aktualisiert. Kassiere {amount} beim Kunden.",
   "newOfferAvailableBanner": "Neues Lieferangebot verfügbar",
-  "viewOffer": "Ansehen"
+  "viewOffer": "Ansehen",
+  "changelogDateDec2": "2. Dezember 2026",
+  "changelogDateOct17": "17. Oktober 2026",
+  "changelogDateOct14": "14. Oktober 2026",
+  "changelogVersion101923EmailGate": "Gültige Fahrer-E-Mail bei Bewerbung und Profilbearbeitung vorgeschrieben, geschützt durch eine blockierende E-Mail-Prüfung auf Tabs und eigenständigen Routen.",
+  "changelogVersion101923SplitAndMarket": "Allgemeiner-Markt-Badges, Bar-Einzugsbeträge nach Wallet-/Geschenkkartenabzug, Händler-Preisänderungs-Hinweise, bestätigte Lieferaktionen und synchronisierte Gebühr-+-Trinkgeld-Einnahmen hinzugefügt.",
+  "changelogVersion101923Notifications": "Live-Aktualisierung von Benachrichtigungen sowie Tipp-Navigation für Bestellungen, Versandangebote, Fahrer-Verifizierungen und Support-Tickets hinzugefügt.",
+  "changelogVersion101923NavigationUx": "Sichere Zurück-Navigation, manöverbasierte lokalisierte Abbiegehinweise, responsiven Support-Zugang bei ausstehender Genehmigung sowie RTL-sichere Abstände hinzugefügt.",
+  "changelogVersion101923Translations": "100 % Übersetzungsparität für alle 11 unterstützten Fahrer-Sprachen erreicht.",
+  "changelogVersion101923Release": "TaybGo Driver Version 1.0.19+23 veröffentlicht.",
+  "changelogVersion101822Euros": "Euro einheitlich auf Startseite, Bestellposten und Gesamtsummen, Liefergebühren, Trinkgeldern, Einnahmen und Profilsummen angezeigt.",
+  "changelogVersion101822Release": "TaybGo Driver Version 1.0.18+22 veröffentlicht.",
+  "changelogVersion101721Inbox": "Live-Badge für ungelesene Benachrichtigungen, dauerhafte Gelesen-Synchronisierung, einheitliche Abmeldebereinigung und Benachrichtigungston-Einstellungen hinzugefügt.",
+  "changelogVersion101721Release": "TaybGo Driver Version 1.0.17+21 veröffentlicht."
 }

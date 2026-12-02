@@ -764,5 +764,18 @@
   "orderUpdatedByStoreTitle": "Beställning uppdaterad av butik",
   "orderUpdatedByStoreCashNotice": "Denna beställning uppdaterades av butiken före upphämtning. Inkassera {amount} från kunden.",
   "newOfferAvailableBanner": "Nytt leveranserbjudande tillgängligt",
-  "viewOffer": "Visa"
+  "viewOffer": "Visa",
+  "changelogDateDec2": "2 december 2026",
+  "changelogDateOct17": "17 oktober 2026",
+  "changelogDateOct14": "14 oktober 2026",
+  "changelogVersion101923EmailGate": "Giltig e-postadress krävs vid ansökan och profilredigering, skyddad av en blockerande e-postkontroll på flikar och fristående rutter.",
+  "changelogVersion101923SplitAndMarket": "Lade till dagligvarubutiksmärken, kontantbelopp att inkassera efter plånbok/presentkort, aviseringar om säljarprisändring, bekräftade leveransåtgärder och synkroniserad avgift + dricksintjäning.",
+  "changelogVersion101923Notifications": "Lade till direktuppdatering av aviseringar och trycknavigering för ordrar, utkörningserbjudanden, förarverifiering och supportärenden.",
+  "changelogVersion101923NavigationUx": "Lade till säker tillbakagång, manöverbaserade lokaliserade svänginstruktioner, responsiv supportåtkomst i väntan på godkännande och RTL-säkra marginaler.",
+  "changelogVersion101923Translations": "Uppnådde 100 % översättningsparitet på alla 11 språk som stöds i förarappen.",
+  "changelogVersion101923Release": "Släppt TaybGo Driver version 1.0.19+23.",
+  "changelogVersion101822Euros": "Visade euro enhetligt på startsidan, orderrader, leveransavgifter, dricks, intjäningssammanfattningar och profiltotaler.",
+  "changelogVersion101822Release": "Släppt TaybGo Driver version 1.0.18+22.",
+  "changelogVersion101721Inbox": "Lade till direktbricka för olästa aviseringar, beständig lässtatussynk, enhetlig utloggningsrensning och ljudinställningar.",
+  "changelogVersion101721Release": "Släppt TaybGo Driver version 1.0.17+21."
 }

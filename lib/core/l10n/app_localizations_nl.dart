@@ -2171,4 +2171,53 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get viewOffer => 'Bekijken';
+
+  @override
+  String get changelogDateDec2 => '2 december 2026';
+
+  @override
+  String get changelogDateOct17 => '17 oktober 2026';
+
+  @override
+  String get changelogDateOct14 => '14 oktober 2026';
+
+  @override
+  String get changelogVersion101923EmailGate =>
+      'Geldig e-mailadres vereist bij aanmelding en profielbewerking, beveiligd met een verplichte e-mailcontrole op tabbladen en losse routes.';
+
+  @override
+  String get changelogVersion101923SplitAndMarket =>
+      'Algemene Markt-badges, contant te innen bedragen na wallet/cadeaukaart, meldingen voor verkoperprijsaanpassingen, bevestigde bezorgacties en gesynchroniseerde bezorgvergoeding + fooi toegevoegd.';
+
+  @override
+  String get changelogVersion101923Notifications =>
+      'Live verversen van meldingen en tiknavigatie toegevoegd voor bestellingen, ritaanbiedingen, chauffeursverificatie en supporttickets.';
+
+  @override
+  String get changelogVersion101923NavigationUx =>
+      'Veilige terugnavigatie, manoeuvre-gebaseerde gelokaliseerde afslaginstructies, responsieve supporttoegang tijdens goedkeuring en RTL-veilige marges toegevoegd.';
+
+  @override
+  String get changelogVersion101923Translations =>
+      '100% vertaalpariteit bereikt voor alle 11 ondersteunde chauffeurstalen.';
+
+  @override
+  String get changelogVersion101923Release =>
+      'TaybGo Driver versie 1.0.19+23 uitgebracht.';
+
+  @override
+  String get changelogVersion101822Euros =>
+      'Euro’s consequent weergegeven op het startscherm, bestellingsregels, bezorgkosten, fooien, inkomsten en profieltotalen.';
+
+  @override
+  String get changelogVersion101822Release =>
+      'TaybGo Driver versie 1.0.18+22 uitgebracht.';
+
+  @override
+  String get changelogVersion101721Inbox =>
+      'Live teller voor ongelezen meldingen, blijvende leesstatus-synchronisatie, uniforme afmeldingsopschoning en meldingsgeluid-instellingen toegevoegd.';
+
+  @override
+  String get changelogVersion101721Release =>
+      'TaybGo Driver versie 1.0.17+21 uitgebracht.';
 }

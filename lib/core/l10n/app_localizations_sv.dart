@@ -2165,4 +2165,53 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get viewOffer => 'Visa';
+
+  @override
+  String get changelogDateDec2 => '2 december 2026';
+
+  @override
+  String get changelogDateOct17 => '17 oktober 2026';
+
+  @override
+  String get changelogDateOct14 => '14 oktober 2026';
+
+  @override
+  String get changelogVersion101923EmailGate =>
+      'Giltig e-postadress krävs vid ansökan och profilredigering, skyddad av en blockerande e-postkontroll på flikar och fristående rutter.';
+
+  @override
+  String get changelogVersion101923SplitAndMarket =>
+      'Lade till dagligvarubutiksmärken, kontantbelopp att inkassera efter plånbok/presentkort, aviseringar om säljarprisändring, bekräftade leveransåtgärder och synkroniserad avgift + dricksintjäning.';
+
+  @override
+  String get changelogVersion101923Notifications =>
+      'Lade till direktuppdatering av aviseringar och trycknavigering för ordrar, utkörningserbjudanden, förarverifiering och supportärenden.';
+
+  @override
+  String get changelogVersion101923NavigationUx =>
+      'Lade till säker tillbakagång, manöverbaserade lokaliserade svänginstruktioner, responsiv supportåtkomst i väntan på godkännande och RTL-säkra marginaler.';
+
+  @override
+  String get changelogVersion101923Translations =>
+      'Uppnådde 100 % översättningsparitet på alla 11 språk som stöds i förarappen.';
+
+  @override
+  String get changelogVersion101923Release =>
+      'Släppt TaybGo Driver version 1.0.19+23.';
+
+  @override
+  String get changelogVersion101822Euros =>
+      'Visade euro enhetligt på startsidan, orderrader, leveransavgifter, dricks, intjäningssammanfattningar och profiltotaler.';
+
+  @override
+  String get changelogVersion101822Release =>
+      'Släppt TaybGo Driver version 1.0.18+22.';
+
+  @override
+  String get changelogVersion101721Inbox =>
+      'Lade till direktbricka för olästa aviseringar, beständig lässtatussynk, enhetlig utloggningsrensning och ljudinställningar.';
+
+  @override
+  String get changelogVersion101721Release =>
+      'Släppt TaybGo Driver version 1.0.17+21.';
 }

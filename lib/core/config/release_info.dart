@@ -1,6 +1,6 @@
 class ReleaseInfo {
   ReleaseInfo._();
 
-  static const String version = '1.0.18+22';
-  static const String releaseDate = '17 October 2026';
+  static const String version = '1.0.19+23';
+  static const String releaseDate = '2 December 2026';
 }

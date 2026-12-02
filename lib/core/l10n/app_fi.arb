@@ -764,5 +764,18 @@
   "orderUpdatedByStoreTitle": "Myymälä päivitti tilauksen",
   "orderUpdatedByStoreCashNotice": "Myymälä muutti tätä tilausta ennen noutoa. Kerää asiakkaalta {amount}.",
   "newOfferAvailableBanner": "Uusi toimitustarjous saatavilla",
-  "viewOffer": "Näytä"
+  "viewOffer": "Näytä",
+  "changelogDateDec2": "2. joulukuuta 2026",
+  "changelogDateOct17": "17. lokakuuta 2026",
+  "changelogDateOct14": "14. lokakuuta 2026",
+  "changelogVersion101923EmailGate": "Kuljettajan voimassa oleva sähköposti vaaditaan hakemuksessa ja profiilin muokkauksessa, ja sitä suojaa estävä sähköpostitarkistus välilehdillä ja erillisillä reiteillä.",
+  "changelogVersion101923SplitAndMarket": "Lisättiin yleiskaupan tunnisteet, käteisenä perittävä summa lompakko-/lahjakorttivähennyksen jälkeen, myyjän hintamuutosilmoitukset, vahvistetut toimitustoiminnot ja palkkio + juomaraha -ansiot.",
+  "changelogVersion101923Notifications": "Lisättiin reaaliaikainen ilmoitusten päivitys ja napautusnavigointi tilauksille, tarjouksille, kuljettajan vahvistuksille ja tukipyynnöille.",
+  "changelogVersion101923NavigationUx": "Lisättiin turvallinen paluunavigointi, kääntymisohjeiden lokalisoidut kuvakkeet, mukautuva tuki odottava hyväksyntä -näkymään ja RTL-yhteensopiva asettelu.",
+  "changelogVersion101923Translations": "Saavutettu 100 % käännösyhdenmukaisuus kaikilla 11 kuljettajasovelluksen kielellä.",
+  "changelogVersion101923Release": "Julkaistu TaybGo Driver -versio 1.0.19+23.",
+  "changelogVersion101822Euros": "Näytettiin eurot yhtenäisesti etusivulla, tilausriveillä, toimitusmaksuissa, juomarahoissa, ansioissa ja profiilin summissa.",
+  "changelogVersion101822Release": "Julkaistu TaybGo Driver -versio 1.0.18+22.",
+  "changelogVersion101721Inbox": "Lisättiin lukemattomien ilmoitusten reaaliaikainen merkki, pysyvä lukutilan synkronointi, yhtenäinen uloskirjautumisen siivous ja ääniasetukset.",
+  "changelogVersion101721Release": "Julkaistu TaybGo Driver -versio 1.0.17+21."
 }

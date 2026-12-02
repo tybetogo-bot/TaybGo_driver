@@ -2144,4 +2144,53 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewOffer => 'عرض';
+
+  @override
+  String get changelogDateDec2 => '2 ديسمبر 2026';
+
+  @override
+  String get changelogDateOct17 => '17 أكتوبر 2026';
+
+  @override
+  String get changelogDateOct14 => '14 أكتوبر 2026';
+
+  @override
+  String get changelogVersion101923EmailGate =>
+      'إلزام السائق ببريد إلكتروني صالح أثناء التسجيل وتعديل الملف الشخصي، مع بوابة بريد إلزامية تحمي التبويبات والمسارات المستقلة.';
+
+  @override
+  String get changelogVersion101923SplitAndMarket =>
+      'إضافة شارات المتجر العام وعرض المبلغ النقدي المطلوب بعد خصم المحفظة/بطاقة الهدية وإشعارات تعديل السعر من البائع وتأكيد إجراءات التوصيل وتحديث أرباح الرسوم والإكرامية.';
+
+  @override
+  String get changelogVersion101923Notifications =>
+      'إضافة تحديث الإشعارات المباشر والانتقال بالضغط للطلبات وعروض التوصيل وتحديثات توثيق السائق وتذاكر الدعم.';
+
+  @override
+  String get changelogVersion101923NavigationUx =>
+      'إضافة رجوع آمن عند عدم وجود شاشة سابقة، وتعليمات ملاحة مترجمة حسب نوع المناورة، ودعم التمرير والتواصل في شاشة انتظار الموافقة، وتحسين تباعد RTL.';
+
+  @override
+  String get changelogVersion101923Translations =>
+      'إتمام تطابق الترجمة بنسبة 100% لجميع لغات تطبيق السائق الـ 11.';
+
+  @override
+  String get changelogVersion101923Release =>
+      'تم إصدار تطبيق السائق TaybGo الإصدار 1.0.19+23.';
+
+  @override
+  String get changelogVersion101822Euros =>
+      'عرض عملة اليورو بشكل موحد في الرئيسية وتفاصيل الطلبات ورسوم التوصيل والإكراميات وملخصات الأرباح والملف الشخصي.';
+
+  @override
+  String get changelogVersion101822Release =>
+      'تم إصدار تطبيق السائق TaybGo الإصدار 1.0.18+22.';
+
+  @override
+  String get changelogVersion101721Inbox =>
+      'إضافة مؤشر الإشعارات غير المقروءة المباشر ومزامنة حالة القراءة وتنظيف الجلسة الموحد عند تسجيل الخروج وتفضيلات أصوات الإشعارات.';
+
+  @override
+  String get changelogVersion101721Release =>
+      'تم إصدار تطبيق السائق TaybGo الإصدار 1.0.17+21.';
 }

@@ -2160,4 +2160,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewOffer => 'View';
+
+  @override
+  String get changelogDateDec2 => '2 December 2026';
+
+  @override
+  String get changelogDateOct17 => '17 October 2026';
+
+  @override
+  String get changelogDateOct14 => '14 October 2026';
+
+  @override
+  String get changelogVersion101923EmailGate =>
+      'Required valid driver email during application and profile editing, protected by a blocking email gate across tabs and standalone routes.';
+
+  @override
+  String get changelogVersion101923SplitAndMarket =>
+      'Added General Market badges, Cash to Collect Wallet/Gift Card split displays, Seller price-override notices, confirmed delivery actions, and synced fee + tip earnings.';
+
+  @override
+  String get changelogVersion101923Notifications =>
+      'Added live notification refresh and tap navigation for orders, dispatch offers, driver verification updates, and support tickets.';
+
+  @override
+  String get changelogVersion101923NavigationUx =>
+      'Added safe back-navigation fallbacks, maneuver-based localized turn instructions, responsive Pending Approval support access, and RTL-safe spacing.';
+
+  @override
+  String get changelogVersion101923Translations =>
+      'Completed 100% localization parity across all 11 supported Driver languages.';
+
+  @override
+  String get changelogVersion101923Release =>
+      'Released TaybGo Driver version 1.0.19+23.';
+
+  @override
+  String get changelogVersion101822Euros =>
+      'Displayed euros consistently across home, order items and totals, delivery fees, tips, earnings summaries, and profile totals.';
+
+  @override
+  String get changelogVersion101822Release =>
+      'Released TaybGo Driver version 1.0.18+22.';
+
+  @override
+  String get changelogVersion101721Inbox =>
+      'Added live unread notification pill, persistent read-state sync, unified logout cleanup, and sound notification preferences.';
+
+  @override
+  String get changelogVersion101721Release =>
+      'Released TaybGo Driver version 1.0.17+21.';
 }
