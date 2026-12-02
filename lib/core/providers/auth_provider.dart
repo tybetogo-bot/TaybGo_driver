@@ -10,7 +10,11 @@ const _onboardingCompleteKey = 'onboarding_complete';
 
 enum AuthStatus { initial, authenticated, unauthenticated }
 
-enum AuthErrorCode { phoneAlreadyRegistered, otpDisabledForRole }
+enum AuthErrorCode {
+  phoneAlreadyRegistered,
+  otpDisabledForRole,
+  invalidCredentials,
+}
 
 class AuthProvider extends ChangeNotifier {
   static const String driverTargetRole = 'driver';
@@ -65,6 +69,7 @@ class AuthProvider extends ChangeNotifier {
       AuthErrorCode.phoneAlreadyRegistered =>
         l10n.errorsAuthPhoneAlreadyRegistered,
       AuthErrorCode.otpDisabledForRole => l10n.passwordRequiredForDriver,
+      AuthErrorCode.invalidCredentials => l10n.invalidCredentials,
       null => _error,
     };
   }
@@ -179,7 +184,12 @@ class AuthProvider extends ChangeNotifier {
       return true;
     } on ApiException catch (e) {
       if (operation != _authOperation) return false;
-      _error = e.message;
+      if (e.statusCode == 401) {
+        _errorCode = AuthErrorCode.invalidCredentials;
+        _error = null;
+      } else {
+        _error = e.message;
+      }
       _isLoading = false;
       notifyListeners();
       return false;

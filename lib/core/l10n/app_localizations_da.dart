@@ -110,6 +110,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get invalidOtp => 'Ugyldig bekræftelseskode';
 
   @override
+  String get invalidCredentials => 'Forkert telefonnummer eller adgangskode.';
+
+  @override
   String get otpSent => 'Bekræftelseskode sendt';
 
   @override

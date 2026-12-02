@@ -110,6 +110,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get invalidOtp => 'Ogiltig verifieringskod';
 
   @override
+  String get invalidCredentials => 'Fel telefonnummer eller lösenord.';
+
+  @override
   String get otpSent => 'Verifieringskod skickad';
 
   @override

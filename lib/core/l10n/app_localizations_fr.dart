@@ -110,6 +110,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invalidOtp => 'Code de vérification invalide';
 
   @override
+  String get invalidCredentials =>
+      'Numéro de téléphone ou mot de passe incorrect.';
+
+  @override
   String get otpSent => 'Code de vérification envoyé';
 
   @override

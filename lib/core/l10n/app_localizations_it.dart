@@ -110,6 +110,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invalidOtp => 'Codice di verifica non valido';
 
   @override
+  String get invalidCredentials =>
+      'Numero di telefono o password non corretti.';
+
+  @override
   String get otpSent => 'Codice di verifica inviato';
 
   @override

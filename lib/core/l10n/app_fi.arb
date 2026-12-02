@@ -39,6 +39,7 @@
     }
   },
   "invalidOtp": "Virheellinen vahvistuskoodi",
+  "invalidCredentials": "Virheellinen puhelinnumero tai salasana.",
   "otpSent": "Vahvistuskoodi lähetetty",
   "errorsAuthPhoneAlreadyRegistered": "Tämä numero on jo rekisteröity.",
   "email": "Sähköposti",

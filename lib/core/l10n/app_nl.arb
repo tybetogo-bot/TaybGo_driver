@@ -39,6 +39,7 @@
     }
   },
   "invalidOtp": "Ongeldige verificatiecode",
+  "invalidCredentials": "Onjuist telefoonnummer of wachtwoord.",
   "otpSent": "Verificatiecode verstuurd",
   "errorsAuthPhoneAlreadyRegistered": "Dit nummer is al geregistreerd.",
   "email": "E-mail",

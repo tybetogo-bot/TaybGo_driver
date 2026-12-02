@@ -110,6 +110,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get invalidOtp => 'Ongeldige verificatiecode';
 
   @override
+  String get invalidCredentials => 'Onjuist telefoonnummer of wachtwoord.';
+
+  @override
   String get otpSent => 'Verificatiecode verstuurd';
 
   @override

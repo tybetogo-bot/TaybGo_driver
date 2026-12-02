@@ -110,6 +110,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get invalidOtp => 'Ugyldig bekreftelseskode';
 
   @override
+  String get invalidCredentials => 'Feil telefonnummer eller passord.';
+
+  @override
   String get otpSent => 'Bekreftelseskode sendt';
 
   @override

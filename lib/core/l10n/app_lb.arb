@@ -39,6 +39,7 @@
     }
   },
   "invalidOtp": "Ongëltege Verifizéierungscode",
+  "invalidCredentials": "Falsch Telefonsnummer oder Passwuert.",
   "otpSent": "Verifizéierungscode geschéckt",
   "errorsAuthPhoneAlreadyRegistered": "Dës Nummer ass schonn registréiert.",
   "email": "E-Mail",

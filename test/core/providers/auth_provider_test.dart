@@ -40,6 +40,45 @@ void main() {
       expect(find.textContaining('Use a driver account instead'), findsNothing);
     },
   );
+
+  testWidgets(
+    'raw backend 401 text is replaced by the translated invalid-credentials message',
+    (tester) async {
+      final authProvider = AuthProvider(
+        authService: _InvalidCredentialsAuthService(),
+      );
+
+      final success = await authProvider.loginWithPassword(
+        '+49123456789',
+        'wrong-password',
+      );
+
+      expect(success, isFalse);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) {
+              final l10n = AppLocalizations.of(context)!;
+              final message = authProvider.localizedError(l10n) ?? '';
+              return Text(message, textDirection: TextDirection.ltr);
+            },
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Incorrect phone number or password.'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('No active account'), findsNothing);
+    },
+  );
 }
 
 class _ConflictAuthService extends AuthService {
@@ -56,6 +95,20 @@ class _ConflictAuthService extends AuthService {
         'detail':
             'Phone already registered as customer. Use a driver account instead.',
       },
+    );
+  }
+}
+
+class _InvalidCredentialsAuthService extends AuthService {
+  @override
+  Future<OtpVerifyResponse> loginWithPassword({
+    required String phoneNumber,
+    required String password,
+  }) {
+    throw ApiException(
+      message: 'No active account found with the given credentials',
+      statusCode: 401,
+      data: {'detail': 'No active account found with the given credentials'},
     );
   }
 }
