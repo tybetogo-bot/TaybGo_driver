@@ -42,6 +42,7 @@
     }
   },
   "invalidOtp": "Invalid verification code",
+  "invalidCredentials": "Incorrect phone number or password.",
   "otpSent": "Verification code sent",
   "errorsAuthPhoneAlreadyRegistered": "This number is already registered.",
   "@errorsAuthPhoneAlreadyRegistered": {

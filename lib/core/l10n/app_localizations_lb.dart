@@ -110,6 +110,9 @@ class AppLocalizationsLb extends AppLocalizations {
   String get invalidOtp => 'Ongëltege Verifizéierungscode';
 
   @override
+  String get invalidCredentials => 'Falsch Telefonsnummer oder Passwuert.';
+
+  @override
   String get otpSent => 'Verifizéierungscode geschéckt';
 
   @override

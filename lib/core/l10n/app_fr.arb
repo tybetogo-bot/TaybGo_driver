@@ -32,6 +32,7 @@
   "resendOtp": "Renvoyer le code",
   "resendOtpIn": "Renvoyer le code dans {seconds}s",
   "invalidOtp": "Code de vérification invalide",
+  "invalidCredentials": "Numéro de téléphone ou mot de passe incorrect.",
   "otpSent": "Code de vérification envoyé",
   "errorsAuthPhoneAlreadyRegistered": "Ce numéro est déjà enregistré.",
   "email": "E-mail",

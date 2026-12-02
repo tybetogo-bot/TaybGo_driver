@@ -39,6 +39,7 @@
     }
   },
   "invalidOtp": "Ugyldig bekreftelseskode",
+  "invalidCredentials": "Feil telefonnummer eller passord.",
   "otpSent": "Bekreftelseskode sendt",
   "errorsAuthPhoneAlreadyRegistered": "Dette nummeret er allerede registrert.",
   "email": "E-post",

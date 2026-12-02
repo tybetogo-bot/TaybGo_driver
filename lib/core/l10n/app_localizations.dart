@@ -308,6 +308,12 @@ abstract class AppLocalizations {
   /// **'Invalid verification code'**
   String get invalidOtp;
 
+  /// No description provided for @invalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect phone number or password.'**
+  String get invalidCredentials;
+
   /// No description provided for @otpSent.
   ///
   /// In en, this message translates to:

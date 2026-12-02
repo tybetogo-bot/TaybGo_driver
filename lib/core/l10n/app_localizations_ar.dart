@@ -110,6 +110,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidOtp => 'رمز التحقق غير صحيح';
 
   @override
+  String get invalidCredentials => 'رقم الهاتف أو كلمة المرور غير صحيحة.';
+
+  @override
   String get otpSent => 'تم إرسال رمز التحقق';
 
   @override

@@ -39,6 +39,7 @@
     }
   },
   "invalidOtp": "Codice di verifica non valido",
+  "invalidCredentials": "Numero di telefono o password non corretti.",
   "otpSent": "Codice di verifica inviato",
   "errorsAuthPhoneAlreadyRegistered": "Questo numero è già registrato.",
   "email": "Email",

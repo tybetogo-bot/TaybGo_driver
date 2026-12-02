@@ -39,6 +39,7 @@
     }
   },
   "invalidOtp": "Ogiltig verifieringskod",
+  "invalidCredentials": "Fel telefonnummer eller lösenord.",
   "otpSent": "Verifieringskod skickad",
   "errorsAuthPhoneAlreadyRegistered": "Det här numret är redan registrerat.",
   "email": "E-post",

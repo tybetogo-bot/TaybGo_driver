@@ -110,6 +110,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get invalidOtp => 'Virheellinen vahvistuskoodi';
 
   @override
+  String get invalidCredentials => 'Virheellinen puhelinnumero tai salasana.';
+
+  @override
   String get otpSent => 'Vahvistuskoodi lähetetty';
 
   @override
