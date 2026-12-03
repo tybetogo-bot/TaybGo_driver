@@ -8,6 +8,9 @@ class RouteConstants {
   static const String phone = '/phone';
   static const String otp = '/otp';
 
+  // Legal
+  static const String legal = '/legal';
+
   // Application
   static const String application = '/application';
   static const String pendingApproval = '/pending-approval';

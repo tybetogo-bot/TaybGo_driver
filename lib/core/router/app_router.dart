@@ -21,6 +21,7 @@ import '../../features/knowledge_base/models/kb_models.dart';
 import '../../features/support/presentation/screens/support_tickets_screen.dart';
 import '../../features/support/presentation/screens/ticket_detail_screen.dart';
 import '../../features/support/presentation/screens/create_ticket_screen.dart';
+import '../../features/legal/screens/legal_screen.dart';
 import '../../shared/widgets/mandatory_email_gate.dart';
 import '../constants/route_constants.dart';
 import '../providers/auth_provider.dart';
@@ -72,11 +73,13 @@ class AppRouter {
 
         // Not authenticated below this point
 
-        // Only authentication routes are public. The application and pending
-        // approval screens submit or expose driver data and require a session.
+        // Only authentication and legal routes are public. The application and
+        // pending approval screens submit or expose driver data and require a
+        // session.
         if (currentPath == RouteConstants.onboarding ||
             currentPath == RouteConstants.phone ||
-            currentPath == RouteConstants.otp) {
+            currentPath == RouteConstants.otp ||
+            currentPath == RouteConstants.legal) {
           debugPrint('[Router] Allowing access to: $currentPath');
           return null;
         }
@@ -103,6 +106,10 @@ class AppRouter {
             final phone = state.extra as String? ?? '';
             return OtpScreen(phoneNumber: phone);
           },
+        ),
+        GoRoute(
+          path: RouteConstants.legal,
+          builder: (context, state) => const LegalScreen(),
         ),
 
         // Application

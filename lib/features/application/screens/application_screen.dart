@@ -95,6 +95,7 @@ class _ApplicationScreenState extends State<ApplicationScreen> {
   bool _acceptsFood = true;
   bool _acceptsShipping = false;
   bool _acceptsTaxi = false;
+  bool _hasAcceptedLegal = false;
 
   bool get _isBicycle => _selectedVehicle == 'BIKE';
   bool get _isMotorcycle => _selectedVehicle == 'MOTOR';
@@ -478,6 +479,14 @@ class _ApplicationScreenState extends State<ApplicationScreen> {
     final error = _validateCurrentStep(l10n);
     if (error != null) {
       setState(() => _error = error);
+      return;
+    }
+
+    if (!_hasAcceptedLegal) {
+      setState(
+        () => _error =
+            'Bitte stimmen Sie den Nutzungsbedingungen und der Datenschutzerklärung zu.',
+      );
       return;
     }
 
@@ -1686,6 +1695,9 @@ class _ApplicationScreenState extends State<ApplicationScreen> {
     Color surfaceColor,
     AppLocalizations l10n,
   ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final borderColor = isDark ? AppColors.darkBorder : AppColors.lightBorder;
+
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Column(
@@ -1855,6 +1867,72 @@ class _ApplicationScreenState extends State<ApplicationScreen> {
                   ),
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          _buildLegalConsent(secondaryColor, surfaceColor, borderColor),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLegalConsent(
+    Color secondaryColor,
+    Color surfaceColor,
+    Color borderColor,
+  ) {
+    final textStyle = TextStyle(
+      fontSize: 13,
+      height: 1.5,
+      color: secondaryColor,
+    );
+    const linkStyle = TextStyle(
+      fontSize: 13,
+      height: 1.5,
+      color: AppColors.primary,
+      fontWeight: FontWeight.w600,
+      decoration: TextDecoration.underline,
+    );
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(4, 4, 16, 4),
+      decoration: BoxDecoration(
+        color: surfaceColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: _hasAcceptedLegal ? AppColors.primary : borderColor,
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Checkbox(
+            value: _hasAcceptedLegal,
+            activeColor: AppColors.primary,
+            onChanged: (value) => setState(() {
+              _hasAcceptedLegal = value ?? false;
+              if (_hasAcceptedLegal) _error = null;
+            }),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 14),
+              child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text('Ich stimme den ', style: textStyle),
+                  InkWell(
+                    onTap: () => context.push(RouteConstants.legal),
+                    child: const Text('Nutzungsbedingungen', style: linkStyle),
+                  ),
+                  Text(' und der ', style: textStyle),
+                  InkWell(
+                    onTap: () => context.push(RouteConstants.legal),
+                    child: const Text('Datenschutzerklärung', style: linkStyle),
+                  ),
+                  Text(' zu.', style: textStyle),
+                ],
+              ),
             ),
           ),
         ],
