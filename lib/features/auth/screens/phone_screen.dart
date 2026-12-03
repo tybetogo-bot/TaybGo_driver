@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phone_otp_auth_ui/phone_otp_auth_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
-import '../../../core/config/app_config.dart';
 import '../../../core/config/release_info.dart';
 import '../../../core/constants/route_constants.dart';
 import '../../../core/l10n/app_localizations.dart';
@@ -165,23 +163,6 @@ class _PhoneScreenState extends State<PhoneScreen> {
       sendOtpLabel: useOtp ? l10n.continueText : l10n.signIn,
       enterPhoneError: l10n.enterPhoneNumber,
     );
-  }
-
-  Uri _resolvePublicUrl(String value) {
-    final uri = Uri.parse(value);
-    return uri.hasScheme ? uri : Uri.parse(AppConfig.baseUrl).resolveUri(uri);
-  }
-
-  Future<void> _openPublicUrl(String value) async {
-    final opened = await launchUrl(
-      _resolvePublicUrl(value),
-      mode: LaunchMode.externalApplication,
-    );
-    if (!opened && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.couldNotOpenLink)),
-      );
-    }
   }
 
   @override
@@ -486,9 +467,7 @@ class _PhoneScreenState extends State<PhoneScreen> {
                             ),
                             _LegalLink(
                               label: l10n.termsOfService,
-                              onTap: () => _openPublicUrl(
-                                config?.termsUrl ?? '/terms-and-conditions/',
-                              ),
+                              onTap: () => context.push(RouteConstants.legal),
                             ),
                             Text(
                               ' · ',
@@ -496,9 +475,7 @@ class _PhoneScreenState extends State<PhoneScreen> {
                             ),
                             _LegalLink(
                               label: l10n.privacyPolicy,
-                              onTap: () => _openPublicUrl(
-                                config?.privacyUrl ?? '/privacy-policy/',
-                              ),
+                              onTap: () => context.push(RouteConstants.legal),
                             ),
                           ],
                         ),
