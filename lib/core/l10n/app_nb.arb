@@ -778,5 +778,7 @@
   "changelogVersion101822Euros": "Viste euro konsekvent på hjemmesiden, ordrelinjer og totaler, leveringsgebyrer, tips, inntjeningsoversikter og profiltotaler.",
   "changelogVersion101822Release": "Lansert TaybGo Driver versjon 1.0.18+22.",
   "changelogVersion101721Inbox": "Lagt til live merke for uleste varsler, vedvarende synkronisering av lest-status, samlet opprydding ved utlogging og lydinnstillinger.",
-  "changelogVersion101721Release": "Lansert TaybGo Driver versjon 1.0.17+21."
+  "changelogVersion101721Release": "Lansert TaybGo Driver versjon 1.0.17+21.",
+  "legalConsentLabel": "Jeg godtar {terms} og {privacy}.",
+  "legalConsentRequired": "Vennligst godta tjenestevilkårene og personvernreglene for å fortsette."
 }

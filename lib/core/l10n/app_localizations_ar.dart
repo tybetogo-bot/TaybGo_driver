@@ -2196,4 +2196,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get changelogVersion101721Release =>
       'تم إصدار تطبيق السائق TaybGo الإصدار 1.0.17+21.';
+
+  @override
+  String legalConsentLabel(String terms, String privacy) {
+    return 'أوافق على $terms و$privacy.';
+  }
+
+  @override
+  String get legalConsentRequired =>
+      'يرجى الموافقة على شروط الخدمة وسياسة الخصوصية للمتابعة.';
 }

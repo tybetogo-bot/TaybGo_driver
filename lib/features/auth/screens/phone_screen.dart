@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/providers/public_config_provider.dart';
+import '../../legal/widgets/legal_consent_checkbox.dart';
 
 class PhoneScreen extends StatefulWidget {
   const PhoneScreen({super.key});
@@ -21,6 +22,7 @@ class _PhoneScreenState extends State<PhoneScreen> {
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
   bool _forcePasswordMode = false;
+  bool _hasAcceptedLegal = false;
 
   @override
   void dispose() {
@@ -369,9 +371,11 @@ class _PhoneScreenState extends State<PhoneScreen> {
                                   ),
                               ],
                             ),
-                            additionalFields: useOtp
-                                ? null
-                                : TextFormField(
+                            additionalFields: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                if (!useOtp) ...[
+                                  TextFormField(
                                     controller: _passwordController,
                                     obscureText: _obscurePassword,
                                     enabled: !authProvider.isLoading,
@@ -402,7 +406,36 @@ class _PhoneScreenState extends State<PhoneScreen> {
                                         ? l10n.enterPassword
                                         : null,
                                   ),
+                                  const SizedBox(height: 16),
+                                ],
+                                FormField<bool>(
+                                  initialValue: _hasAcceptedLegal,
+                                  validator: (_) => _hasAcceptedLegal
+                                      ? null
+                                      : l10n.legalConsentRequired,
+                                  builder: (field) => LegalConsentCheckbox(
+                                    value: _hasAcceptedLegal,
+                                    enabled: !authProvider.isLoading,
+                                    errorText: field.errorText,
+                                    onChanged: (accepted) {
+                                      setState(
+                                        () => _hasAcceptedLegal = accepted,
+                                      );
+                                      field.didChange(accepted);
+                                      if (accepted && field.hasError) {
+                                        field.validate();
+                                      }
+                                    },
+                                    onOpenLegal: () =>
+                                        context.push(RouteConstants.legal),
+                                  ),
+                                ),
+                              ],
+                            ),
                             onSubmit: (phoneValue) async {
+                              if (!_hasAcceptedLegal) {
+                                return;
+                              }
                               final fullNumber = phoneValue.fullNumber;
                               final navigator = GoRouter.of(context);
                               final success = useOtp
@@ -443,45 +476,7 @@ class _PhoneScreenState extends State<PhoneScreen> {
 
                       const Spacer(flex: 2),
 
-                      const SizedBox(height: 8),
-
-                      // Terms
-                      Center(
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.shield_outlined,
-                              size: 14,
-                              color: secondaryColor,
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              '${l10n.byConsentTerms} ',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: secondaryColor,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            _LegalLink(
-                              label: l10n.termsOfService,
-                              onTap: () => context.push(RouteConstants.legal),
-                            ),
-                            Text(
-                              ' · ',
-                              style: TextStyle(color: secondaryColor),
-                            ),
-                            _LegalLink(
-                              label: l10n.privacyPolicy,
-                              onTap: () => context.push(RouteConstants.legal),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 16),
 
                       // App version / release date (subtle)
                       Center(
@@ -544,32 +539,6 @@ class _ConfigStatusBanner extends StatelessWidget {
               icon: const Icon(Icons.refresh, size: 18),
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _LegalLink extends StatelessWidget {
-  const _LegalLink({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Theme.of(context).colorScheme.primary,
-            fontWeight: FontWeight.w600,
-            decoration: TextDecoration.underline,
-          ),
-        ),
       ),
     );
   }

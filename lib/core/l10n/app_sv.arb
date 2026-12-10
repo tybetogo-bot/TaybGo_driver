@@ -778,5 +778,7 @@
   "changelogVersion101822Euros": "Visade euro enhetligt på startsidan, orderrader, leveransavgifter, dricks, intjäningssammanfattningar och profiltotaler.",
   "changelogVersion101822Release": "Släppt TaybGo Driver version 1.0.18+22.",
   "changelogVersion101721Inbox": "Lade till direktbricka för olästa aviseringar, beständig lässtatussynk, enhetlig utloggningsrensning och ljudinställningar.",
-  "changelogVersion101721Release": "Släppt TaybGo Driver version 1.0.17+21."
+  "changelogVersion101721Release": "Släppt TaybGo Driver version 1.0.17+21.",
+  "legalConsentLabel": "Jag godkänner {terms} och {privacy}.",
+  "legalConsentRequired": "Godkänn användarvillkoren och integritetspolicyn för att fortsätta."
 }
