@@ -778,5 +778,7 @@
   "changelogVersion101822Euros": "Euro’s consequent weergegeven op het startscherm, bestellingsregels, bezorgkosten, fooien, inkomsten en profieltotalen.",
   "changelogVersion101822Release": "TaybGo Driver versie 1.0.18+22 uitgebracht.",
   "changelogVersion101721Inbox": "Live teller voor ongelezen meldingen, blijvende leesstatus-synchronisatie, uniforme afmeldingsopschoning en meldingsgeluid-instellingen toegevoegd.",
-  "changelogVersion101721Release": "TaybGo Driver versie 1.0.17+21 uitgebracht."
+  "changelogVersion101721Release": "TaybGo Driver versie 1.0.17+21 uitgebracht.",
+  "legalConsentLabel": "Ik ga akkoord met de {terms} en het {privacy}.",
+  "legalConsentRequired": "Ga akkoord met de servicevoorwaarden en het privacybeleid om door te gaan."
 }

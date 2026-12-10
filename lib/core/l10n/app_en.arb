@@ -913,5 +913,21 @@
   "changelogVersion101721Release": "Released TaybGo Driver version 1.0.17+21.",
   "@changelogVersion101721Release": {
     "description": "Changelog entry for changelogVersion101721Release"
+  },
+  "legalConsentLabel": "I agree to the {terms} and {privacy}.",
+  "@legalConsentLabel": {
+    "description": "Checkbox label asking the user to agree to the Terms of Service and Privacy Policy",
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      },
+      "privacy": {
+        "type": "String"
+      }
+    }
+  },
+  "legalConsentRequired": "Please accept the Terms of Service and Privacy Policy to continue.",
+  "@legalConsentRequired": {
+    "description": "Validation error shown when the user tries to continue without accepting the legal consent checkbox"
   }
 }

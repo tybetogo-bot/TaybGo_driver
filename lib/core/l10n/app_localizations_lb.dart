@@ -2237,4 +2237,13 @@ class AppLocalizationsLb extends AppLocalizations {
   @override
   String get changelogVersion101721Release =>
       'TaybGo Driver Versioun 1.0.17+21 verëffentlecht.';
+
+  @override
+  String legalConsentLabel(String terms, String privacy) {
+    return 'Ech stëmmen den $terms an der $privacy zou.';
+  }
+
+  @override
+  String get legalConsentRequired =>
+      'Stëmmt w.e.g. den Notzungsbedingungen an der Dateschutzpolitik zou, fir weiderzefueren.';
 }

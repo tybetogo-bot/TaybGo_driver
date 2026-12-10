@@ -736,5 +736,7 @@
   "changelogVersion101822Euros": "Euro einheitlich auf Startseite, Bestellposten und Gesamtsummen, Liefergebühren, Trinkgeldern, Einnahmen und Profilsummen angezeigt.",
   "changelogVersion101822Release": "TaybGo Driver Version 1.0.18+22 veröffentlicht.",
   "changelogVersion101721Inbox": "Live-Badge für ungelesene Benachrichtigungen, dauerhafte Gelesen-Synchronisierung, einheitliche Abmeldebereinigung und Benachrichtigungston-Einstellungen hinzugefügt.",
-  "changelogVersion101721Release": "TaybGo Driver Version 1.0.17+21 veröffentlicht."
+  "changelogVersion101721Release": "TaybGo Driver Version 1.0.17+21 veröffentlicht.",
+  "legalConsentLabel": "Ich stimme den {terms} und der {privacy} zu.",
+  "legalConsentRequired": "Bitte stimmen Sie den Nutzungsbedingungen und der Datenschutzrichtlinie zu, um fortzufahren."
 }

@@ -778,5 +778,7 @@
   "changelogVersion101822Euros": "Euroen eenheetlech op der Startsäit, Bestellungs-Totalen, Liwwerkäschten, Drénkgeld, Akommes a Profil-Totalen ugewisen.",
   "changelogVersion101822Release": "TaybGo Driver Versioun 1.0.18+22 verëffentlecht.",
   "changelogVersion101721Inbox": "Live-Badge fir ongelies Notifikatiounen, persistent Liesstatus-Synchronisatioun, eenheetlech Logout-Botz an Toun-Astellunge bäigefüügt.",
-  "changelogVersion101721Release": "TaybGo Driver Versioun 1.0.17+21 verëffentlecht."
+  "changelogVersion101721Release": "TaybGo Driver Versioun 1.0.17+21 verëffentlecht.",
+  "legalConsentLabel": "Ech stëmmen den {terms} an der {privacy} zou.",
+  "legalConsentRequired": "Stëmmt w.e.g. den Notzungsbedingungen an der Dateschutzpolitik zou, fir weiderzefueren."
 }

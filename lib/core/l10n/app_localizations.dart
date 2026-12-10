@@ -4171,6 +4171,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Released TaybGo Driver version 1.0.17+21.'**
   String get changelogVersion101721Release;
+
+  /// Checkbox label asking the user to agree to the Terms of Service and Privacy Policy
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the {terms} and {privacy}.'**
+  String legalConsentLabel(String terms, String privacy);
+
+  /// Validation error shown when the user tries to continue without accepting the legal consent checkbox
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the Terms of Service and Privacy Policy to continue.'**
+  String get legalConsentRequired;
 }
 
 class _AppLocalizationsDelegate

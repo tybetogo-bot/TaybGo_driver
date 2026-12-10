@@ -778,5 +778,7 @@
   "changelogVersion101822Euros": "Näytettiin eurot yhtenäisesti etusivulla, tilausriveillä, toimitusmaksuissa, juomarahoissa, ansioissa ja profiilin summissa.",
   "changelogVersion101822Release": "Julkaistu TaybGo Driver -versio 1.0.18+22.",
   "changelogVersion101721Inbox": "Lisättiin lukemattomien ilmoitusten reaaliaikainen merkki, pysyvä lukutilan synkronointi, yhtenäinen uloskirjautumisen siivous ja ääniasetukset.",
-  "changelogVersion101721Release": "Julkaistu TaybGo Driver -versio 1.0.17+21."
+  "changelogVersion101721Release": "Julkaistu TaybGo Driver -versio 1.0.17+21.",
+  "legalConsentLabel": "Hyväksyn: {terms} ja {privacy}.",
+  "legalConsentRequired": "Hyväksy käyttöehdot ja tietosuojakäytäntö jatkaaksesi."
 }

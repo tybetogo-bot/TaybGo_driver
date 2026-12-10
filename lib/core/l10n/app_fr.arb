@@ -736,5 +736,7 @@
   "changelogVersion101822Euros": "Affichage uniforme de l’euro sur l’accueil, les articles et totaux de commande, frais de livraison, pourboires, gains et profil.",
   "changelogVersion101822Release": "Publication de TaybGo Driver version 1.0.18+22.",
   "changelogVersion101721Inbox": "Ajout de la pastille de notifications non lues en direct, synchronisation persistante des lectures, nettoyage de déconnexion unifié et préférences sonores.",
-  "changelogVersion101721Release": "Publication de TaybGo Driver version 1.0.17+21."
+  "changelogVersion101721Release": "Publication de TaybGo Driver version 1.0.17+21.",
+  "legalConsentLabel": "J'accepte les {terms} et la {privacy}.",
+  "legalConsentRequired": "Veuillez accepter les conditions d'utilisation et la politique de confidentialité pour continuer."
 }

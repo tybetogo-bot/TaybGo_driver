@@ -2212,4 +2212,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get changelogVersion101721Release =>
       'Released TaybGo Driver version 1.0.17+21.';
+
+  @override
+  String legalConsentLabel(String terms, String privacy) {
+    return 'I agree to the $terms and $privacy.';
+  }
+
+  @override
+  String get legalConsentRequired =>
+      'Please accept the Terms of Service and Privacy Policy to continue.';
 }

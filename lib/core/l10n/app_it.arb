@@ -778,5 +778,7 @@
   "changelogVersion101822Euros": "Mostrati gli euro in modo coerente su home, articoli e totali ordine, tariffe di consegna, mance, riepiloghi guadagni e profilo.",
   "changelogVersion101822Release": "Rilasciato TaybGo Driver versione 1.0.18+22.",
   "changelogVersion101721Inbox": "Aggiunto badge live delle notifiche non lette, sincronizzazione persistente dello stato letto, pulizia unificata al logout e preferenze audio.",
-  "changelogVersion101721Release": "Rilasciato TaybGo Driver versione 1.0.17+21."
+  "changelogVersion101721Release": "Rilasciato TaybGo Driver versione 1.0.17+21.",
+  "legalConsentLabel": "Accetto i {terms} e l'{privacy}.",
+  "legalConsentRequired": "Accetta i Termini di servizio e l'Informativa sulla privacy per continuare."
 }
